@@ -2,7 +2,6 @@
 
 飞牛 fnOS 第三方 FPK 侧载安装包合集，全部集中在 [一个发布](https://github.com/nanxi9899/feiniu-suite-all/releases/tag/fnos-2026.11.27)，共 **579 个文件 / 10.51 GB**，按文件名 A–Z 排列。
 
-字母索引：[1](#1) [A](#a) [B](#b) [C](#c) [D](#d) [E](#e) [F](#f) [G](#g) [H](#h) [I](#i) [J](#j) [K](#k) [L](#l) [M](#m) [N](#n) [O](#o) [P](#p) [Q](#q) [R](#r) [S](#s) [T](#t) [U](#u) [V](#v) [W](#w) [X](#x) [Y](#y) [Z](#z)
 > 🔎 **在线搜索**：[打开 FPK 搜索页面](https://nanxi9899.github.io/FNOS-NAS/) —— 输入软件名即时筛选、一键下载。
 
 
