@@ -3,6 +3,7 @@
 飞牛 fnOS 第三方 FPK 侧载安装包合集，由 **111 个可用仓库源**汇总更新，共 **605 个套件 / 17.19 GB**，全部集中在 [一个发布](https://github.com/nanxi9899/FNOS-NAS/releases/tag/fnos-2026.11.27)，按文件名 A–Z 排列。
 
 > 🔎 **在线搜索**：[打开 FPK 搜索页面](https://nanxi9899.github.io/FNOS-NAS/) —— 输入软件名即时筛选、一键下载。
+> 📦 **上游源清单**：[查看 97 个可用套件源](SOURCES.md)（含机器可读的 `sources.json`，供后续同步升级复用）
 
 
 均为未签名包，安装前需在 fnOS 应用中心打开「允许安装第三方应用」。
