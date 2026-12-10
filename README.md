@@ -1,6 +1,6 @@
 # 飞牛套件大全（fnOS FPK 汇总）
 
-飞牛 fnOS 第三方 FPK 侧载安装包合集，由 **111 个可用仓库源**汇总更新，共 **605 个套件 / 17.18 GB**，全部集中在 [一个发布](https://github.com/nanxi9899/FNOS-NAS/releases/tag/fnos-2026.11.27)，按文件名 A–Z 排列。
+飞牛 fnOS 第三方 FPK 侧载安装包合集，由 **111 个可用仓库源**汇总更新，共 **605 个套件 / 17.19 GB**，全部集中在 [一个发布](https://github.com/nanxi9899/FNOS-NAS/releases/tag/fnos-2026.11.27)，按文件名 A–Z 排列。
 
 > 🔎 **在线搜索**：[打开 FPK 搜索页面](https://nanxi9899.github.io/FNOS-NAS/) —— 输入软件名即时筛选、一键下载。
 
@@ -682,11 +682,11 @@
 | [VerySync-2.21.3-x86.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/VerySync-2.21.3-x86.fpk) | 15.5MB |
 | [video_transfer_v1.0.1.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/video_transfer_v1.0.1.fpk) | 106.2MB |
 | [vikunja-2.8.0-1-x86.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/vikunja-2.8.0-1-x86.fpk) | 46.6MB |
-| [VNT2_2.0.11_arm64.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/VNT2_2.0.11_arm64.fpk) | 7.9MB |
-| [VNT2_2.0.11_x86.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/VNT2_2.0.11_x86.fpk) | 8.0MB |
+| [VNT2_2.0.13_aarch64.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/VNT2_2.0.13_aarch64.fpk) | 12.9MB |
+| [VNT2_2.0.13_x86_64.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/VNT2_2.0.13_x86_64.fpk) | 13.1MB |
 | [VNTS2.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/VNTS2.fpk) | 2.9MB |
-| [VNTS2_2.0.8_arm64.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/VNTS2_2.0.8_arm64.fpk) | 3.4MB |
-| [VNTS2_2.0.8_x86.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/VNTS2_2.0.8_x86.fpk) | 3.5MB |
+| [VNTS2_2.0.9_aarch64.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/VNTS2_2.0.9_aarch64.fpk) | 3.5MB |
+| [VNTS2_2.0.9_x86_64.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/VNTS2_2.0.9_x86_64.fpk) | 3.6MB |
 | [vs-code.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/vs-code.fpk) | 118KB |
 | [VScode-1.142.0-arm.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/VScode-1.142.0-arm.fpk) | 114.1MB |
 | [VScode-1.142.0-x86.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/VScode-1.142.0-x86.fpk) | 119.5MB |
