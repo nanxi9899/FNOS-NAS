@@ -749,3 +749,4 @@
 | [ZJJX-0.2.6.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/ZJJX-0.2.6.fpk) | 29KB |
 | [znaide.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/znaide.fpk) | 5.6MB |
 
+
