@@ -15,5 +15,5 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release edit "fnos-2026.11.27" --title "飞牛套件三方大全 · 605个套件 · 17.19GB · 2026-12-11 同步" --repo nanxi9899/FNOS-NAS
+          gh release edit "fnos-2026.11.27" --title "飞牛三方套件大全 · 605个套件 · 17.19GB · 2026-12-11 同步" --repo nanxi9899/FNOS-NAS
           echo "标题已更新"
