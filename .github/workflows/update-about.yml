@@ -1,0 +1,19 @@
+name: 更新仓库简介
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  about:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 修改仓库简介
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh repo edit nanxi9899/FNOS-NAS --description "飞牛三方套件大全：fnOS 第三方 FPK 侧载安装包合集，共 605 个套件 / 17.19 GB，2026-12-11 同步。"
+          echo "简介已更新"
