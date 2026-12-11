@@ -1,117 +1,33 @@
 {
- "description": "FNOS-NAS 可用的上游 FPK 套件源清单（经验证含 FPK 的仓库）",
+ "description": "FNOS-NAS 上游套件源完整清单（重新审核 122 个源后，保存 111 个可用源）",
  "generated": "2026-12-11",
+ "audited": "2026-12-11",
  "source_files": [
   "用户消息提供的100个FnDepot仓库",
   "Fndepot软件源3-16.txt",
   "商店源.TXT",
   "商店源 -2026-2-7.TXT"
  ],
- "usable_repo_count": 22,
+ "total_sources_checked": 122,
+ "usable_repo_count": 111,
+ "release_repo_count": 22,
+ "tree_only_repo_count": 75,
+ "fpk_free_repo_count": 14,
  "release_fpk_count": 2479,
- "tree_fpk_count": 91,
+ "tree_fpk_count": 479,
  "excluded": {
-  "not_found": [
+  "unavailable": [
    "shaoweiluo17-lang/FnDepot",
    "wabisabi926/FnDepot",
    "Ranlove999/FnDepot",
-   "tonc/FnDepot"
-  ],
-  "no_fpk": [
-   "18926922221-lab/FnDepot",
-   "33205q/FnDepot",
-   "Brian099/FnDepot",
-   "ByronChen7/FnDepot",
-   "DPanel-dev/FnDepot",
-   "DYXIAOMA/FnDepot",
-   "DavidAugust03/FnDepot",
-   "DongShull/FnDepot",
-   "FNOSP/FnDepot",
-   "Gao-Yimeng/FnDepot",
-   "Geeeeeker/FnDepot",
-   "Haorran/FnDepot",
-   "IMGZCQ/FnDepot",
-   "JackLu2025/FnDepot",
-   "Jasonworkharder/FnDepot",
-   "LI1223081906/FnDepot",
+   "tonc/FnDepot",
    "MosaicQH/FnDepot",
-   "MuLinForest/FnDepot",
    "NASJIACOM/FnDepot",
-   "P-s-moon/FnDepot",
-   "PlayWithAndyJin/FnDepot",
-   "SaucdX233/FnDepot",
-   "Soley911/FnDepot",
-   "Stranger10086/FnDepot",
-   "TG8848/FnDepot",
-   "Tanboyboy/FnDepot",
-   "Wyf841015/FnDepot",
-   "X520qq/FnDepot",
-   "YuFaVision/FnDepot",
-   "ZJB518/FnDepot",
    "ZZCP2007/FnDepot",
-   "ZhangZsky/FnDepot",
-   "aaatechx/FnDepot",
-   "aeson70/FnDepot",
-   "ahtian928/FnDepot",
-   "ai2ku/FnDepot",
-   "avicii0129ccc-creator/FnDepot",
-   "boater-man/FnDepot",
    "cnjlc2025/FnDepot",
-   "ctllo-bit/FnDepot",
-   "dahe6688/FnDepot",
-   "damadingding/FnDepot",
-   "dysfwhq/FnDepot",
-   "fyzhu/FnDepot",
-   "ganx2024/FnDepot",
-   "harbiu317/FnDepot",
-   "hepp995/FnDepot",
-   "hexianhui/FnDepot",
-   "hhxs2025/FnDepot",
    "hsliuyong/FnDepot",
-   "htnanako/FnDepot",
-   "huqingyun890/FnDepot",
-   "iherwo/FnDepot",
-   "jianzhichu/FnDepot",
-   "jiayile/FnDepot",
-   "kalisgp-cmyk/FnDepot",
-   "killing4316/FnDepot",
-   "leo334455/FnDepot",
-   "lisi009216/FnDepot",
-   "ljy147300/FnDepot",
-   "lsp696/FnDepot",
-   "lxc763092/FnDepot",
-   "lyh141214/FnDepot",
-   "magiccode1412/FnDepot",
-   "mah1618/FnDepot",
-   "meimolihan/FnDepot",
-   "moxyis/FnDepot",
-   "mynono33/FnDepot",
-   "nanhai31/FnDepot",
-   "pj521/FnDepot",
    "q994493141/FnDepot",
-   "qianyianyi/FnDepot",
-   "qilin-zhu/FnDepot",
-   "ray5378/FnDepot",
-   "renlixing87/FnDepot",
-   "roc0838/FnDepot",
-   "seesky100825/FnDepot",
-   "snltty/FnDepot",
-   "systemsome/FnDepot",
-   "tingwensuojian/FnDepot",
-   "upchr/FnDepot",
-   "w5456448820/FnDepot",
-   "weifang11233/FnDepot",
-   "wildfun/FnDepot",
-   "wy77888/FnDepot",
-   "wzj939/FnDepot",
-   "xianyu110/FnDepot",
-   "xiaolaji0123/FnDepot",
-   "xiaosheng123/FnDepot",
-   "xiaoyufei22222/FnDepot",
-   "ylgyyy/FnDepot",
-   "zj249234448/FnDepot",
-   "zuohaill/FnDepot",
-   "zzdx713/FnDepot"
+   "systemsome/FnDepot"
   ],
   "redirect_merged": [
    "WhoIsAisIohw/FnDepot -> boater-man/FnDepot",
@@ -122,55 +38,49 @@
   {
    "repo": "shuangji66/FnDepot",
    "url": "https://github.com/shuangji66/FnDepot",
+   "category": "release",
+   "available": true,
    "last_push": "2026-12-10T11:51:57Z",
    "release_fpks": [
     {
      "name": "ClaudeCode-1.0.1-arm.fpk",
      "url": "https://github.com/shuangji66/FnDepot/releases/download/2026.12.10/ClaudeCode-1.0.1-arm.fpk",
-     "size": 5472243,
-     "published": "2026-12-10T05:54:34Z"
+     "size": 5472243
     },
     {
      "name": "ClaudeCode-1.0.1-x86.fpk",
      "url": "https://github.com/shuangji66/FnDepot/releases/download/2026.12.10/ClaudeCode-1.0.1-x86.fpk",
-     "size": 5878614,
-     "published": "2026-12-10T05:54:36Z"
+     "size": 5878614
     },
     {
      "name": "ClaudeCode-1.0.2-arm.fpk",
      "url": "https://github.com/shuangji66/FnDepot/releases/download/2026.12.10/ClaudeCode-1.0.2-arm.fpk",
-     "size": 5478927,
-     "published": "2026-12-10T07:40:16Z"
+     "size": 5478927
     },
     {
      "name": "ClaudeCode-1.0.2-x86.fpk",
      "url": "https://github.com/shuangji66/FnDepot/releases/download/2026.12.10/ClaudeCode-1.0.2-x86.fpk",
-     "size": 5883126,
-     "published": "2026-12-10T07:40:17Z"
+     "size": 5883126
     },
     {
      "name": "qBittorrent-Enhanced-5.3.1-1-arm.fpk",
      "url": "https://github.com/shuangji66/FnDepot/releases/download/2026.12.10/qBittorrent-Enhanced-5.3.1-1-arm.fpk",
-     "size": 30362598,
-     "published": "2026-12-10T09:07:06Z"
+     "size": 30362598
     },
     {
      "name": "qBittorrent-Enhanced-5.3.1-1-x86.fpk",
      "url": "https://github.com/shuangji66/FnDepot/releases/download/2026.12.10/qBittorrent-Enhanced-5.3.1-1-x86.fpk",
-     "size": 30479916,
-     "published": "2026-12-10T09:07:08Z"
+     "size": 30479916
     },
     {
      "name": "Siyuan-3.9.0-arm.fpk",
      "url": "https://github.com/shuangji66/FnDepot/releases/download/2026.12.10/Siyuan-3.9.0-arm.fpk",
-     "size": 78301490,
-     "published": "2026-12-10T04:39:24Z"
+     "size": 78301490
     },
     {
      "name": "Siyuan-3.9.0-x86.fpk",
      "url": "https://github.com/shuangji66/FnDepot/releases/download/2026.12.10/Siyuan-3.9.0-x86.fpk",
-     "size": 82805299,
-     "published": "2026-12-10T04:39:27Z"
+     "size": 82805299
     },
     {
      "name": "Agent2API-3.6.5-arm.fpk",
@@ -10429,208 +10339,178 @@
     {
      "name": "9router-0.5.131-arm.fpk",
      "url": "https://github.com/shuangji66/FnDepot/releases/download/2026.12.10/9router-0.5.131-arm.fpk",
-     "size": 13177635,
-     "published": "2026-12-10T11:51:45Z"
+     "size": 13177635
     },
     {
      "name": "9router-0.5.131-x86.fpk",
      "url": "https://github.com/shuangji66/FnDepot/releases/download/2026.12.10/9router-0.5.131-x86.fpk",
-     "size": 12998726,
-     "published": "2026-12-10T11:51:47Z"
+     "size": 12998726
     }
    ],
+   "release_fpk_count_latest": 10,
    "tree_fpks": []
   },
   {
    "repo": "RROrg/fn-apps",
    "url": "https://github.com/RROrg/fn-apps",
+   "category": "release",
+   "available": true,
    "last_push": "2026-12-05T19:46:14Z",
    "release_fpks": [
     {
      "name": "fn-advancedsettings_all_v1.1.1.fpk",
      "url": "https://github.com/RROrg/fn-apps/releases/download/2026.10.09-1908/fn-advancedsettings_all_v1.1.1.fpk",
-     "size": 361498,
-     "published": "2026-10-09T11:11:33Z"
+     "size": 361498
     },
     {
      "name": "fn-appdownload_all_v1.1.5.fpk",
      "url": "https://github.com/RROrg/fn-apps/releases/download/2026.10.09-1908/fn-appdownload_all_v1.1.5.fpk",
-     "size": 340199,
-     "published": "2026-10-09T11:11:33Z"
+     "size": 340199
     },
     {
      "name": "fn-appsettings_all_v1.0.8.fpk",
      "url": "https://github.com/RROrg/fn-apps/releases/download/2026.10.09-1908/fn-appsettings_all_v1.0.8.fpk",
-     "size": 143227,
-     "published": "2026-10-09T11:11:33Z"
+     "size": 143227
     },
     {
      "name": "fn-audioplayer_all_v1.1.0.fpk",
      "url": "https://github.com/RROrg/fn-apps/releases/download/2026.10.09-1908/fn-audioplayer_all_v1.1.0.fpk",
-     "size": 116225,
-     "published": "2026-10-09T11:11:33Z"
+     "size": 116225
     },
     {
      "name": "fn-bluetooth_all_v1.1.0.fpk",
      "url": "https://github.com/RROrg/fn-apps/releases/download/2026.10.09-1908/fn-bluetooth_all_v1.1.0.fpk",
-     "size": 108678,
-     "published": "2026-10-09T11:11:33Z"
+     "size": 108678
     },
     {
      "name": "fn-chromium-desktop_all_v1.0.4.fpk",
      "url": "https://github.com/RROrg/fn-apps/releases/download/2026.10.09-1908/fn-chromium-desktop_all_v1.0.4.fpk",
-     "size": 49334,
-     "published": "2026-10-09T11:11:33Z"
+     "size": 49334
     },
     {
      "name": "fn-chromium_all_v1.0.4.fpk",
      "url": "https://github.com/RROrg/fn-apps/releases/download/2026.10.09-1908/fn-chromium_all_v1.0.4.fpk",
-     "size": 48717,
-     "published": "2026-10-09T11:11:33Z"
+     "size": 48717
     },
     {
      "name": "fn-codeserver_all_v1.1.1.fpk",
      "url": "https://github.com/RROrg/fn-apps/releases/download/2026.10.09-1908/fn-codeserver_all_v1.1.1.fpk",
-     "size": 17473,
-     "published": "2026-10-09T11:11:33Z"
+     "size": 17473
     },
     {
      "name": "fn-execute_all_v1.0.4.fpk",
      "url": "https://github.com/RROrg/fn-apps/releases/download/2026.10.09-1908/fn-execute_all_v1.0.4.fpk",
-     "size": 31597,
-     "published": "2026-10-09T11:11:33Z"
+     "size": 31597
     },
     {
      "name": "fn-fail2ban_all_v1.0.6.fpk",
      "url": "https://github.com/RROrg/fn-apps/releases/download/2026.10.09-1908/fn-fail2ban_all_v1.0.6.fpk",
-     "size": 199780,
-     "published": "2026-10-09T11:11:33Z"
+     "size": 199780
     },
     {
      "name": "fn-grafana-alloy_all_v1.20.1.fpk",
      "url": "https://github.com/RROrg/fn-apps/releases/download/2026.10.09-1908/fn-grafana-alloy_all_v1.20.1.fpk",
-     "size": 309903420,
-     "published": "2026-10-09T11:11:33Z"
+     "size": 309903420
     },
     {
      "name": "fn-guacamole_all_v1.6.0-1.fpk",
      "url": "https://github.com/RROrg/fn-apps/releases/download/2026.10.09-1908/fn-guacamole_all_v1.6.0-1.fpk",
-     "size": 59265,
-     "published": "2026-10-09T11:11:33Z"
+     "size": 59265
     },
     {
      "name": "fn-influxdb_all_v2.9.1.fpk",
      "url": "https://github.com/RROrg/fn-apps/releases/download/2026.10.09-1908/fn-influxdb_all_v2.9.1.fpk",
-     "size": 18063,
-     "published": "2026-10-09T11:11:33Z"
+     "size": 18063
     },
     {
      "name": "fn-installer_all_v1.0.6.fpk",
      "url": "https://github.com/RROrg/fn-apps/releases/download/2026.10.09-1908/fn-installer_all_v1.0.6.fpk",
-     "size": 49895,
-     "published": "2026-10-09T11:11:33Z"
+     "size": 49895
     },
     {
      "name": "fn-iVentoy_all_v1.0.44.fpk",
      "url": "https://github.com/RROrg/fn-apps/releases/download/2026.10.09-1908/fn-iVentoy_all_v1.0.44.fpk",
-     "size": 48417157,
-     "published": "2026-10-09T11:11:33Z"
+     "size": 48417157
     },
     {
      "name": "fn-kodi_all_v1.0.8.fpk",
      "url": "https://github.com/RROrg/fn-apps/releases/download/2026.10.09-1908/fn-kodi_all_v1.0.8.fpk",
-     "size": 51470,
-     "published": "2026-10-09T11:11:33Z"
+     "size": 51470
     },
     {
      "name": "fn-linux-station_all_v1.0.2.fpk",
      "url": "https://github.com/RROrg/fn-apps/releases/download/2026.10.09-1908/fn-linux-station_all_v1.0.2.fpk",
-     "size": 216368,
-     "published": "2026-10-09T11:11:32Z"
+     "size": 216368
     },
     {
      "name": "fn-open-vm-tools_all_v1.1.1.fpk",
      "url": "https://github.com/RROrg/fn-apps/releases/download/2026.10.09-1908/fn-open-vm-tools_all_v1.1.1.fpk",
-     "size": 60682,
-     "published": "2026-10-09T11:11:33Z"
+     "size": 60682
     },
     {
      "name": "fn-p2s_all_v1.0.5.fpk",
      "url": "https://github.com/RROrg/fn-apps/releases/download/2026.10.09-1908/fn-p2s_all_v1.0.5.fpk",
-     "size": 84723,
-     "published": "2026-10-09T11:11:33Z"
+     "size": 84723
     },
     {
      "name": "fn-qemu-ga_all_v1.1.1.fpk",
      "url": "https://github.com/RROrg/fn-apps/releases/download/2026.10.09-1908/fn-qemu-ga_all_v1.1.1.fpk",
-     "size": 57692,
-     "published": "2026-10-09T11:11:33Z"
+     "size": 57692
     },
     {
      "name": "fn-scheduler_all_v1.3.3.fpk",
      "url": "https://github.com/RROrg/fn-apps/releases/download/2026.10.09-1908/fn-scheduler_all_v1.3.3.fpk",
-     "size": 225825,
-     "published": "2026-10-09T11:11:32Z"
+     "size": 225825
     },
     {
      "name": "fn-scrutiny_all_v1.76.4.fpk",
      "url": "https://github.com/RROrg/fn-apps/releases/download/2026.10.09-1908/fn-scrutiny_all_v1.76.4.fpk",
-     "size": 88457402,
-     "published": "2026-10-09T11:11:33Z"
+     "size": 88457402
     },
     {
      "name": "fn-speedtest_all_v1.0.1.fpk",
      "url": "https://github.com/RROrg/fn-apps/releases/download/2026.10.09-1908/fn-speedtest_all_v1.0.1.fpk",
-     "size": 48429,
-     "published": "2026-10-09T11:11:32Z"
+     "size": 48429
     },
     {
      "name": "fn-terminal_all_v1.1.2.fpk",
      "url": "https://github.com/RROrg/fn-apps/releases/download/2026.10.09-1908/fn-terminal_all_v1.1.2.fpk",
-     "size": 7105548,
-     "published": "2026-10-09T11:11:32Z"
+     "size": 7105548
     },
     {
      "name": "fn-vfnOS_all_v1.0.4.fpk",
      "url": "https://github.com/RROrg/fn-apps/releases/download/2026.10.09-1908/fn-vfnOS_all_v1.0.4.fpk",
-     "size": 42035,
-     "published": "2026-10-09T11:11:33Z"
+     "size": 42035
     },
     {
      "name": "fn-vFygoOS_all_v1.0.4.fpk",
      "url": "https://github.com/RROrg/fn-apps/releases/download/2026.10.09-1908/fn-vFygoOS_all_v1.0.4.fpk",
-     "size": 12804,
-     "published": "2026-10-09T11:11:33Z"
+     "size": 12804
     },
     {
      "name": "fn-vgmng_all_v1.0.5.fpk",
      "url": "https://github.com/RROrg/fn-apps/releases/download/2026.10.09-1908/fn-vgmng_all_v1.0.5.fpk",
-     "size": 290109,
-     "published": "2026-10-09T11:11:33Z"
+     "size": 290109
     },
     {
      "name": "fn-VirtualHereServer_all_v4.8.8-1.fpk",
      "url": "https://github.com/RROrg/fn-apps/releases/download/2026.10.09-1908/fn-VirtualHereServer_all_v4.8.8-1.fpk",
-     "size": 3306626,
-     "published": "2026-10-09T11:11:33Z"
+     "size": 3306626
     },
     {
      "name": "fn-wifi-hotspot_all_v1.1.9.fpk",
      "url": "https://github.com/RROrg/fn-apps/releases/download/2026.10.09-1908/fn-wifi-hotspot_all_v1.1.9.fpk",
-     "size": 124754,
-     "published": "2026-10-09T11:11:33Z"
+     "size": 124754
     },
     {
      "name": "fn-WParted_all_v1.0.2.fpk",
      "url": "https://github.com/RROrg/fn-apps/releases/download/2026.10.09-1908/fn-WParted_all_v1.0.2.fpk",
-     "size": 89733,
-     "published": "2026-10-09T11:11:33Z"
+     "size": 89733
     },
     {
      "name": "fn-zerotier_all_v1.0.9.fpk",
      "url": "https://github.com/RROrg/fn-apps/releases/download/2026.10.09-1908/fn-zerotier_all_v1.0.9.fpk",
-     "size": 79490,
-     "published": "2026-10-09T11:11:32Z"
+     "size": 79490
     },
     {
      "name": "fn-audioplayer_all_v1.0.5.fpk",
@@ -12529,11 +12409,14 @@
      "published": "2025-11-25T08:27:33Z"
     }
    ],
+   "release_fpk_count_latest": 31,
    "tree_fpks": []
   },
   {
    "repo": "cmbya/FnDepot",
    "url": "https://github.com/cmbya/FnDepot",
+   "category": "release",
+   "available": true,
    "last_push": "2026-12-10T16:48:11Z",
    "release_fpks": [
     {
@@ -13391,21 +13274,22 @@
     {
      "name": "CLIProxyAPI_8.1.20_fnOS_x86.fpk",
      "url": "https://github.com/cmbya/FnDepot/releases/download/2026.12.11/CLIProxyAPI_8.1.20_fnOS_x86.fpk",
-     "size": 28873701,
-     "published": "2026-12-10T16:47:25Z"
+     "size": 28873701
     },
     {
      "name": "Sub-Store-2.44.49-all.fpk",
      "url": "https://github.com/cmbya/FnDepot/releases/download/2026.12.11/Sub-Store-2.44.49-all.fpk",
-     "size": 3582716,
-     "published": "2026-12-10T16:47:25Z"
+     "size": 3582716
     }
    ],
+   "release_fpk_count_latest": 2,
    "tree_fpks": []
   },
   {
    "repo": "Hxido-RXM/FnDepot",
    "url": "https://github.com/Hxido-RXM/FnDepot",
+   "category": "release",
+   "available": true,
    "last_push": "2026-11-30T14:57:16Z",
    "release_fpks": [
     {
@@ -13423,14 +13307,12 @@
     {
      "name": "Tomato-1.0.261022-arm.fpk",
      "url": "https://github.com/Hxido-RXM/FnDepot/releases/download/Tomato-1.0.261022/Tomato-1.0.261022-arm.fpk",
-     "size": 4970302,
-     "published": "2026-11-30T14:57:09Z"
+     "size": 4970302
     },
     {
      "name": "Tomato-1.0.261022-x86.fpk",
      "url": "https://github.com/Hxido-RXM/FnDepot/releases/download/Tomato-1.0.261022/Tomato-1.0.261022-x86.fpk",
-     "size": 5067792,
-     "published": "2026-11-30T14:57:11Z"
+     "size": 5067792
     },
     {
      "name": "Ntfy-1.0.261024-arm.fpk",
@@ -14201,6 +14083,7 @@
      "published": "2025-12-05T09:05:34Z"
     }
    ],
+   "release_fpk_count_latest": 2,
    "tree_fpks": [
     "1panel/1panel.fpk",
     "clouddrive2/clouddrive2.fpk"
@@ -14209,19 +14092,19 @@
   {
    "repo": "Blue-Mink/FnDepot",
    "url": "https://github.com/Blue-Mink/FnDepot",
+   "category": "release",
+   "available": true,
    "last_push": "2026-12-10T12:24:48Z",
    "release_fpks": [
     {
      "name": "kspeeder-0.9.2-fnos-amd64.fpk",
      "url": "https://github.com/Blue-Mink/FnDepot/releases/download/v0.9.2/kspeeder-0.9.2-fnos-amd64.fpk",
-     "size": 7347590,
-     "published": "2026-12-10T10:31:57Z"
+     "size": 7347590
     },
     {
      "name": "kspeeder-0.9.2-fnos-arm64.fpk",
      "url": "https://github.com/Blue-Mink/FnDepot/releases/download/v0.9.2/kspeeder-0.9.2-fnos-arm64.fpk",
-     "size": 6989642,
-     "published": "2026-12-10T10:32:07Z"
+     "size": 6989642
     },
     {
      "name": "magpie-1.1.30-fnos-amd64.fpk",
@@ -14524,6 +14407,7 @@
      "published": "2026-07-21T19:35:14Z"
     }
    ],
+   "release_fpk_count_latest": 2,
    "tree_fpks": [
     "dockflare/dockflare-v3.1.3-fnos-all.fpk",
     "kspeeder/kspeeder-0.7.16-fnos-amd64.fpk",
@@ -14543,25 +14427,24 @@
   {
    "repo": "hbestm/FnDepot",
    "url": "https://github.com/hbestm/FnDepot",
+   "category": "release",
+   "available": true,
    "last_push": "2026-11-14T00:11:49Z",
    "release_fpks": [
     {
      "name": "fnlxc_x86_2.2.0.fpk",
      "url": "https://github.com/hbestm/FnDepot/releases/download/fnlxc/fnlxc_x86_2.2.0.fpk",
-     "size": 4213552,
-     "published": "2026-10-31T16:36:22Z"
+     "size": 4213552
     },
     {
      "name": "fnlxc_x86_2.7.9.fpk",
      "url": "https://github.com/hbestm/FnDepot/releases/download/fnlxc/fnlxc_x86_2.7.9.fpk",
-     "size": 4243038,
-     "published": "2026-10-31T16:36:20Z"
+     "size": 4243038
     },
     {
      "name": "fnlxc_x86_3.0.0.fpk",
      "url": "https://github.com/hbestm/FnDepot/releases/download/fnlxc/fnlxc_x86_3.0.0.fpk",
-     "size": 4250138,
-     "published": "2026-11-01T04:10:37Z"
+     "size": 4250138
     },
     {
      "name": "dianciniu_x86_0.6.24.fpk",
@@ -14636,6 +14519,7 @@
      "published": "2026-04-13T14:31:01Z"
     }
    ],
+   "release_fpk_count_latest": 3,
    "tree_fpks": [
     "app2docker/app2docker.fpk",
     "astr-bot/astr-bot.fpk",
@@ -14660,43 +14544,39 @@
   {
    "repo": "maxsusu/FnDepot",
    "url": "https://github.com/maxsusu/FnDepot",
+   "category": "release",
+   "available": true,
    "last_push": "2026-12-09T02:21:43Z",
    "release_fpks": [
     {
      "name": "numa_0.24.1202610122310_arm64.fpk",
      "url": "https://github.com/maxsusu/FnDepot/releases/download/numa/numa_0.24.1202610122310_arm64.fpk",
-     "size": 5132258,
-     "published": "2026-10-13T02:41:27Z"
+     "size": 5132258
     },
     {
      "name": "numa_0.24.1202610122310_x86.fpk",
      "url": "https://github.com/maxsusu/FnDepot/releases/download/numa/numa_0.24.1202610122310_x86.fpk",
-     "size": 5372272,
-     "published": "2026-10-13T02:41:57Z"
+     "size": 5372272
     },
     {
      "name": "numa_0.25.0202611041120_arm64.fpk",
      "url": "https://github.com/maxsusu/FnDepot/releases/download/numa/numa_0.25.0202611041120_arm64.fpk",
-     "size": 5323109,
-     "published": "2026-11-04T03:36:38Z"
+     "size": 5323109
     },
     {
      "name": "numa_0.25.0202611041120_x86.fpk",
      "url": "https://github.com/maxsusu/FnDepot/releases/download/numa/numa_0.25.0202611041120_x86.fpk",
-     "size": 5578204,
-     "published": "2026-11-04T03:36:42Z"
+     "size": 5578204
     },
     {
      "name": "numa_0.25.2202611191430_arm64.fpk",
      "url": "https://github.com/maxsusu/FnDepot/releases/download/numa/numa_0.25.2202611191430_arm64.fpk",
-     "size": 5393032,
-     "published": "2026-11-19T06:35:26Z"
+     "size": 5393032
     },
     {
      "name": "numa_0.25.2202611191430_x86.fpk",
      "url": "https://github.com/maxsusu/FnDepot/releases/download/numa/numa_0.25.2202611191430_x86.fpk",
-     "size": 5647829,
-     "published": "2026-11-19T06:35:32Z"
+     "size": 5647829
     },
     {
      "name": "VNT2_2.0.11_arm64.fpk",
@@ -14747,6 +14627,7 @@
      "published": "2026-09-06T11:44:42Z"
     }
    ],
+   "release_fpk_count_latest": 6,
    "tree_fpks": [
     "VNT2/VNT2_2.0.7_arm.fpk",
     "VNT2/VNT2_2.0.7_x86.fpk",
@@ -14758,37 +14639,34 @@
   {
    "repo": "slepoh/FnDepot",
    "url": "https://github.com/slepoh/FnDepot",
+   "category": "release",
+   "available": true,
    "last_push": "2026-09-08T04:35:13Z",
    "release_fpks": [
     {
      "name": "cover-1.0.1-arm.fpk",
      "url": "https://github.com/slepoh/FnDepot/releases/download/tools/cover-1.0.1-arm.fpk",
-     "size": 165273,
-     "published": "2026-04-09T06:16:16Z"
+     "size": 165273
     },
     {
      "name": "cover-1.0.1-x86.fpk",
      "url": "https://github.com/slepoh/FnDepot/releases/download/tools/cover-1.0.1-x86.fpk",
-     "size": 165282,
-     "published": "2026-04-09T06:16:19Z"
+     "size": 165282
     },
     {
      "name": "madopic-1.0.0.fpk",
      "url": "https://github.com/slepoh/FnDepot/releases/download/tools/madopic-1.0.0.fpk",
-     "size": 149265,
-     "published": "2026-04-09T08:26:11Z"
+     "size": 149265
     },
     {
      "name": "next-ai-draw-io-1.0.2-arm.fpk",
      "url": "https://github.com/slepoh/FnDepot/releases/download/tools/next-ai-draw-io-1.0.2-arm.fpk",
-     "size": 183849,
-     "published": "2026-04-09T06:18:55Z"
+     "size": 183849
     },
     {
      "name": "next-ai-draw-io-1.0.2-x86.fpk",
      "url": "https://github.com/slepoh/FnDepot/releases/download/tools/next-ai-draw-io-1.0.2-x86.fpk",
-     "size": 183847,
-     "published": "2026-04-09T06:18:57Z"
+     "size": 183847
     },
     {
      "name": "fnos_kvmm_v1.0.1-x86.fpk",
@@ -14833,6 +14711,7 @@
      "published": "2026-04-08T14:26:40Z"
     }
    ],
+   "release_fpk_count_latest": 5,
    "tree_fpks": [
     "Hermes/Hermes.fpk",
     "OC-Deploy/OC-Deploy.fpk",
@@ -14846,6 +14725,8 @@
   {
    "repo": "yuexps/FnDepot",
    "url": "https://github.com/yuexps/FnDepot",
+   "category": "release",
+   "available": true,
    "last_push": "2026-12-07T09:20:29Z",
    "release_fpks": [
     {
@@ -14863,8 +14744,7 @@
     {
      "name": "qwenpaw_yuexps.fpk",
      "url": "https://github.com/yuexps/FnDepot/releases/download/qwenpaw-v26.12.7/qwenpaw_yuexps.fpk",
-     "size": 55958583,
-     "published": "2026-12-07T08:21:12Z"
+     "size": 55958583
     },
     {
      "name": "mcsmanager.fpk",
@@ -14915,6 +14795,7 @@
      "published": "2026-07-04T10:52:11Z"
     }
    ],
+   "release_fpk_count_latest": 1,
    "tree_fpks": [
     "EaglercraftX-1.8.8/EaglercraftX-1.8.8.fpk",
     "antigravity/antigravity.fpk"
@@ -14923,57 +14804,59 @@
   {
    "repo": "710850609/FnDepot",
    "url": "https://github.com/710850609/FnDepot",
+   "category": "release",
+   "available": true,
    "last_push": "2026-12-10T08:26:21Z",
    "release_fpks": [
     {
      "name": "fndepot.source-aarch64-0.0.2.fpk",
      "url": "https://github.com/710850609/FnDepot/releases/download/20260708/fndepot.source-aarch64-0.0.2.fpk",
-     "size": 383986,
-     "published": "2026-07-08T00:35:20Z"
+     "size": 383986
     },
     {
      "name": "fndepot.source-x86_64-0.0.2.fpk",
      "url": "https://github.com/710850609/FnDepot/releases/download/20260708/fndepot.source-x86_64-0.0.2.fpk",
-     "size": 383977,
-     "published": "2026-07-08T00:35:17Z"
+     "size": 383977
     },
     {
      "name": "fndepot.source-aarch64-0.0.3.fpk",
      "url": "https://github.com/710850609/FnDepot/releases/download/20260708-2/fndepot.source-aarch64-0.0.3.fpk",
      "size": 385418,
-     "published": "2026-07-08T06:24:23Z"
+     "published": "2026-07-08T06:24:30Z"
     },
     {
      "name": "fndepot.source-x86_64-0.0.3.fpk",
      "url": "https://github.com/710850609/FnDepot/releases/download/20260708-2/fndepot.source-x86_64-0.0.3.fpk",
      "size": 385413,
-     "published": "2026-07-08T06:24:29Z"
+     "published": "2026-07-08T06:24:30Z"
     },
     {
      "name": "fndepot.source-aarch64-0.0.1.fpk",
      "url": "https://github.com/710850609/FnDepot/releases/download/20260707/fndepot.source-aarch64-0.0.1.fpk",
      "size": 383876,
-     "published": "2026-07-07T08:38:39Z"
+     "published": "2026-07-07T08:39:05Z"
     },
     {
      "name": "fndepot.source-x86_64-0.0.1.fpk",
      "url": "https://github.com/710850609/FnDepot/releases/download/20260707/fndepot.source-x86_64-0.0.1.fpk",
      "size": 383878,
-     "published": "2026-07-07T08:38:42Z"
+     "published": "2026-07-07T08:39:05Z"
     }
    ],
+   "release_fpk_count_latest": 2,
    "tree_fpks": []
   },
   {
    "repo": "narrator-z/FnDepot",
    "url": "https://github.com/narrator-z/FnDepot",
+   "category": "release",
+   "available": true,
    "last_push": "2026-12-03T10:33:35Z",
    "release_fpks": [
     {
      "name": "moviepilot_all.fpk",
      "url": "https://github.com/narrator-z/FnDepot/releases/download/vmoviepilot-3.1.8/moviepilot_all.fpk",
-     "size": 34834,
-     "published": "2026-12-03T10:53:32Z"
+     "size": 34834
     },
     {
      "name": "loomyproxy_all.fpk",
@@ -15000,6 +14883,7 @@
      "published": "2026-07-13T08:36:09Z"
     }
    ],
+   "release_fpk_count_latest": 1,
    "tree_fpks": [
     "chat2api/chat2api_all.fpk",
     "loomyproxy/loomyproxy_all.fpk",
@@ -15010,19 +14894,19 @@
   {
    "repo": "DinDing1/FnDepot",
    "url": "https://github.com/DinDing1/FnDepot",
+   "category": "release",
+   "available": true,
    "last_push": "2026-05-10T01:58:27Z",
    "release_fpks": [
     {
      "name": "mediahub.fpk",
      "url": "https://github.com/DinDing1/FnDepot/releases/download/mediahub-1.1.3/mediahub.fpk",
-     "size": 84651873,
-     "published": "2026-07-24T02:17:49Z"
+     "size": 84651873
     },
     {
      "name": "mediahub_arm.fpk",
      "url": "https://github.com/DinDing1/FnDepot/releases/download/mediahub-1.1.3/mediahub_arm.fpk",
-     "size": 85145014,
-     "published": "2026-07-24T02:20:31Z"
+     "size": 85145014
     },
     {
      "name": "OneServer-v1.0.9-arm.fpk",
@@ -15037,32 +14921,33 @@
      "published": "2026-04-29T05:50:00Z"
     }
    ],
+   "release_fpk_count_latest": 2,
    "tree_fpks": []
   },
   {
    "repo": "ifsherlock/FnDepot",
    "url": "https://github.com/ifsherlock/FnDepot",
+   "category": "release",
+   "available": true,
    "last_push": "2026-05-26T19:15:40Z",
    "release_fpks": [
     {
      "name": "fpk-dockercopilot.fpk",
      "url": "https://github.com/ifsherlock/FnDepot/releases/download/v2.1.12/fpk-dockercopilot.fpk",
-     "size": 12762102,
-     "published": "2026-05-26T19:15:47Z"
+     "size": 12762102
     },
     {
      "name": "fpk-dockercopilot_arm.fpk",
      "url": "https://github.com/ifsherlock/FnDepot/releases/download/v2.1.12/fpk-dockercopilot_arm.fpk",
-     "size": 12030563,
-     "published": "2026-05-26T19:15:47Z"
+     "size": 12030563
     },
     {
      "name": "fpk-dockercopilot_x86.fpk",
      "url": "https://github.com/ifsherlock/FnDepot/releases/download/v2.1.12/fpk-dockercopilot_x86.fpk",
-     "size": 12762102,
-     "published": "2026-05-26T19:15:47Z"
+     "size": 12762102
     }
    ],
+   "release_fpk_count_latest": 3,
    "tree_fpks": [
     "fpk-dockercopilot/fpk-dockercopilot.fpk",
     "fpk-dockercopilot/fpk-dockercopilot_arm.fpk",
@@ -15072,27 +14957,27 @@
   {
    "repo": "yaya918/FnDepot",
    "url": "https://github.com/yaya918/FnDepot",
+   "category": "release",
+   "available": true,
    "last_push": "2026-12-10T15:37:43Z",
    "release_fpks": [
     {
      "name": "fpk-EpicAwesomeGamer.fpk",
      "url": "https://github.com/yaya918/FnDepot/releases/download/1.0.0/fpk-EpicAwesomeGamer.fpk",
-     "size": 721003662,
-     "published": "2026-05-22T06:29:47Z"
+     "size": 721003662
     },
     {
      "name": "fpk-factorio.fpk",
      "url": "https://github.com/yaya918/FnDepot/releases/download/1.0.0/fpk-factorio.fpk",
-     "size": 89265907,
-     "published": "2026-01-05T06:09:25Z"
+     "size": 89265907
     },
     {
      "name": "fpk-suwayomi.fpk",
      "url": "https://github.com/yaya918/FnDepot/releases/download/1.0.0/fpk-suwayomi.fpk",
-     "size": 324280518,
-     "published": "2026-01-06T01:07:51Z"
+     "size": 324280518
     }
    ],
+   "release_fpk_count_latest": 3,
    "tree_fpks": [
     "fpk-bark/fpk-bark.fpk",
     "fpk-icloud-photos/fpk-icloud-photos.fpk",
@@ -15107,13 +14992,14 @@
   {
    "repo": "0999we/FnDepot",
    "url": "https://github.com/0999we/FnDepot",
+   "category": "release",
+   "available": true,
    "last_push": "2026-06-30T15:01:06Z",
    "release_fpks": [
     {
      "name": "iscsi-manager.fpk",
      "url": "https://github.com/0999we/FnDepot/releases/download/1.0.1/iscsi-manager.fpk",
-     "size": 10975604,
-     "published": "2026-03-08T12:45:39Z"
+     "size": 10975604
     },
     {
      "name": "wordmbdy-1.0.0-x86.fpk",
@@ -15122,6 +15008,7 @@
      "published": "2026-01-17T18:02:43Z"
     }
    ],
+   "release_fpk_count_latest": 1,
    "tree_fpks": [
     "iscsi-manager/iscsi-manager.fpk"
    ]
@@ -15129,21 +15016,22 @@
   {
    "repo": "ccyo-fang/FnDepot",
    "url": "https://github.com/ccyo-fang/FnDepot",
+   "category": "release",
+   "available": true,
    "last_push": "2026-09-16T06:24:43Z",
    "release_fpks": [
     {
      "name": "hidns-2.1.2-x86.fpk",
      "url": "https://github.com/ccyo-fang/FnDepot/releases/download/FnDepot/hidns-2.1.2-x86.fpk",
-     "size": 47461599,
-     "published": "2026-09-09T16:59:39Z"
+     "size": 47461599
     },
     {
      "name": "moviepilot-v2.fpk",
      "url": "https://github.com/ccyo-fang/FnDepot/releases/download/FnDepot/moviepilot-v2.fpk",
-     "size": 209104,
-     "published": "2026-08-03T06:12:42Z"
+     "size": 209104
     }
    ],
+   "release_fpk_count_latest": 2,
    "tree_fpks": [
     "moviepilot-v2/moviepilot-v2.fpk"
    ]
@@ -15151,13 +15039,14 @@
   {
    "repo": "EWEDLCM/FnDepot",
    "url": "https://github.com/EWEDLCM/FnDepot",
+   "category": "release",
+   "available": true,
    "last_push": "2026-12-10T06:10:23Z",
    "release_fpks": [
     {
      "name": "fndepot.v0.4.6.fpk",
      "url": "https://github.com/EWEDLCM/FnDepot/releases/download/v0.4.6/fndepot.v0.4.6.fpk",
-     "size": 10283210,
-     "published": "2026-09-17T17:18:34Z"
+     "size": 10283210
     },
     {
      "name": "fndepot.v0.3.2.fpk",
@@ -15166,6 +15055,7 @@
      "published": "2025-11-29T12:20:35Z"
     }
    ],
+   "release_fpk_count_latest": 1,
    "tree_fpks": [
     "Lucky/Lucky_arm.fpk",
     "Lucky/Lucky_x86.fpk",
@@ -15179,49 +15069,54 @@
   {
    "repo": "wanjianmojun/FnDepot",
    "url": "https://github.com/wanjianmojun/FnDepot",
+   "category": "release",
+   "available": true,
    "last_push": "2026-08-20T09:19:54Z",
    "release_fpks": [
     {
      "name": "easydown-arm-1.3.38.fpk",
      "url": "https://github.com/wanjianmojun/FnDepot/releases/download/1.3.38/easydown-arm-1.3.38.fpk",
-     "size": 42747641,
-     "published": "2026-04-21T07:42:55Z"
+     "size": 42747641
     },
     {
      "name": "easydown-x86-1.3.38.fpk",
      "url": "https://github.com/wanjianmojun/FnDepot/releases/download/1.3.38/easydown-x86-1.3.38.fpk",
-     "size": 45302833,
-     "published": "2026-04-21T07:42:55Z"
+     "size": 45302833
     }
    ],
+   "release_fpk_count_latest": 2,
    "tree_fpks": []
   },
   {
    "repo": "KKKK987/FnDepot",
    "url": "https://github.com/KKKK987/FnDepot",
+   "category": "release",
+   "available": true,
    "last_push": "2025-12-21T16:26:29Z",
    "release_fpks": [
     {
      "name": "xiaosongshu-0.1.2-3250952-amd64.fpk",
      "url": "https://github.com/KKKK987/FnDepot/releases/download/xiaosongshu/xiaosongshu-0.1.2-3250952-amd64.fpk",
-     "size": 2507167,
-     "published": "2025-12-18T05:37:15Z"
+     "size": 2507167
     }
    ],
+   "release_fpk_count_latest": 1,
    "tree_fpks": []
   },
   {
    "repo": "mac1256/FnDepot",
    "url": "https://github.com/mac1256/FnDepot",
+   "category": "release",
+   "available": true,
    "last_push": "2026-03-13T06:55:35Z",
    "release_fpks": [
     {
      "name": "nodejs_v22-arm.fpk",
      "url": "https://github.com/mac1256/FnDepot/releases/download/1.0/nodejs_v22-arm.fpk",
-     "size": 54305373,
-     "published": "2026-02-19T14:48:33Z"
+     "size": 54305373
     }
    ],
+   "release_fpk_count_latest": 1,
    "tree_fpks": [
     "decotv-arm/decotv-arm.fpk",
     "decotv/decotv.fpk",
@@ -15239,15 +15134,17 @@
   {
    "repo": "nx5888/FnDepot",
    "url": "https://github.com/nx5888/FnDepot",
+   "category": "release",
+   "available": true,
    "last_push": "2026-05-13T03:59:11Z",
    "release_fpks": [
     {
      "name": "chat2api.fpk",
      "url": "https://github.com/nx5888/FnDepot/releases/download/v1.3.4/chat2api.fpk",
-     "size": 3943603,
-     "published": "2026-05-13T03:56:59Z"
+     "size": 3943603
     }
    ],
+   "release_fpk_count_latest": 1,
    "tree_fpks": [
     "chat2api/chat2api.fpk"
    ]
@@ -15255,15 +15152,17 @@
   {
    "repo": "zyp1690/FnDepot",
    "url": "https://github.com/zyp1690/FnDepot",
+   "category": "release",
+   "available": true,
    "last_push": "2026-11-27T04:03:53Z",
    "release_fpks": [
     {
      "name": "duanju.v1.1.0.fpk",
      "url": "https://github.com/zyp1690/FnDepot/releases/download/duanju/duanju.v1.1.0.fpk",
-     "size": 40106648,
-     "published": "2026-09-09T10:56:34Z"
+     "size": 40106648
     }
    ],
+   "release_fpk_count_latest": 1,
    "tree_fpks": [
     "iptv-api/iptv-api-v1.7.3-x86.fpk",
     "kerkerker/kerkerker-1.0.0-x86.fpk",
@@ -15273,6 +15172,1359 @@
     "relaymgr/relaymgr-1.2.4-x86_64.fpk",
     "relaymgr/relaymgr-1.2.5-x86_64.fpk",
     "splayer/splayer-3.0.0-beta.9-x86.fpk"
+   ]
+  },
+  {
+   "repo": "18926922221-lab/FnDepot",
+   "url": "https://github.com/18926922221-lab/FnDepot",
+   "category": "tree",
+   "available": true,
+   "last_push": "2026-08-21T13:42:33Z",
+   "release_fpks": [],
+   "release_fpk_count_latest": 0,
+   "tree_fpks": [
+    "fnclearup/fnclearup.fpk",
+    "fngetcookie/fngetcookie.fpk",
+    "fnlogpush/fnlogpush.fpk",
+    "fnm3u8/fnm3u8.fpk",
+    "fnm3u8dl/fnm3u8dl.fpk",
+    "fnytdlp/fnytdlp.fpk",
+    "usbrsync/usbrsync.fpk"
+   ]
+  },
+  {
+   "repo": "33205q/FnDepot",
+   "url": "https://github.com/33205q/FnDepot",
+   "category": "none",
+   "available": true,
+   "last_push": "2026-06-19T20:29:18Z",
+   "release_fpks": [],
+   "release_fpk_count_latest": 0,
+   "tree_fpks": []
+  },
+  {
+   "repo": "aaatechx/FnDepot",
+   "url": "https://github.com/aaatechx/FnDepot",
+   "category": "tree",
+   "available": true,
+   "last_push": "2026-01-25T03:37:50Z",
+   "release_fpks": [],
+   "release_fpk_count_latest": 0,
+   "tree_fpks": [
+    "fntermx/fntermx.fpk"
+   ]
+  },
+  {
+   "repo": "aeson70/FnDepot",
+   "url": "https://github.com/aeson70/FnDepot",
+   "category": "tree",
+   "available": true,
+   "last_push": "2026-07-01T23:23:28Z",
+   "release_fpks": [],
+   "release_fpk_count_latest": 0,
+   "tree_fpks": [
+    "fpk-bark/fpk-bark.fpk",
+    "fpk-icloud-photos/fpk-icloud-photos.fpk",
+    "fpk-ovs-switch-fn/OVSSwitch_arm.fpk",
+    "fpk-ovs-switch-fn/OVSSwitch_x86.fpk",
+    "fpk-quark-auto-save/fpk-quark-auto-save.fpk",
+    "fpk-rustdesk-server/rustdesk-server_arm.fpk",
+    "fpk-rustdesk-server/rustdesk-server_x86.fpk",
+    "fpk-scrypted/fpk-scrypted.fpk"
+   ]
+  },
+  {
+   "repo": "ahtian928/FnDepot",
+   "url": "https://github.com/ahtian928/FnDepot",
+   "category": "tree",
+   "available": true,
+   "last_push": "2025-12-01T04:02:35Z",
+   "release_fpks": [],
+   "release_fpk_count_latest": 0,
+   "tree_fpks": [
+    "fntermx/fntermx.fpk"
+   ]
+  },
+  {
+   "repo": "ai2ku/FnDepot",
+   "url": "https://github.com/ai2ku/FnDepot",
+   "category": "tree",
+   "available": true,
+   "last_push": "2026-01-22T03:54:54Z",
+   "release_fpks": [],
+   "release_fpk_count_latest": 0,
+   "tree_fpks": [
+    "FakeHTTP/FakeHTTP.fpk",
+    "FakeSIP/FakeSIP.fpk",
+    "Mihomo-arm64/Mihomo-arm64.fpk",
+    "Mihomo-armv7/Mihomo-armv7.fpk",
+    "Mihomo/Mihomo.fpk",
+    "MihomoV2/MihomoV2.fpk",
+    "UnlockMusic/UnlockMusic.fpk"
+   ]
+  },
+  {
+   "repo": "avicii0129ccc-creator/FnDepot",
+   "url": "https://github.com/avicii0129ccc-creator/FnDepot",
+   "category": "tree",
+   "available": true,
+   "last_push": "2026-07-13T08:36:10Z",
+   "release_fpks": [],
+   "release_fpk_count_latest": 0,
+   "tree_fpks": [
+    "MoviePilot/MoviePilot_all.fpk",
+    "traefik/traefik_all.fpk"
+   ]
+  },
+  {
+   "repo": "boater-man/FnDepot",
+   "url": "https://github.com/boater-man/FnDepot",
+   "category": "tree",
+   "available": true,
+   "last_push": "2026-03-15T14:17:34Z",
+   "release_fpks": [],
+   "release_fpk_count_latest": 0,
+   "tree_fpks": [
+    "comission/comission.fpk",
+    "pixelbeans/pixelbeans.fpk"
+   ]
+  },
+  {
+   "repo": "Brian099/FnDepot",
+   "url": "https://github.com/Brian099/FnDepot",
+   "category": "none",
+   "available": true,
+   "last_push": "2026-12-10T10:30:58Z",
+   "release_fpks": [],
+   "release_fpk_count_latest": 0,
+   "tree_fpks": []
+  },
+  {
+   "repo": "ByronChen7/FnDepot",
+   "url": "https://github.com/ByronChen7/FnDepot",
+   "category": "tree",
+   "available": true,
+   "last_push": "2025-11-30T11:06:25Z",
+   "release_fpks": [],
+   "release_fpk_count_latest": 0,
+   "tree_fpks": [
+    "customIcon/customIcon.fpk"
+   ]
+  },
+  {
+   "repo": "ctllo-bit/FnDepot",
+   "url": "https://github.com/ctllo-bit/FnDepot",
+   "category": "tree",
+   "available": true,
+   "last_push": "2026-09-29T00:08:22Z",
+   "release_fpks": [],
+   "release_fpk_count_latest": 0,
+   "tree_fpks": [
+    "beKing/beKing.fpk",
+    "clawstrike/clawstrike.fpk",
+    "coder-docker/coder-docker.fpk",
+    "coder/coder-amd64.fpk",
+    "coder/coder-arm64.fpk",
+    "cpolar-Native/cpolar-Native.fpk",
+    "cpolar/cpolar.fpk",
+    "cpuFind/cpuFind.fpk",
+    "cuber/cuber.fpk",
+    "ddnsto/ddnsto.fpk",
+    "dzk3d/dzk3d.fpk",
+    "eaglercraft/eaglercraft.fpk",
+    "fruit/fruit.fpk",
+    "fusion/fusion.fpk",
+    "goldfishies/goldfishies.fpk",
+    "greaterwms/greaterwms.fpk",
+    "gridmerge/gridmerge.fpk",
+    "hamsters/hamsters.fpk",
+    "hermes/hermes.fpk",
+    "jilehe/jilehe.fpk",
+    "lifeRestart/lifeRestart.fpk",
+    "natpierce/natpierce.fpk",
+    "panorama/panorama.fpk",
+    "playgl/playgl.fpk",
+    "pvz-portable/pvz-portable.fpk",
+    "pvz2-gardendless/pvz2-gardendless.fpk",
+    "qRubiks/qRubiks.fpk",
+    "stickFigure/stickFigure.fpk",
+    "subwaySurfers/subwaySurfers.fpk",
+    "templeRun2/templeRun2.fpk",
+    "tenfellos/tenfellos.fpk",
+    "tombRunner/tombRunner.fpk",
+    "we-mp-rss/we-mp-rss.fpk",
+    "webMC/webMC.fpk",
+    "webcs/webcs copy.fpk",
+    "webcs/webcs.fpk",
+    "webintosh/webintosh.fpk",
+    "webtop/webtop.fpk",
+    "winxp/winxp.fpk",
+    "xiaomusic/xiaomusic.fpk"
+   ]
+  },
+  {
+   "repo": "dahe6688/FnDepot",
+   "url": "https://github.com/dahe6688/FnDepot",
+   "category": "tree",
+   "available": true,
+   "last_push": "2026-03-02T16:15:34Z",
+   "release_fpks": [],
+   "release_fpk_count_latest": 0,
+   "tree_fpks": [
+    "fntermx/fntermx.fpk"
+   ]
+  },
+  {
+   "repo": "damadingding/FnDepot",
+   "url": "https://github.com/damadingding/FnDepot",
+   "category": "tree",
+   "available": true,
+   "last_push": "2026-05-22T14:06:54Z",
+   "release_fpks": [],
+   "release_fpk_count_latest": 0,
+   "tree_fpks": [
+    "fpk-bark/fpk-bark.fpk",
+    "fpk-icloud-photos/fpk-icloud-photos.fpk",
+    "fpk-quark-auto-save/fpk-quark-auto-save.fpk",
+    "fpk-rustdesk-server/rustdesk-server_arm.fpk",
+    "fpk-rustdesk-server/rustdesk-server_x86.fpk",
+    "fpk-scrypted/fpk-scrypted.fpk"
+   ]
+  },
+  {
+   "repo": "DavidAugust03/FnDepot",
+   "url": "https://github.com/DavidAugust03/FnDepot",
+   "category": "tree",
+   "available": true,
+   "last_push": "2026-01-25T03:37:50Z",
+   "release_fpks": [],
+   "release_fpk_count_latest": 0,
+   "tree_fpks": [
+    "fntermx/fntermx.fpk"
+   ]
+  },
+  {
+   "repo": "DongShull/FnDepot",
+   "url": "https://github.com/DongShull/FnDepot",
+   "category": "tree",
+   "available": true,
+   "last_push": "2025-12-01T04:02:35Z",
+   "release_fpks": [],
+   "release_fpk_count_latest": 0,
+   "tree_fpks": [
+    "fntermx/fntermx.fpk"
+   ]
+  },
+  {
+   "repo": "DPanel-dev/FnDepot",
+   "url": "https://github.com/DPanel-dev/FnDepot",
+   "category": "none",
+   "available": true,
+   "last_push": "2026-12-03T10:38:19Z",
+   "release_fpks": [],
+   "release_fpk_count_latest": 0,
+   "tree_fpks": []
+  },
+  {
+   "repo": "dysfwhq/FnDepot",
+   "url": "https://github.com/dysfwhq/FnDepot",
+   "category": "tree",
+   "available": true,
+   "last_push": "2026-05-01T11:16:40Z",
+   "release_fpks": [],
+   "release_fpk_count_latest": 0,
+   "tree_fpks": [
+    "beKing/beKing.fpk",
+    "clawstrike/clawstrike.fpk",
+    "coder/coder.fpk",
+    "cpolar-Native/cpolar-Native.fpk",
+    "cpolar/cpolar.fpk",
+    "cpuFind/cpuFind.fpk",
+    "cuber/cuber.fpk",
+    "ddnsto/ddnsto.fpk",
+    "eaglercraft/eaglercraft.fpk",
+    "fruit/fruit.fpk",
+    "fusion/fusion.fpk",
+    "greaterwms/greaterwms.fpk",
+    "gridmerge/gridmerge.fpk",
+    "hermes/hermes.fpk",
+    "panorama/panorama.fpk",
+    "pvz2-gardendless/pvz2-gardendless.fpk",
+    "qRubiks/qRubiks.fpk",
+    "stickFigure/stickFigure.fpk",
+    "subwaySurfers/subwaySurfers.fpk",
+    "templeRun2/templeRun2.fpk",
+    "tenfellos/tenfellos.fpk",
+    "tombRunner/tombRunner.fpk",
+    "ubuntu-xfce/ubuntu-xfce.fpk",
+    "vs-code/vs-code.fpk",
+    "we-mp-rss/we-mp-rss.fpk",
+    "webMC/webMC.fpk",
+    "webcs/webcs copy.fpk",
+    "webcs/webcs.fpk",
+    "webintosh/webintosh.fpk",
+    "winxp/winxp.fpk",
+    "xiaomusic/xiaomusic.fpk"
+   ]
+  },
+  {
+   "repo": "DYXIAOMA/FnDepot",
+   "url": "https://github.com/DYXIAOMA/FnDepot",
+   "category": "tree",
+   "available": true,
+   "last_push": "2025-12-19T08:37:25Z",
+   "release_fpks": [],
+   "release_fpk_count_latest": 0,
+   "tree_fpks": [
+    "customIcon/customIcon.fpk"
+   ]
+  },
+  {
+   "repo": "FNOSP/FnDepot",
+   "url": "https://github.com/FNOSP/FnDepot",
+   "category": "tree",
+   "available": true,
+   "last_push": "2025-11-30T11:06:25Z",
+   "release_fpks": [],
+   "release_fpk_count_latest": 0,
+   "tree_fpks": [
+    "customIcon/customIcon.fpk"
+   ]
+  },
+  {
+   "repo": "fyzhu/FnDepot",
+   "url": "https://github.com/fyzhu/FnDepot",
+   "category": "tree",
+   "available": true,
+   "last_push": "2026-12-04T15:00:47Z",
+   "release_fpks": [],
+   "release_fpk_count_latest": 0,
+   "tree_fpks": [
+    "kodbox/kodbox.fpk",
+    "lunatv-enhanced/lunatv-enhanced.fpk",
+    "panhub/panhub.fpk",
+    "pansou/pansou.fpk"
+   ]
+  },
+  {
+   "repo": "ganx2024/FnDepot",
+   "url": "https://github.com/ganx2024/FnDepot",
+   "category": "tree",
+   "available": true,
+   "last_push": "2025-12-12T06:14:33Z",
+   "release_fpks": [],
+   "release_fpk_count_latest": 0,
+   "tree_fpks": [
+    "fn-msedge/fn-msedge.fpk",
+    "fn-open-vm-tools/fn-open-vm-tools.fpk",
+    "fn-qemu-ga/fn-qemu-ga.fpk",
+    "fn-scheduler/fn-scheduler.fpk",
+    "fn-sshd-config/fn-sshd-config.fpk",
+    "fn-terminal/fn-terminal.fpk"
+   ]
+  },
+  {
+   "repo": "Gao-Yimeng/FnDepot",
+   "url": "https://github.com/Gao-Yimeng/FnDepot",
+   "category": "tree",
+   "available": true,
+   "last_push": "2026-01-25T03:37:50Z",
+   "release_fpks": [],
+   "release_fpk_count_latest": 0,
+   "tree_fpks": [
+    "fntermx/fntermx.fpk"
+   ]
+  },
+  {
+   "repo": "Geeeeeker/FnDepot",
+   "url": "https://github.com/Geeeeeker/FnDepot",
+   "category": "tree",
+   "available": true,
+   "last_push": "2026-04-23T14:09:17Z",
+   "release_fpks": [],
+   "release_fpk_count_latest": 0,
+   "tree_fpks": [
+    "Teamspeaker/Teamspeaker.fpk",
+    "UnlockMusic/UnlockMusic.fpk"
+   ]
+  },
+  {
+   "repo": "Haorran/FnDepot",
+   "url": "https://github.com/Haorran/FnDepot",
+   "category": "tree",
+   "available": true,
+   "last_push": "2026-06-17T15:30:31Z",
+   "release_fpks": [],
+   "release_fpk_count_latest": 0,
+   "tree_fpks": [
+    "bitmagnet/bitmagnet.fpk"
+   ]
+  },
+  {
+   "repo": "harbiu317/FnDepot",
+   "url": "https://github.com/harbiu317/FnDepot",
+   "category": "none",
+   "available": true,
+   "last_push": "2026-04-30T09:52:36Z",
+   "release_fpks": [],
+   "release_fpk_count_latest": 0,
+   "tree_fpks": []
+  },
+  {
+   "repo": "hepp995/FnDepot",
+   "url": "https://github.com/hepp995/FnDepot",
+   "category": "tree",
+   "available": true,
+   "last_push": "2026-02-06T06:58:46Z",
+   "release_fpks": [],
+   "release_fpk_count_latest": 0,
+   "tree_fpks": [
+    "BitMeteor/BitMeteor.fpk",
+    "EasyTier/EasyTier.fpk",
+    "FakeHTTP/FakeHTTP.fpk",
+    "FakeSIP/FakeSIP.fpk",
+    "Filebrowser/Filebrowser.fpk",
+    "Fluxor/Fluxor.fpk",
+    "Golang/Golang.fpk",
+    "Komga/Komga.fpk",
+    "PeerBanHelper/PeerBanHelper.fpk",
+    "Teamspeaker/Teamspeaker.fpk",
+    "UnlockMusic/UnlockMusic.fpk",
+    "cloudsaver/cloudsaver.fpk",
+    "qBittorrent-Enhanced/qBittorrent-Enhanced.fpk",
+    "uptime-kuma/uptime-kuma.fpk"
+   ]
+  },
+  {
+   "repo": "hexianhui/FnDepot",
+   "url": "https://github.com/hexianhui/FnDepot",
+   "category": "tree",
+   "available": true,
+   "last_push": "2026-03-02T16:15:34Z",
+   "release_fpks": [],
+   "release_fpk_count_latest": 0,
+   "tree_fpks": [
+    "fntermx/fntermx.fpk"
+   ]
+  },
+  {
+   "repo": "hhxs2025/FnDepot",
+   "url": "https://github.com/hhxs2025/FnDepot",
+   "category": "tree",
+   "available": true,
+   "last_push": "2026-11-16T16:05:24Z",
+   "release_fpks": [],
+   "release_fpk_count_latest": 0,
+   "tree_fpks": [
+    "cloud-bijia/cloud-bijia-1.0.1.fpk",
+    "cloud-bijia/cloud-bijia-1.0.2-x86.fpk",
+    "cloud-collection/cloud-collection-1.0.2-x86.fpk",
+    "cloud-collection/cloud-collection-1.1.0-x86.fpk",
+    "cloud-collection/cloud-collection-1.2.0-x86.fpk",
+    "cloud-members/cloud-members-1.0.0-x86.fpk",
+    "cloud-members/cloud-members-1.2.0.fpk",
+    "cloud-resources/cloud-resources-1.2.1-x86-so.fpk",
+    "fn-appstores-client/fn-appstores-client-2.10.0-all.fpk"
+   ]
+  },
+  {
+   "repo": "htnanako/FnDepot",
+   "url": "https://github.com/htnanako/FnDepot",
+   "category": "tree",
+   "available": true,
+   "last_push": "2025-11-30T12:52:41Z",
+   "release_fpks": [],
+   "release_fpk_count_latest": 0,
+   "tree_fpks": [
+    "notifyhub/notifyhub.fpk"
+   ]
+  },
+  {
+   "repo": "huqingyun890/FnDepot",
+   "url": "https://github.com/huqingyun890/FnDepot",
+   "category": "tree",
+   "available": true,
+   "last_push": "2026-11-26T00:03:15Z",
+   "release_fpks": [],
+   "release_fpk_count_latest": 0,
+   "tree_fpks": [
+    "Lucky/Lucky_arm.fpk",
+    "Lucky/Lucky_x86.fpk",
+    "flatcms/flatcms.fpk",
+    "flatnas/flatnas.fpk",
+    "fntermx/fpk/fntermx_v1.1.7.fpk",
+    "fntermx/fpk/fntermx_v1.1.9.fpk",
+    "picoclaw/picoclaw.fpk"
+   ]
+  },
+  {
+   "repo": "iherwo/FnDepot",
+   "url": "https://github.com/iherwo/FnDepot",
+   "category": "tree",
+   "available": true,
+   "last_push": "2025-11-24T11:27:48Z",
+   "release_fpks": [],
+   "release_fpk_count_latest": 0,
+   "tree_fpks": [
+    "fntermx/fntermx.fpk",
+    "gotty/gotty.fpk"
+   ]
+  },
+  {
+   "repo": "IMGZCQ/FnDepot",
+   "url": "https://github.com/IMGZCQ/FnDepot",
+   "category": "tree",
+   "available": true,
+   "last_push": "2026-12-10T07:56:05Z",
+   "release_fpks": [],
+   "release_fpk_count_latest": 0,
+   "tree_fpks": [
+    "fncube/fncube.fpk",
+    "fndesk/fndesk.fpk"
+   ]
+  },
+  {
+   "repo": "JackLu2025/FnDepot",
+   "url": "https://github.com/JackLu2025/FnDepot",
+   "category": "tree",
+   "available": true,
+   "last_push": "2026-02-26T11:48:28Z",
+   "release_fpks": [],
+   "release_fpk_count_latest": 0,
+   "tree_fpks": [
+    "armtest/armtest.fpk",
+    "fntermx/fntermx.fpk"
+   ]
+  },
+  {
+   "repo": "Jasonworkharder/FnDepot",
+   "url": "https://github.com/Jasonworkharder/FnDepot",
+   "category": "tree",
+   "available": true,
+   "last_push": "2026-03-02T16:15:34Z",
+   "release_fpks": [],
+   "release_fpk_count_latest": 0,
+   "tree_fpks": [
+    "fntermx/fntermx.fpk"
+   ]
+  },
+  {
+   "repo": "jianzhichu/FnDepot",
+   "url": "https://github.com/jianzhichu/FnDepot",
+   "category": "tree",
+   "available": true,
+   "last_push": "2026-12-08T15:54:20Z",
+   "release_fpks": [],
+   "release_fpk_count_latest": 0,
+   "tree_fpks": [
+    "dy.net/com.dysync.x64.fpk",
+    "dy.net/com.jianzhichu.dysync.fpk",
+    "dy.net/dy.net.fpk"
+   ]
+  },
+  {
+   "repo": "jiayile/FnDepot",
+   "url": "https://github.com/jiayile/FnDepot",
+   "category": "tree",
+   "available": true,
+   "last_push": "2026-04-17T10:27:44Z",
+   "release_fpks": [],
+   "release_fpk_count_latest": 0,
+   "tree_fpks": [
+    "fntermx/fntermx.fpk"
+   ]
+  },
+  {
+   "repo": "kalisgp-cmyk/FnDepot",
+   "url": "https://github.com/kalisgp-cmyk/FnDepot",
+   "category": "tree",
+   "available": true,
+   "last_push": "2026-02-09T12:12:33Z",
+   "release_fpks": [],
+   "release_fpk_count_latest": 0,
+   "tree_fpks": [
+    "fntermx/fntermx.fpk"
+   ]
+  },
+  {
+   "repo": "killing4316/FnDepot",
+   "url": "https://github.com/killing4316/FnDepot",
+   "category": "tree",
+   "available": true,
+   "last_push": "2026-03-02T16:15:34Z",
+   "release_fpks": [],
+   "release_fpk_count_latest": 0,
+   "tree_fpks": [
+    "fntermx/fntermx.fpk"
+   ]
+  },
+  {
+   "repo": "leo334455/FnDepot",
+   "url": "https://github.com/leo334455/FnDepot",
+   "category": "tree",
+   "available": true,
+   "last_push": "2026-02-16T05:19:31Z",
+   "release_fpks": [],
+   "release_fpk_count_latest": 0,
+   "tree_fpks": [
+    "fntermx/fntermx.fpk"
+   ]
+  },
+  {
+   "repo": "LI1223081906/FnDepot",
+   "url": "https://github.com/LI1223081906/FnDepot",
+   "category": "none",
+   "available": true,
+   "last_push": "2026-08-22T20:51:11Z",
+   "release_fpks": [],
+   "release_fpk_count_latest": 0,
+   "tree_fpks": []
+  },
+  {
+   "repo": "lisi009216/FnDepot",
+   "url": "https://github.com/lisi009216/FnDepot",
+   "category": "tree",
+   "available": true,
+   "last_push": "2026-06-30T22:34:54Z",
+   "release_fpks": [],
+   "release_fpk_count_latest": 0,
+   "tree_fpks": [
+    "beKing/beKing.fpk",
+    "clawstrike/clawstrike.fpk",
+    "coder/coder.fpk",
+    "cpolar-Native/cpolar-Native.fpk",
+    "cpolar/cpolar.fpk",
+    "cpuFind/cpuFind.fpk",
+    "cuber/cuber.fpk",
+    "ddnsto/ddnsto.fpk",
+    "eaglercraft/eaglercraft.fpk",
+    "fruit/fruit.fpk",
+    "fusion/fusion.fpk",
+    "greaterwms/greaterwms.fpk",
+    "gridmerge/gridmerge.fpk",
+    "hermes/hermes.fpk",
+    "lifeRestart/lifeRestart.fpk",
+    "natpierce/natpierce.fpk",
+    "panorama/panorama.fpk",
+    "pvz-portable/pvz-portable.fpk",
+    "pvz2-gardendless/pvz2-gardendless.fpk",
+    "qRubiks/qRubiks.fpk",
+    "stickFigure/stickFigure.fpk",
+    "subwaySurfers/subwaySurfers.fpk",
+    "templeRun2/templeRun2.fpk",
+    "tenfellos/tenfellos.fpk",
+    "tombRunner/tombRunner.fpk",
+    "vs-code/vs-code.fpk",
+    "we-mp-rss/we-mp-rss.fpk",
+    "webMC/webMC.fpk",
+    "webcs/webcs copy.fpk",
+    "webcs/webcs.fpk",
+    "webintosh/webintosh.fpk",
+    "winxp/winxp.fpk",
+    "xiaomusic/xiaomusic.fpk"
+   ]
+  },
+  {
+   "repo": "ljy147300/FnDepot",
+   "url": "https://github.com/ljy147300/FnDepot",
+   "category": "tree",
+   "available": true,
+   "last_push": "2025-11-24T11:27:48Z",
+   "release_fpks": [],
+   "release_fpk_count_latest": 0,
+   "tree_fpks": [
+    "fntermx/fntermx.fpk",
+    "gotty/gotty.fpk"
+   ]
+  },
+  {
+   "repo": "lsp696/FnDepot",
+   "url": "https://github.com/lsp696/FnDepot",
+   "category": "tree",
+   "available": true,
+   "last_push": "2026-03-17T14:02:30Z",
+   "release_fpks": [],
+   "release_fpk_count_latest": 0,
+   "tree_fpks": [
+    "FakeHTTP/FakeHTTP.fpk",
+    "FakeSIP/FakeSIP.fpk",
+    "Teamspeaker/Teamspeaker.fpk",
+    "UnlockMusic/UnlockMusic.fpk"
+   ]
+  },
+  {
+   "repo": "lxc763092/FnDepot",
+   "url": "https://github.com/lxc763092/FnDepot",
+   "category": "tree",
+   "available": true,
+   "last_push": "2026-01-31T08:58:13Z",
+   "release_fpks": [],
+   "release_fpk_count_latest": 0,
+   "tree_fpks": [
+    "BitMeteor/BitMeteor.fpk",
+    "FakeHTTP/FakeHTTP.fpk",
+    "FakeSIP/FakeSIP.fpk",
+    "Filebrowser/Filebrowser.fpk",
+    "Fluxor/Fluxor.fpk",
+    "PeerBanHelper/PeerBanHelper.fpk",
+    "Teamspeaker/Teamspeaker.fpk",
+    "UnlockMusic/UnlockMusic.fpk",
+    "cloudsaver/cloudsaver.fpk"
+   ]
+  },
+  {
+   "repo": "lyh141214/FnDepot",
+   "url": "https://github.com/lyh141214/FnDepot",
+   "category": "tree",
+   "available": true,
+   "last_push": "2026-07-01T23:23:28Z",
+   "release_fpks": [],
+   "release_fpk_count_latest": 0,
+   "tree_fpks": [
+    "fpk-bark/fpk-bark.fpk",
+    "fpk-icloud-photos/fpk-icloud-photos.fpk",
+    "fpk-ovs-switch-fn/OVSSwitch_arm.fpk",
+    "fpk-ovs-switch-fn/OVSSwitch_x86.fpk",
+    "fpk-quark-auto-save/fpk-quark-auto-save.fpk",
+    "fpk-rustdesk-server/rustdesk-server_arm.fpk",
+    "fpk-rustdesk-server/rustdesk-server_x86.fpk",
+    "fpk-scrypted/fpk-scrypted.fpk"
+   ]
+  },
+  {
+   "repo": "magiccode1412/FnDepot",
+   "url": "https://github.com/magiccode1412/FnDepot",
+   "category": "tree",
+   "available": true,
+   "last_push": "2026-10-12T12:04:27Z",
+   "release_fpks": [],
+   "release_fpk_count_latest": 0,
+   "tree_fpks": [
+    "packages/dombridge-1.0.6-x86.fpk",
+    "packages/magic-bililivego-0.8.2-all.fpk",
+    "packages/magic-bilisync-2.11.1-all.fpk",
+    "packages/magic-ddnsgo-6.17.7-all.fpk",
+    "packages/magic-fnmessagebot-2.3.0-all.fpk",
+    "packages/magic-qiandao-1.0.0-all.fpk",
+    "packages/magic-qinglong-2.21.0-all.fpk",
+    "packages/magic-speedtest-6.2.1-all.fpk",
+    "packages/magic-splayer-3.1.1-all.fpk",
+    "packages/magic-uptimekuma-2.5.3-all.fpk",
+    "projects/dombridge/dombridge-1.0.6-x86.fpk"
+   ]
+  },
+  {
+   "repo": "mah1618/FnDepot",
+   "url": "https://github.com/mah1618/FnDepot",
+   "category": "tree",
+   "available": true,
+   "last_push": "2026-01-31T10:58:56Z",
+   "release_fpks": [],
+   "release_fpk_count_latest": 0,
+   "tree_fpks": [
+    "fn-msedge/fn-msedge.fpk",
+    "fn-open-vm-tools/fn-open-vm-tools.fpk",
+    "fn-qemu-ga/fn-qemu-ga.fpk",
+    "fn-scheduler/fn-scheduler.fpk",
+    "fn-sshd-config/fn-sshd-config.fpk",
+    "fn-terminal/fn-terminal.fpk"
+   ]
+  },
+  {
+   "repo": "meimolihan/FnDepot",
+   "url": "https://github.com/meimolihan/FnDepot",
+   "category": "tree",
+   "available": true,
+   "last_push": "2026-07-01T23:23:28Z",
+   "release_fpks": [],
+   "release_fpk_count_latest": 0,
+   "tree_fpks": [
+    "fpk-bark/fpk-bark.fpk",
+    "fpk-icloud-photos/fpk-icloud-photos.fpk",
+    "fpk-ovs-switch-fn/OVSSwitch_arm.fpk",
+    "fpk-ovs-switch-fn/OVSSwitch_x86.fpk",
+    "fpk-quark-auto-save/fpk-quark-auto-save.fpk",
+    "fpk-rustdesk-server/rustdesk-server_arm.fpk",
+    "fpk-rustdesk-server/rustdesk-server_x86.fpk",
+    "fpk-scrypted/fpk-scrypted.fpk"
+   ]
+  },
+  {
+   "repo": "moxyis/FnDepot",
+   "url": "https://github.com/moxyis/FnDepot",
+   "category": "tree",
+   "available": true,
+   "last_push": "2026-12-08T17:52:28Z",
+   "release_fpks": [],
+   "release_fpk_count_latest": 0,
+   "tree_fpks": [
+    "fnnas_MySQL/fnnas_MySQL.fpk",
+    "fpk-cloudreve/arm/fpk-cloudreve-arm-v4.10.1.fpk",
+    "fpk-cloudreve/arm/fpk-cloudreve-arm-v4.11.1.fpk",
+    "fpk-cloudreve/arm/fpk-cloudreve-arm-v4.12.1.fpk",
+    "fpk-cloudreve/arm/fpk-cloudreve-arm-v4.13.0.fpk",
+    "fpk-cloudreve/arm/fpk-cloudreve-arm-v4.14.1.fpk",
+    "fpk-cloudreve/arm/fpk-cloudreve-arm-v4.15.0.fpk",
+    "fpk-cloudreve/arm/fpk-cloudreve-arm-v4.16.0.fpk",
+    "fpk-cloudreve/arm/fpk-cloudreve-arm-v4.19.1.fpk",
+    "fpk-cloudreve/fpk-cloudreve-arm.fpk",
+    "fpk-cloudreve/fpk-cloudreve-x86.fpk",
+    "fpk-cloudreve/fpk-cloudreve.fpk",
+    "fpk-cloudreve/fpk-cloudreve_arm.fpk",
+    "fpk-cloudreve/fpk-cloudreve_x86.fpk",
+    "fpk-cloudreve/x86/fpk-cloudreve-x86-v4.10.1.fpk",
+    "fpk-cloudreve/x86/fpk-cloudreve-x86-v4.11.1.fpk",
+    "fpk-cloudreve/x86/fpk-cloudreve-x86-v4.12.1.fpk",
+    "fpk-cloudreve/x86/fpk-cloudreve-x86-v4.13.0.fpk",
+    "fpk-cloudreve/x86/fpk-cloudreve-x86-v4.14.1.fpk",
+    "fpk-cloudreve/x86/fpk-cloudreve-x86-v4.15.0.fpk",
+    "fpk-cloudreve/x86/fpk-cloudreve-x86-v4.16.0.fpk",
+    "fpk-cloudreve/x86/fpk-cloudreve-x86-v4.19.1.fpk",
+    "fpk-dnsmgr/fpk-dnsmgr.fpk",
+    "fpk-dnsmgr/versions/fpk-dnsmgr-v2.21.fpk",
+    "fpk-dnsmgr/versions/fpk-dnsmgr-v2.22.fpk",
+    "fpk-napcatqq/fpk-napcatqq.fpk",
+    "fpk-napcatqq/versions/fpk-napcatqq-v4.18.37.fpk",
+    "fpk-napcatqq/versions/fpk-napcatqq-v4.18.42.fpk",
+    "fpk-omnibox/fpk-omnibox.fpk",
+    "fpk-oneapi/fpk-oneapi.fpk",
+    "fpk-panindex/fpk-panindex.fpk",
+    "fpk-xianyu/fpk-xianyu.fpk",
+    "fpk-xianyu/fpk-xuanyu.fpk",
+    "fpk-zflie/arm/fpk-zflie-arm-v5.1.0.fpk",
+    "fpk-zflie/arm/fpk-zflie-arm-v5.1.1.fpk",
+    "fpk-zflie/arm/fpk-zflie-arm-v5.1.2.fpk",
+    "fpk-zflie/arm/fpk-zflie-arm-v5.1.3.fpk",
+    "fpk-zflie/fpk-zflie.fpk",
+    "fpk-zflie/x86/fpk-zflie-x86-v5.1.0.fpk",
+    "fpk-zflie/x86/fpk-zflie-x86-v5.1.1.fpk",
+    "fpk-zflie/x86/fpk-zflie-x86-v5.1.2.fpk",
+    "fpk-zflie/x86/fpk-zflie-x86-v5.1.3.fpk"
+   ]
+  },
+  {
+   "repo": "MuLinForest/FnDepot",
+   "url": "https://github.com/MuLinForest/FnDepot",
+   "category": "tree",
+   "available": true,
+   "last_push": "2026-06-07T09:26:41Z",
+   "release_fpks": [],
+   "release_fpk_count_latest": 0,
+   "tree_fpks": [
+    "gotty/gotty.fpk"
+   ]
+  },
+  {
+   "repo": "mynono33/FnDepot",
+   "url": "https://github.com/mynono33/FnDepot",
+   "category": "none",
+   "available": true,
+   "last_push": "2026-03-15T16:56:49Z",
+   "release_fpks": [],
+   "release_fpk_count_latest": 0,
+   "tree_fpks": []
+  },
+  {
+   "repo": "nanhai31/FnDepot",
+   "url": "https://github.com/nanhai31/FnDepot",
+   "category": "tree",
+   "available": true,
+   "last_push": "2026-06-25T04:47:18Z",
+   "release_fpks": [],
+   "release_fpk_count_latest": 0,
+   "tree_fpks": [
+    "Teamspeaker/Teamspeaker.fpk",
+    "UnlockMusic/UnlockMusic.fpk"
+   ]
+  },
+  {
+   "repo": "P-s-moon/FnDepot",
+   "url": "https://github.com/P-s-moon/FnDepot",
+   "category": "tree",
+   "available": true,
+   "last_push": "2026-01-25T03:37:50Z",
+   "release_fpks": [],
+   "release_fpk_count_latest": 0,
+   "tree_fpks": [
+    "fntermx/fntermx.fpk"
+   ]
+  },
+  {
+   "repo": "pj521/FnDepot",
+   "url": "https://github.com/pj521/FnDepot",
+   "category": "tree",
+   "available": true,
+   "last_push": "2026-04-15T14:15:59Z",
+   "release_fpks": [],
+   "release_fpk_count_latest": 0,
+   "tree_fpks": [
+    "fntermx/fntermx.fpk",
+    "picoclaw/picoclaw.fpk"
+   ]
+  },
+  {
+   "repo": "PlayWithAndyJin/FnDepot",
+   "url": "https://github.com/PlayWithAndyJin/FnDepot",
+   "category": "tree",
+   "available": true,
+   "last_push": "2026-04-09T10:19:57Z",
+   "release_fpks": [],
+   "release_fpk_count_latest": 0,
+   "tree_fpks": [
+    "OrangeSurvey/OrangeSurvey_all.fpk",
+    "SurveyKing/SurveyKing_arm.fpk",
+    "fntermx/fntermx.fpk",
+    "picoclaw/picoclaw.fpk"
+   ]
+  },
+  {
+   "repo": "qianyianyi/FnDepot",
+   "url": "https://github.com/qianyianyi/FnDepot",
+   "category": "tree",
+   "available": true,
+   "last_push": "2026-01-25T03:37:50Z",
+   "release_fpks": [],
+   "release_fpk_count_latest": 0,
+   "tree_fpks": [
+    "fntermx/fntermx.fpk"
+   ]
+  },
+  {
+   "repo": "qilin-zhu/FnDepot",
+   "url": "https://github.com/qilin-zhu/FnDepot",
+   "category": "none",
+   "available": true,
+   "last_push": "2026-09-01T10:16:38Z",
+   "release_fpks": [],
+   "release_fpk_count_latest": 0,
+   "tree_fpks": []
+  },
+  {
+   "repo": "ray5378/FnDepot",
+   "url": "https://github.com/ray5378/FnDepot",
+   "category": "none",
+   "available": true,
+   "last_push": "2026-03-15T16:56:49Z",
+   "release_fpks": [],
+   "release_fpk_count_latest": 0,
+   "tree_fpks": []
+  },
+  {
+   "repo": "renlixing87/FnDepot",
+   "url": "https://github.com/renlixing87/FnDepot",
+   "category": "none",
+   "available": true,
+   "last_push": "2026-11-12T09:05:08Z",
+   "release_fpks": [],
+   "release_fpk_count_latest": 0,
+   "tree_fpks": []
+  },
+  {
+   "repo": "roc0838/FnDepot",
+   "url": "https://github.com/roc0838/FnDepot",
+   "category": "tree",
+   "available": true,
+   "last_push": "2026-03-26T11:02:53Z",
+   "release_fpks": [],
+   "release_fpk_count_latest": 0,
+   "tree_fpks": [
+    "fntermx/fntermx.fpk",
+    "picoclaw/picoclaw.fpk"
+   ]
+  },
+  {
+   "repo": "SaucdX233/FnDepot",
+   "url": "https://github.com/SaucdX233/FnDepot",
+   "category": "none",
+   "available": true,
+   "last_push": "2026-08-19T16:15:52Z",
+   "release_fpks": [],
+   "release_fpk_count_latest": 0,
+   "tree_fpks": []
+  },
+  {
+   "repo": "seesky100825/FnDepot",
+   "url": "https://github.com/seesky100825/FnDepot",
+   "category": "tree",
+   "available": true,
+   "last_push": "2026-06-27T07:49:14Z",
+   "release_fpks": [],
+   "release_fpk_count_latest": 0,
+   "tree_fpks": [
+    "Teamspeaker/Teamspeaker.fpk",
+    "UnlockMusic/UnlockMusic.fpk"
+   ]
+  },
+  {
+   "repo": "siilao/FnDepot",
+   "url": "https://github.com/siilao/FnDepot",
+   "category": "none",
+   "available": true,
+   "last_push": "2026-01-30T09:49:19Z",
+   "release_fpks": [],
+   "release_fpk_count_latest": 0,
+   "tree_fpks": []
+  },
+  {
+   "repo": "snltty/FnDepot",
+   "url": "https://github.com/snltty/FnDepot",
+   "category": "tree",
+   "available": true,
+   "last_push": "2026-07-09T06:40:22Z",
+   "release_fpks": [],
+   "release_fpk_count_latest": 0,
+   "tree_fpks": [
+    "certimate/certimate.fpk",
+    "cs16server/cs16server.fpk",
+    "cs16server/cs16server_arm.fpk",
+    "cs16server/cs16server_x86.fpk",
+    "fnpackup/fnpackup.fpk",
+    "fnpackup/fnpackup_arm.fpk",
+    "fnpackup/fnpackup_x86.fpk",
+    "linker/linker.fpk",
+    "linker/linker_arm.fpk",
+    "linker/linker_x86.fpk"
+   ]
+  },
+  {
+   "repo": "Soley911/FnDepot",
+   "url": "https://github.com/Soley911/FnDepot",
+   "category": "none",
+   "available": true,
+   "last_push": "2026-04-28T14:10:03Z",
+   "release_fpks": [],
+   "release_fpk_count_latest": 0,
+   "tree_fpks": []
+  },
+  {
+   "repo": "Stranger10086/FnDepot",
+   "url": "https://github.com/Stranger10086/FnDepot",
+   "category": "none",
+   "available": true,
+   "last_push": "2025-12-20T09:00:10Z",
+   "release_fpks": [],
+   "release_fpk_count_latest": 0,
+   "tree_fpks": []
+  },
+  {
+   "repo": "Tanboyboy/FnDepot",
+   "url": "https://github.com/Tanboyboy/FnDepot",
+   "category": "tree",
+   "available": true,
+   "last_push": "2026-04-06T16:26:40Z",
+   "release_fpks": [],
+   "release_fpk_count_latest": 0,
+   "tree_fpks": [
+    "fntermx/fntermx.fpk",
+    "picoclaw/picoclaw.fpk"
+   ]
+  },
+  {
+   "repo": "TG8848/FnDepot",
+   "url": "https://github.com/TG8848/FnDepot",
+   "category": "tree",
+   "available": true,
+   "last_push": "2026-06-24T14:41:13Z",
+   "release_fpks": [],
+   "release_fpk_count_latest": 0,
+   "tree_fpks": [
+    "Teamspeaker/Teamspeaker.fpk",
+    "UnlockMusic/UnlockMusic.fpk"
+   ]
+  },
+  {
+   "repo": "tingwensuojian/FnDepot",
+   "url": "https://github.com/tingwensuojian/FnDepot",
+   "category": "tree",
+   "available": true,
+   "last_push": "2026-09-16T01:23:31Z",
+   "release_fpks": [],
+   "release_fpk_count_latest": 0,
+   "tree_fpks": [
+    "genoffice/fpk/genoffice_v0.10.63.fpk",
+    "lobechat/fpk/lobechat_v1.0.0.fpk"
+   ]
+  },
+  {
+   "repo": "upchr/FnDepot",
+   "url": "https://github.com/upchr/FnDepot",
+   "category": "tree",
+   "available": true,
+   "last_push": "2026-12-10T03:26:47Z",
+   "release_fpks": [],
+   "release_fpk_count_latest": 0,
+   "tree_fpks": [
+    "toolsplus/toolsplus_3.6.6.fpk",
+    "toolsplus/toolsplus_3.6.7.fpk"
+   ]
+  },
+  {
+   "repo": "w5456448820/FnDepot",
+   "url": "https://github.com/w5456448820/FnDepot",
+   "category": "tree",
+   "available": true,
+   "last_push": "2026-11-20T09:56:11Z",
+   "release_fpks": [],
+   "release_fpk_count_latest": 0,
+   "tree_fpks": [
+    "zjhsql/history/zjhsql-1.0.0-all.fpk",
+    "zjhsql/history/zjhsql-1.0.0-arm.fpk",
+    "zjhsql/history/zjhsql-1.0.0-x86.fpk",
+    "zjhsql/zjhsql-1.0.1-all.fpk"
+   ]
+  },
+  {
+   "repo": "weifang11233/FnDepot",
+   "url": "https://github.com/weifang11233/FnDepot",
+   "category": "tree",
+   "available": true,
+   "last_push": "2026-09-08T04:26:49Z",
+   "release_fpks": [],
+   "release_fpk_count_latest": 0,
+   "tree_fpks": [
+    "Lucky/Lucky_arm.fpk",
+    "Lucky/Lucky_x86.fpk",
+    "flatcms/flatcms.fpk",
+    "flatnas/flatnas.fpk",
+    "fntermx/fpk/fntermx_v1.1.7.fpk",
+    "fntermx/fpk/fntermx_v1.1.9.fpk",
+    "picoclaw/picoclaw.fpk"
+   ]
+  },
+  {
+   "repo": "WhoIsAisIohw/FnDepot",
+   "url": "https://github.com/WhoIsAisIohw/FnDepot",
+   "category": "none",
+   "available": true,
+   "last_push": "2026-03-15T14:17:34Z",
+   "release_fpks": [],
+   "release_fpk_count_latest": 0,
+   "tree_fpks": []
+  },
+  {
+   "repo": "wildfun/FnDepot",
+   "url": "https://github.com/wildfun/FnDepot",
+   "category": "tree",
+   "available": true,
+   "last_push": "2025-11-24T11:27:48Z",
+   "release_fpks": [],
+   "release_fpk_count_latest": 0,
+   "tree_fpks": [
+    "fntermx/fntermx.fpk",
+    "gotty/gotty.fpk"
+   ]
+  },
+  {
+   "repo": "wy77888/FnDepot",
+   "url": "https://github.com/wy77888/FnDepot",
+   "category": "tree",
+   "available": true,
+   "last_push": "2026-07-28T09:22:57Z",
+   "release_fpks": [],
+   "release_fpk_count_latest": 0,
+   "tree_fpks": [
+    "fnclearup/fnclearup.fpk",
+    "fngetcookie/fngetcookie.fpk",
+    "fnlogpush/fnlogpush.fpk",
+    "fnm3u8/fnm3u8.fpk",
+    "fnm3u8dl/fnm3u8dl.fpk",
+    "fnytdlp/fnytdlp.fpk",
+    "usbrsync/usbrsync.fpk"
+   ]
+  },
+  {
+   "repo": "Wyf841015/FnDepot",
+   "url": "https://github.com/Wyf841015/FnDepot",
+   "category": "tree",
+   "available": true,
+   "last_push": "2026-11-14T02:20:11Z",
+   "release_fpks": [],
+   "release_fpk_count_latest": 0,
+   "tree_fpks": [
+    "fnaiapi/fnaiapi.fpk",
+    "fnclearup/fnclearup.fpk",
+    "fngetcookie/fngetcookie.fpk",
+    "fnlogpush/fnlogpush.fpk",
+    "fnm3u8/fnm3u8.fpk",
+    "fnm3u8dl/fnm3u8dl.fpk",
+    "fnproc/fnproc.fpk",
+    "fnytdlp/fnytdlp.fpk",
+    "gputempfake/gputempfake.fpk",
+    "netwatch/netwatch.fpk",
+    "tvboxhub/tvboxhub.fpk",
+    "usbrsync/usbrsync.fpk",
+    "usbrsync1/usbrsync.fpk"
+   ]
+  },
+  {
+   "repo": "wzj939/FnDepot",
+   "url": "https://github.com/wzj939/FnDepot",
+   "category": "tree",
+   "available": true,
+   "last_push": "2026-01-25T03:37:50Z",
+   "release_fpks": [],
+   "release_fpk_count_latest": 0,
+   "tree_fpks": [
+    "fntermx/fntermx.fpk"
+   ]
+  },
+  {
+   "repo": "X520qq/FnDepot",
+   "url": "https://github.com/X520qq/FnDepot",
+   "category": "tree",
+   "available": true,
+   "last_push": "2026-07-21T11:17:25Z",
+   "release_fpks": [],
+   "release_fpk_count_latest": 0,
+   "tree_fpks": [
+    "fnclearup/fnclearup.fpk",
+    "fngetcookie/fngetcookie.fpk",
+    "fnlogpush/fnlogpush.fpk",
+    "fnm3u8/fnm3u8.fpk",
+    "fnm3u8dl/fnm3u8dl.fpk",
+    "fnytdlp/fnytdlp.fpk",
+    "usbrsync/usbrsync.fpk"
+   ]
+  },
+  {
+   "repo": "xianyu110/FnDepot",
+   "url": "https://github.com/xianyu110/FnDepot",
+   "category": "tree",
+   "available": true,
+   "last_push": "2026-08-15T06:27:01Z",
+   "release_fpks": [],
+   "release_fpk_count_latest": 0,
+   "tree_fpks": [
+    "Teamspeaker/Teamspeaker.fpk",
+    "UnlockMusic/UnlockMusic.fpk"
+   ]
+  },
+  {
+   "repo": "xiaolaji0123/FnDepot",
+   "url": "https://github.com/xiaolaji0123/FnDepot",
+   "category": "tree",
+   "available": true,
+   "last_push": "2026-03-02T16:15:34Z",
+   "release_fpks": [],
+   "release_fpk_count_latest": 0,
+   "tree_fpks": [
+    "fntermx/fntermx.fpk"
+   ]
+  },
+  {
+   "repo": "xiaosheng123/FnDepot",
+   "url": "https://github.com/xiaosheng123/FnDepot",
+   "category": "tree",
+   "available": true,
+   "last_push": "2026-05-13T03:59:11Z",
+   "release_fpks": [],
+   "release_fpk_count_latest": 0,
+   "tree_fpks": [
+    "chat2api/chat2api.fpk"
+   ]
+  },
+  {
+   "repo": "xiaoyufei22222/FnDepot",
+   "url": "https://github.com/xiaoyufei22222/FnDepot",
+   "category": "tree",
+   "available": true,
+   "last_push": "2026-04-15T14:15:59Z",
+   "release_fpks": [],
+   "release_fpk_count_latest": 0,
+   "tree_fpks": [
+    "fntermx/fntermx.fpk",
+    "picoclaw/picoclaw.fpk"
+   ]
+  },
+  {
+   "repo": "ylgyyy/FnDepot",
+   "url": "https://github.com/ylgyyy/FnDepot",
+   "category": "tree",
+   "available": true,
+   "last_push": "2026-01-30T09:49:19Z",
+   "release_fpks": [],
+   "release_fpk_count_latest": 0,
+   "tree_fpks": [
+    "mdc/mdc.fpk",
+    "v2raya/v2raya.fpk"
+   ]
+  },
+  {
+   "repo": "YuFaVision/FnDepot",
+   "url": "https://github.com/YuFaVision/FnDepot",
+   "category": "tree",
+   "available": true,
+   "last_push": "2026-04-15T14:15:59Z",
+   "release_fpks": [],
+   "release_fpk_count_latest": 0,
+   "tree_fpks": [
+    "fntermx/fntermx.fpk",
+    "picoclaw/picoclaw.fpk"
+   ]
+  },
+  {
+   "repo": "ZhangZsky/FnDepot",
+   "url": "https://github.com/ZhangZsky/FnDepot",
+   "category": "tree",
+   "available": true,
+   "last_push": "2026-11-12T15:43:29Z",
+   "release_fpks": [],
+   "release_fpk_count_latest": 0,
+   "tree_fpks": [
+    "PipeBridge/PipeBridge_x86.fpk",
+    "r1toolbox/r1toolbox_x86.fpk"
+   ]
+  },
+  {
+   "repo": "zj249234448/FnDepot",
+   "url": "https://github.com/zj249234448/FnDepot",
+   "category": "tree",
+   "available": true,
+   "last_push": "2026-04-06T16:26:40Z",
+   "release_fpks": [],
+   "release_fpk_count_latest": 0,
+   "tree_fpks": [
+    "fntermx/fntermx.fpk",
+    "picoclaw/picoclaw.fpk"
+   ]
+  },
+  {
+   "repo": "ZJB518/FnDepot",
+   "url": "https://github.com/ZJB518/FnDepot",
+   "category": "tree",
+   "available": true,
+   "last_push": "2025-12-09T09:48:33Z",
+   "release_fpks": [],
+   "release_fpk_count_latest": 0,
+   "tree_fpks": [
+    "1panel/1panel.fpk",
+    "clouddrive2/clouddrive2.fpk"
+   ]
+  },
+  {
+   "repo": "zuohaill/FnDepot",
+   "url": "https://github.com/zuohaill/FnDepot",
+   "category": "tree",
+   "available": true,
+   "last_push": "2025-11-24T11:27:48Z",
+   "release_fpks": [],
+   "release_fpk_count_latest": 0,
+   "tree_fpks": [
+    "fntermx/fntermx.fpk",
+    "gotty/gotty.fpk"
+   ]
+  },
+  {
+   "repo": "zzdx713/FnDepot",
+   "url": "https://github.com/zzdx713/FnDepot",
+   "category": "tree",
+   "available": true,
+   "last_push": "2026-03-25T17:17:16Z",
+   "release_fpks": [],
+   "release_fpk_count_latest": 0,
+   "tree_fpks": [
+    "fntermx/fntermx.fpk",
+    "picoclaw/picoclaw.fpk"
    ]
   }
  ]
