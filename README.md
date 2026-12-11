@@ -14,8 +14,8 @@
 | 文件 | 体积 |
 | --- | --- |
 | [1panel.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/1panel.fpk) | 55.4MB |
-| [9router-0.5.128-arm.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/9router-0.5.128-arm.fpk) | 12.6MB |
-| [9router-0.5.128-x86.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/9router-0.5.128-x86.fpk) | 12.4MB |
+| [9router-0.5.131-arm.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/9router-0.5.131-arm.fpk) | 12.6MB |
+| [9router-0.5.131-x86.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/9router-0.5.131-x86.fpk) | 12.4MB |
 
 ## A
 
@@ -65,7 +65,7 @@
 | [ClaudeCode-1.0.2-arm.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/ClaudeCode-1.0.2-arm.fpk) | 5.2MB |
 | [ClaudeCode-1.0.2-x86.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/ClaudeCode-1.0.2-x86.fpk) | 5.6MB |
 | [clawstrike.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/clawstrike.fpk) | 62KB |
-| [CLIProxyAPI_8.1.19_fnOS_x86.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/CLIProxyAPI_8.1.19_fnOS_x86.fpk) | 27.4MB |
+| [CLIProxyAPI_8.1.20_fnOS_x86.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/CLIProxyAPI_8.1.20_fnOS_x86.fpk) | 27.4MB |
 | [cloud-bijia-1.0.2-x86.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/cloud-bijia-1.0.2-x86.fpk) | 12.0MB |
 | [cloud-collection-1.2.0-x86.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/cloud-collection-1.2.0-x86.fpk) | 10.2MB |
 | [cloud-members-1.2.0.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/cloud-members-1.2.0.fpk) | 1.9MB |
@@ -408,8 +408,8 @@
 | [Komari-Agent-1.5.10-arm.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/Komari-Agent-1.5.10-arm.fpk) | 6.4MB |
 | [Komari-Agent-1.5.10-x86.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/Komari-Agent-1.5.10-x86.fpk) | 6.8MB |
 | [Komga-1.30.3-all.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/Komga-1.30.3-all.fpk) | 112.0MB |
-| [kspeeder-0.9.1-fnos-amd64.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/kspeeder-0.9.1-fnos-amd64.fpk) | 6.8MB |
-| [kspeeder-0.9.1-fnos-arm64.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/kspeeder-0.9.1-fnos-arm64.fpk) | 6.5MB |
+| [kspeeder-0.9.2-fnos-amd64.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/kspeeder-0.9.2-fnos-amd64.fpk) | 6.8MB |
+| [kspeeder-0.9.2-fnos-arm64.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/kspeeder-0.9.2-fnos-arm64.fpk) | 6.5MB |
 | [kvideo.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/kvideo.fpk) | 365KB |
 
 ## L
@@ -621,7 +621,7 @@
 | [splayer-3.0.0-beta.9-x86.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/splayer-3.0.0-beta.9-x86.fpk) | 40KB |
 | [stickFigure.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/stickFigure.fpk) | 234KB |
 | [StreamCap_1.0.3_fnOS_x86.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/StreamCap_1.0.3_fnOS_x86.fpk) | 262.9MB |
-| [Sub-Store-2.44.46-all.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/Sub-Store-2.44.46-all.fpk) | 3.4MB |
+| [Sub-Store-2.44.49-all.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/Sub-Store-2.44.49-all.fpk) | 3.4MB |
 | [substore-ARM.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/substore-ARM.fpk) | 45.9MB |
 | [substore-X86.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/substore-X86.fpk) | 41.9MB |
 | [subwaySurfers.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/subwaySurfers.fpk) | 235KB |
@@ -748,5 +748,3 @@
 | [zjhsql-1.0.1-all.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/zjhsql-1.0.1-all.fpk) | 88KB |
 | [ZJJX-0.2.6.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/ZJJX-0.2.6.fpk) | 29KB |
 | [znaide.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/znaide.fpk) | 5.6MB |
-
-
