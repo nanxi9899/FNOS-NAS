@@ -1,0 +1,37 @@
+name: 同步FPK到Release
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/sync-fpk-release.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 下载6个新版FPK
+        run: |
+          mkdir -p new_fpks
+          curl -fsSL -o new_fpks/9router-0.5.131-arm.fpk "https://github.com/shuangji66/FnDepot/releases/download/2026.12.10/9router-0.5.131-arm.fpk"
+          curl -fsSL -o new_fpks/9router-0.5.131-x86.fpk "https://github.com/shuangji66/FnDepot/releases/download/2026.12.10/9router-0.5.131-x86.fpk"
+          curl -fsSL -o new_fpks/CLIProxyAPI_8.1.20_fnOS_x86.fpk "https://github.com/cmbya/FnDepot/releases/download/2026.12.11/CLIProxyAPI_8.1.20_fnOS_x86.fpk"
+          curl -fsSL -o new_fpks/kspeeder-0.9.2-fnos-amd64.fpk "https://github.com/Blue-Mink/FnDepot/releases/download/v0.9.2/kspeeder-0.9.2-fnos-amd64.fpk"
+          curl -fsSL -o new_fpks/kspeeder-0.9.2-fnos-arm64.fpk "https://github.com/Blue-Mink/FnDepot/releases/download/v0.9.2/kspeeder-0.9.2-fnos-arm64.fpk"
+          curl -fsSL -o new_fpks/Sub-Store-2.44.49-all.fpk "https://github.com/cmbya/FnDepot/releases/download/2026.12.11/Sub-Store-2.44.49-all.fpk"
+          ls -lh new_fpks/
+
+      - name: 上传新版并更新Release标题
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG=fnos-2026.11.27
+          gh release upload "$TAG" new_fpks/*.fpk --clobber
+          for old in 9router-0.5.128-arm.fpk 9router-0.5.128-x86.fpk CLIProxyAPI_8.1.19_fnOS_x86.fpk kspeeder-0.9.1-fnos-amd64.fpk kspeeder-0.9.1-fnos-arm64.fpk Sub-Store-2.44.46-all.fpk; do
+            gh release delete-asset "$TAG" "$old" --yes || true
+          done
+          gh release edit "$TAG" --title "飞牛套件大全 · 2026-12-11 同步"
+          echo "同步完成"
