@@ -7,7 +7,6 @@ on:
 
 permissions:
   contents: write
-  administration: write
 
 jobs:
   about:
@@ -16,6 +15,8 @@ jobs:
       - name: 修改仓库简介
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DESC: "飞牛三方套件大全：fnOS 第三方 FPK 侧载安装包合集，共 605 个套件 / 17.19 GB，2026-12-11 同步。"
         run: |
-          gh api -X PATCH repos/nanxi9899/FNOS-NAS -f description="飞牛三方套件大全：fnOS 第三方 FPK 侧载安装包合集，共 605 个套件 / 17.19 GB，2026-12-11 同步。"
-          echo "简介已更新"
+          echo "尝试API修改..."
+          gh api -X PATCH repos/nanxi9899/FNOS-NAS -f description="$DESC"
+          echo "结果码:$?"
