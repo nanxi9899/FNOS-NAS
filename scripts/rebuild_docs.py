@@ -227,7 +227,7 @@ def main():
         secs[s].sort(key=lambda x: x["name"].lower())
     out = [
         "# 飞牛三方套件大全", "",
-        f"飞牛 NAS（fnOS）第三方 FPK 套件合集。这里汇总了 400 多种常用软件、共 **{nb} 个**侧载安装包（约 **{gb:.2f} GB**），覆盖影音（Emby、Jellyfin）、网盘挂载（CloudDrive、CloudSaver）、下载（Aria2、qBittorrent）、Docker 与开发环境（Java、Node.js、Python、Code-Server）、网络工具（EasyTier、DDNS-GO、AdGuard）以及各类游戏和实用小工具。套件来自 111 个上游仓库，持续跟踪同步更新，尽量做到飞牛上常用的套件这里都有。", "",
+        f"飞牛 NAS（fnOS）第三方 FPK 套件合集。这里汇总了 近 400 种常用软件、共 **{nb} 个**侧载安装包（约 **{gb:.2f} GB**），覆盖影音（Emby、Jellyfin）、网盘挂载（CloudDrive、CloudSaver）、下载（Aria2、qBittorrent）、Docker 与开发环境（Java、Node.js、Python、Code-Server）、网络工具（EasyTier、DDNS-GO、AdGuard）以及各类游戏和实用小工具。套件来自 111 个上游仓库，持续跟踪同步更新，尽量做到飞牛上常用的套件这里都有。", "",
         f"- **套件数量**：{nb} 个（{apps} 款软件）",
         f"- **占用空间**：{gb:.2f} GB",
         f"- **同步日期**：{TODAY}",
