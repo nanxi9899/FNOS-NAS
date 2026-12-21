@@ -4,7 +4,8 @@
 FNOS-NAS 全量 FPK 同步脚本
 - 有版本号的旧包：换成上游最新版，旧文件删掉
 - 文件名不带版本号的包：把上游对应文件搬进来，原文件保留共存
-- 上游新包：只收真正的新应用；同一应用的其他版本、其他作者变体不再重复上传
+- 上游新包：只收仓库里还没有的应用（不分架构）；同一应用的其他版本、
+  其他作者变体、多架构重复包不再上传
 默认 dry-run。
 """
 import argparse, hashlib, json, os, re, subprocess, sys, time
@@ -14,7 +15,7 @@ REPO = os.environ.get("REPO", "nanxi9899/FNOS-NAS")
 TAG = os.environ.get("TAG", "fnos-2026.11.27")
 TOKEN = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN") or ""
 API = "https://api.github.com"
-UA = "fnos-nas-sync/1.4"
+UA = "fnos-nas-sync/1.5"
 
 ARCH_TOKENS = {"arm", "arm64", "aarch64", "x86", "x86_64", "amd64", "all", "x64", "386"}
 SKIP_PATTERNS = re.compile(r"(^|[-_.])(test|demo|sample|example|tmp|temp)([-_.]|$)", re.I)
@@ -139,10 +140,12 @@ def upstream_index(sources, depth=3):
 
 
 def build_plan(assets, best, add_new=False):
-    """返回 (updates, adds, coexists, unmatched)"""
-    updates, adds, coexists, unmatched = [], [], [], []
+    """返回 (updates, adds, coexists, skipped, unmatched)"""
+    updates, adds, coexists, skipped, unmatched = [], [], [], [], []
     seen_keys = set()
     existing_names = {a["name"] for a in assets}
+    # 仓库里已经有的应用名（不分架构）：同一个应用不再收第二份
+    existing_apps = {parse_name(a["name"])[0].split(".")[0] for a in assets}
 
     for a in assets:
         name = a["name"]
@@ -150,6 +153,7 @@ def build_plan(assets, best, add_new=False):
         seen_keys.add((base, arch))
         cand = best.get((base, arch)) if ver else (best.get((base, arch)) or best.get((base, arch, "nv")))
         if not ver:
+            # 没版本号：不比较，上游有不同名的就搬进来共存
             if not cand:
                 unmatched.append(name); continue
             new_name, new_size, url, repo, new_ver = cand
@@ -173,8 +177,10 @@ def build_plan(assets, best, add_new=False):
     if add_new:
         for k, (name, size, url, repo, ver) in best.items():
             b0, a0 = k[0], k[1]
-            # 同一个应用已经收过（含「作者变体」写法），就不再重复上传
-            if (b0, a0) in seen_keys or (b0.split(".")[0], a0) in seen_keys:
+            if (b0, a0) in seen_keys:
+                continue
+            if b0.split(".")[0] in existing_apps:
+                skipped.append(name)
                 continue
             if name in existing_names:
                 continue
@@ -184,7 +190,7 @@ def build_plan(assets, best, add_new=False):
                          "old_size": 0, "new_name": name, "new_size": size, "url": url,
                          "repo": repo, "old_ver": "", "new_ver": ver})
             existing_names.add(name)
-    return updates, adds, coexists, unmatched
+    return updates, adds, coexists, skipped, unmatched
 
 
 def in_batch(name, batch, batches):
@@ -308,7 +314,7 @@ def main():
 
     sources = json.load(open("sources.json", encoding="utf-8"))
     best = upstream_index(sources, args.depth)
-    updates, adds, coexists, unmatched = build_plan(assets, best, args.add_new)
+    updates, adds, coexists, skipped, unmatched = build_plan(assets, best, args.add_new)
     updates.sort(key=lambda x: -x["old_size"])
     adds.sort(key=lambda x: -x["new_size"])
     coexists.sort(key=lambda x: -x["new_size"])
@@ -317,7 +323,7 @@ def main():
     co_new = sum(p["new_size"] for p in coexists)
     print(f"索引 {len(best)} 条 | 升级 {len(updates)} 个({fmt_size(up_new)}) | "
           f"新增 {len(adds)} 个({fmt_size(add_new)}) | 共存 {len(coexists)} 个({fmt_size(co_new)}) | "
-          f"无对应上游 {len(unmatched)}")
+          f"跳过重复 {len(skipped)} | 无对应上游 {len(unmatched)}")
 
     plan = updates + adds + coexists
     todo = [p for p in plan if in_batch(p["new_name"], args.batch, args.batches)]
@@ -331,6 +337,7 @@ def main():
              f"- 待升级：{len(updates)} 个（新体积合计 {fmt_size(up_new)}）",
              f"- 待新增：{len(adds)} 个（合计 {fmt_size(add_new)}）" if args.add_new else "- 待新增：本次未启用 --add-new",
              f"- 无版本号共存上传：{len(coexists)} 个（合计 {fmt_size(co_new)}，原文件保留）",
+             f"- 同名应用已存在而跳过：{len(skipped)} 个",
              f"- 无上游对应：{len(unmatched)} 个",
              f"- 本批（{args.batch}/{args.batches}）：{len(todo)} 个", ""]
     for label, rows in (("升级", updates), ("新增", adds), ("无版本号共存上传", coexists)):
@@ -343,6 +350,10 @@ def main():
                          f"{fmt_size(p['new_size'])} | {p['repo']} |")
         if len(rows) > 400:
             lines.append(f"| … 其余 {len(rows) - 400} 条省略 | | | | |")
+        lines.append("")
+    if skipped:
+        lines += ["## 跳过（仓库已有同名应用）", ""]
+        lines += [f"- {n}" for n in skipped[:200]]
         lines.append("")
     report = "\n".join(lines) + "\n"
     open(args.report, "w", encoding="utf-8").write(report)
@@ -388,7 +399,7 @@ def main():
         n_up = sum(1 for p in applied if p["action"] == "update")
         n_add = len(applied) - n_up
         git_commit(["README.md", "index.html"],
-                   f"同步 FPK：升级 {n_up} 个、新增/共存 {n_add} 个（batch {args.batch}/{args.batches}）")
+                   f"同步 FPK：升级 {n_up} 个、新增 {n_add} 个（batch {args.batch}/{args.batches}）")
 
     print(f"\n完成：成功 {len(applied)}，失败 {len(failed)}")
     for n, e in failed:
