@@ -1,0 +1,37 @@
+== py version ==
+Python 3.14.4
+== compile ==
+scripts/rebuild_docs.py:59: SyntaxWarning: "\]" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\]"? A raw string is also an option.
+  function hl(t,kws){let o=esc(t);kws.forEach(k=>{if(!k)return;const r=new RegExp('('+k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig');o=o.replace(r,'<mark>$1</mark>');});return o;}
+compile exit=0
+== run ==
+/home/runner/work/FNOS-NAS/FNOS-NAS/scripts/rebuild_docs.py:59: SyntaxWarning: "\]" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\]"? A raw string is also an option.
+  function hl(t,kws){let o=esc(t);kws.forEach(k=>{if(!k)return;const r=new RegExp('('+k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig');o=o.replace(r,'<mark>$1</mark>');});return o;}
+Traceback (most recent call last):
+  File "/home/runner/work/FNOS-NAS/FNOS-NAS/scripts/rebuild_docs.py", line 273, in <module>
+    main()
+    ~~~~^^
+  File "/home/runner/work/FNOS-NAS/FNOS-NAS/scripts/rebuild_docs.py", line 201, in main
+    for a in rel_assets():
+             ~~~~~~~~~~^^
+  File "/home/runner/work/FNOS-NAS/FNOS-NAS/scripts/rebuild_docs.py", line 170, in rel_assets
+    batch = api(f"https://api.github.com/repos/{REPO}/releases/{TAG}/assets?per_page=100&page={page}")
+  File "/home/runner/work/FNOS-NAS/FNOS-NAS/scripts/rebuild_docs.py", line 163, in api
+    with urllib.request.urlopen(req, timeout=60) as r:
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/urllib/request.py", line 187, in urlopen
+    return opener.open(url, data, timeout)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/urllib/request.py", line 493, in open
+    response = meth(req, response)
+  File "/usr/lib/python3.14/urllib/request.py", line 602, in http_response
+    response = self.parent.error(
+        'http', request, response, code, msg, hdrs)
+  File "/usr/lib/python3.14/urllib/request.py", line 531, in error
+    return self._call_chain(*args)
+           ~~~~~~~~~~~~~~~~^^^^^^^
+  File "/usr/lib/python3.14/urllib/request.py", line 464, in _call_chain
+    result = func(*args)
+  File "/usr/lib/python3.14/urllib/request.py", line 611, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 404: Not Found
