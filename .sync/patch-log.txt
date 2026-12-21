@@ -1,4 +1,12 @@
-assets 622 17.92GB
-title-> 飞牛三方套件大全 · 622 个套件 · 17.92 GB · 2026-12-21 同步
-release patch 200 {"url":"https://api.github.com/repos/nanxi9899/FNOS-NAS/releases/460449569","assets_url":"https://api.github.com/repos/nanxi9899/FNOS-NAS/releases/460449569/assets","upload_url":"https://uploads.githu
-repo patch 403 {"message":"Resource not accessible by integration","documentation_url":"https://docs.github.com/rest/repos/repos#update-a-repository","status":"403"}
+/home/runner/work/FNOS-NAS/FNOS-NAS/scripts/rebuild_docs.py:59: SyntaxWarning: "\]" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\]"? A raw string is also an option.
+  function hl(t,kws){let o=esc(t);kws.forEach(k=>{if(!k)return;const r=new RegExp('('+k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig');o=o.replace(r,'<mark>$1</mark>');});return o;}
+[main 1572250] 重建文档：622 个套件 / 17.92 GB
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+To https://github.com/nanxi9899/FNOS-NAS
+   91eda34..1572250  main -> main
+release id=460449569 / 资产 622 个
+资产 622 个 / 应用 397 款 / 17.92 GB
+README 数据行 622
+release 标题更新失败: HTTP Error 404: Not Found
+仓库简介更新失败（需 admin 权限）: HTTP Error 403: Forbidden
+已提交
