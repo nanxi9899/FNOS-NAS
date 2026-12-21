@@ -61,7 +61,9 @@
 | 文件 | 体积 |
 | --- | --- |
 | [certimate.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/certimate.fpk) | 32.0MB |
+| [chat2api.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/chat2api.fpk) | 3.8MB |
 | [chat2api_all.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/chat2api_all.fpk) | 169KB |
+| [Chrome-for-Testing-yuexps.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/Chrome-for-Testing-yuexps.fpk) | 102.7MB |
 | [clashlite-ARM.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/clashlite-ARM.fpk) | 36.4MB |
 | [clashlite-X86.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/clashlite-X86.fpk) | 38.4MB |
 | [ClaudeCode-1.1.4-arm.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/ClaudeCode-1.1.4-arm.fpk) | 6.0MB |
@@ -444,6 +446,8 @@
 | [Lucky.yuexps.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/Lucky.yuexps.fpk) | 22.7MB |
 | [Lucky_arm.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/Lucky_arm.fpk) | 22.5MB |
 | [Lucky_x86.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/Lucky_x86.fpk) | 26.5MB |
+| [lunatv-enhanced.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/lunatv-enhanced.fpk) | 179KB |
+| [lunatv.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/lunatv.fpk) | 180KB |
 | [lxmusic-1.8.3-arm.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/lxmusic-1.8.3-arm.fpk) | 53KB |
 | [lxmusic-1.8.3-x86.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/lxmusic-1.8.3-x86.fpk) | 53KB |
 
@@ -467,6 +471,7 @@
 | [Majiang-2.5.1-all.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/Majiang-2.5.1-all.fpk) | 2.1MB |
 | [MariaDB12_v12.2.2.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/MariaDB12_v12.2.2.fpk) | 85.4MB |
 | [MBTI-1.0.0-all.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/MBTI-1.0.0-all.fpk) | 601KB |
+| [mcsmanager.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/mcsmanager.fpk) | 36.7MB |
 | [mdc.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/mdc.fpk) | 272KB |
 | [mediahub-X86.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/mediahub-X86.fpk) | 76.6MB |
 | [mediahub.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/mediahub.fpk) | 80.7MB |
@@ -600,6 +605,7 @@
 | [qBittorrent-Enhanced-5.3.1-x86.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/qBittorrent-Enhanced-5.3.1-x86.fpk) | 29.0MB |
 | [qBittorrent-Enhanced.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/qBittorrent-Enhanced.fpk) | 0KB |
 | [qRubiks.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/qRubiks.fpk) | 245KB |
+| [qwenpaw_yuexps.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/qwenpaw_yuexps.fpk) | 54.1MB |
 
 ## R
 
@@ -610,6 +616,7 @@
 | [Reader-4.0.7-all.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/Reader-4.0.7-all.fpk) | 68.0MB |
 | [Reader-Rust-1.0.8-arm.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/Reader-Rust-1.0.8-arm.fpk) | 10.2MB |
 | [Reader-Rust-1.0.8-x86.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/Reader-Rust-1.0.8-x86.fpk) | 10.2MB |
+| [reader.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/reader.fpk) | 65.9MB |
 | [redis-8.10.2-arm.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/redis-8.10.2-arm.fpk) | 15.1MB |
 | [redis-8.10.2-x86.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/redis-8.10.2-x86.fpk) | 16.1MB |
 | [relaymgr-1.2.5-x86_64.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/relaymgr-1.2.5-x86_64.fpk) | 2.6MB |
@@ -685,6 +692,8 @@
 | 文件 | 体积 |
 | --- | --- |
 | [v2raya.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/v2raya.fpk) | 236KB |
+| [v2raya_arm.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/v2raya_arm.fpk) | 30.8MB |
+| [v2raya_x86.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/v2raya_x86.fpk) | 33.0MB |
 | [Vaultwarden-1.37.5-arm.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/Vaultwarden-1.37.5-arm.fpk) | 62.2MB |
 | [Vaultwarden-1.37.5-x86.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/Vaultwarden-1.37.5-x86.fpk) | 62.2MB |
 | [VerySync-2.21.3-arm.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/VerySync-2.21.3-arm.fpk) | 14.7MB |
