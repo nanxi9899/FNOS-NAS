@@ -57,3 +57,15 @@ jobs:
           git config user.email actions@users.noreply.github.com
           git add sync-report.md
           if git diff --cached --quiet; then echo "报告无变化"; else git commit -m "同步报告：${{ steps.p.outputs.mode }} batch ${{ steps.p.outputs.batch }}" && git push; fi
+
+      - name: 刷新文档（统计 / 排序 / 搜索页）
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SYNC_DATE: ${{ github.event.head_commit.timestamp }}
+        run: |
+          git config user.name fnos-sync-bot
+          git config user.email actions@users.noreply.github.com
+          git pull --rebase || true
+          python3 scripts/build_docs.py --commit
