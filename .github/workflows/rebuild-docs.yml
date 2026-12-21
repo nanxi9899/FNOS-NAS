@@ -1,0 +1,28 @@
+name: rebuild-docs
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".sync/rebuild.json"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fnos-docs
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: 重建 README / index.html
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SYNC_DATE: ${{ github.event.head_commit.timestamp }}
+        run: |
+          python3 -m py_compile scripts/rebuild_docs.py
+          python3 scripts/rebuild_docs.py --commit
