@@ -1,7 +1,7 @@
 {
-  "mode": "apply",
-  "batch": 2,
-  "batches": 3,
+  "mode": "dry-run",
+  "batch": 0,
+  "batches": 1,
   "limit": 0,
   "depth": 3,
   "add_new": true
