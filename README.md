@@ -538,7 +538,7 @@
 | [notifyhub.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/notifyhub.fpk) | 18.1MB |
 | [Ntfy-2.38.4-arm.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/Ntfy-2.38.4-arm.fpk) | 30.3MB |
 | [Ntfy-2.38.4-x86.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/Ntfy-2.38.4-x86.fpk) | 31.7MB |
-| [numa_0.25.2202611191430_arm64.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/numa_0.25.2202611191430_arm64.fpk) | 5.1MB |
+| [numa_0.25.3202612142051_aarch64.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/numa_0.25.3202612142051_aarch64.fpk) | 5.3MB |
 | [numa_0.25.2202611191430_x86.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/numa_0.25.2202611191430_x86.fpk) | 5.4MB |
 | [numa_0.25.3202612142051_aarch64.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/numa_0.25.3202612142051_aarch64.fpk) | 5.3MB |
 | [numa_0.25.3202612142051_x86_64.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/numa_0.25.3202612142051_x86_64.fpk) | 5.5MB |
@@ -700,12 +700,12 @@
 | [VerySync-2.21.3-x86.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/VerySync-2.21.3-x86.fpk) | 15.5MB |
 | [video_transfer_v1.0.1.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/video_transfer_v1.0.1.fpk) | 106.2MB |
 | [vikunja-2.8.0-1-x86.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/vikunja-2.8.0-1-x86.fpk) | 46.6MB |
-| [VNT2_2.0.11_arm64.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/VNT2_2.0.11_arm64.fpk) | 7.9MB |
+| [VNT2_2.0.13_aarch64.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/VNT2_2.0.13_aarch64.fpk) | 12.9MB |
 | [VNT2_2.0.11_x86.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/VNT2_2.0.11_x86.fpk) | 8.0MB |
 | [VNT2_2.0.13_aarch64.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/VNT2_2.0.13_aarch64.fpk) | 12.9MB |
 | [VNT2_2.0.13_x86_64.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/VNT2_2.0.13_x86_64.fpk) | 13.1MB |
 | [VNTS2.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/VNTS2.fpk) | 2.9MB |
-| [VNTS2_2.0.8_arm64.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/VNTS2_2.0.8_arm64.fpk) | 3.4MB |
+| [VNTS2_2.0.9_aarch64.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/VNTS2_2.0.9_aarch64.fpk) | 3.5MB |
 | [VNTS2_2.0.8_x86.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/VNTS2_2.0.8_x86.fpk) | 3.5MB |
 | [VNTS2_2.0.9_aarch64.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/VNTS2_2.0.9_aarch64.fpk) | 3.5MB |
 | [VNTS2_2.0.9_x86_64.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/VNTS2_2.0.9_x86_64.fpk) | 3.6MB |
