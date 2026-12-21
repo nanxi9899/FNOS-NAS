@@ -1,7 +1,8 @@
 name: FPK 差异扫描
 
 # 一次性触发：本文件变更时自动跑一轮 dry-run，
-# 把完整差异表写入仓库根的 sync-report.md，便于审阅。
+# 把完整差异表写入仓库根的 sync-report.md。
+# v3：配合 scripts/sync_fpk.py 的深度扫描（每源最多 300 个 Release）
 on:
   push:
     paths:
@@ -17,7 +18,7 @@ concurrency:
 jobs:
   scan:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
 
@@ -26,7 +27,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REPO: ${{ github.repository }}
           TAG: fnos-2026.11.27
-        run: python3 scripts/sync_fpk.py --mode dry-run --batches 1
+        run: python3 scripts/sync_fpk.py --mode dry-run --batches 1 --depth 3
 
       - name: 提交差异报告
         run: |

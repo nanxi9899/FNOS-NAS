@@ -6,7 +6,7 @@ FNOS-NAS 全量 FPK 同步脚本
 默认 dry-run，只打印差异，不动任何资产。
 
 用法:
-  python3 scripts/sync_fpk.py --mode dry-run
+  python3 scripts/sync_fpk.py --mode dry-run --depth 3
   python3 scripts/sync_fpk.py --mode apply --batch 0 --batches 6
 """
 import argparse, hashlib, json, os, re, subprocess, sys, time
@@ -16,7 +16,7 @@ REPO = os.environ.get("REPO", "nanxi9899/FNOS-NAS")
 TAG = os.environ.get("TAG", "fnos-2026.11.27")
 TOKEN = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN") or ""
 API = "https://api.github.com"
-UA = "fnos-nas-sync/1.0"
+UA = "fnos-nas-sync/1.1"
 
 ARCH_TOKENS = {"arm", "arm64", "aarch64", "x86", "x86_64", "amd64", "all", "x64", "386"}
 
@@ -104,28 +104,35 @@ def current_assets():
     return rel, rel.get("assets", [])
 
 
-def upstream_index(sources):
+def upstream_index(sources, depth=3):
+    """每个上游源最多翻 depth 页（每页 100 个 Release），建全局最新版索引"""
     best = {}
     for i, repo in enumerate(sources, 1):
-        try:
-            rels = api(f"/repos/{repo}/releases?per_page=5")
-        except RuntimeError as e:
-            print(f"[warn] {repo}: {e}", file=sys.stderr)
-            continue
-        for rel in rels:
-            for a in rel.get("assets", []):
-                name = a.get("name", "")
-                if not name.lower().endswith(".fpk"):
+        for page in range(1, depth + 1):
+            try:
+                rels = api(f"/repos/{repo}/releases?per_page=100&page={page}")
+            except RuntimeError as e:
+                print(f"[warn] {repo} page{page}: {e}", file=sys.stderr); break
+            if not rels:
+                break
+            for rel in rels:
+                if rel.get("draft"):
                     continue
-                base, arch, ver = parse_name(name)
-                if not ver:
-                    continue
-                k = (base, arch)
-                if k not in best or vkey(ver) > vkey(best[k][4]):
-                    best[k] = (name, a.get("size", 0),
-                               a.get("browser_download_url") or a.get("url"), repo, ver)
+                for a in rel.get("assets", []):
+                    name = a.get("name", "")
+                    if not name.lower().endswith(".fpk"):
+                        continue
+                    base, arch, ver = parse_name(name)
+                    if not ver:
+                        continue
+                    k = (base, arch)
+                    if k not in best or vkey(ver) > vkey(best[k][4]):
+                        best[k] = (name, a.get("size", 0),
+                                   a.get("browser_download_url") or a.get("url"), repo, ver)
+            if len(rels) < 100:
+                break
         if i % 20 == 0:
-            print(f"... 已扫描 {i}/{len(sources)} 个上游源")
+            print(f"... 已扫描 {i}/{len(sources)} 个上游源，索引 {len(best)} 条")
     return best
 
 
@@ -209,22 +216,25 @@ def main():
     ap.add_argument("--batch", type=int, default=0)
     ap.add_argument("--batches", type=int, default=1)
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--depth", type=int, default=3, help="每个上游源翻几页 Release（每页 100）")
     ap.add_argument("--report", default="sync-report.md")
     args = ap.parse_args()
 
     if not TOKEN:
         sys.exit("缺少 GH_TOKEN / GITHUB_TOKEN")
 
-    print(f"== 仓库 {REPO} / 标签 {TAG} / 模式 {args.mode} ==")
+    print(f"== 仓库 {REPO} / 标签 {TAG} / 模式 {args.mode} / 扫描深度 {args.depth} 页 ==")
     rel, assets = current_assets()
     release_id = rel["id"]
     print(f"当前资产 {len(assets)} 个")
 
     sources = json.load(open("sources.json", encoding="utf-8"))
-    best = upstream_index(sources)
+    best = upstream_index(sources, args.depth)
     plan, unmatched = build_plan(assets, best)
     plan.sort(key=lambda x: -x["old_size"])
-    print(f"上游索引 {len(best)} 条，可升级 {len(plan)} 个，无对应上游 {len(unmatched)} 个")
+    total_new = sum(p["new_size"] for p in plan)
+    total_old = sum(p["old_size"] for p in plan)
+    print(f"上游索引 {len(best)} 条，可升级 {len(plan)} 个（新 {fmt_size(total_new)}），无对应上游 {len(unmatched)} 个")
 
     todo = [p for p in plan if in_batch(p["old_name"], args.batch, args.batches)]
     if args.limit:
@@ -233,9 +243,10 @@ def main():
     lines = [f"# FPK 同步报告（{args.mode}）", "",
              f"- 仓库：`{REPO}` 标签：`{TAG}`",
              f"- 当前资产：{len(assets)} 个",
-             f"- 可升级：{len(plan)} 个",
-             f"- 本批（{args.batch}/{args.batches}）处理：{len(todo)} 个",
-             f"- 无上游对应：{len(unmatched)} 个", "",
+             f"- 上游索引：{len(best)} 条",
+             f"- 可升级：{len(plan)} 个（新体积合计 {fmt_size(total_new)}，旧合计 {fmt_size(total_old)}）",
+             f"- 无上游对应：{len(unmatched)} 个",
+             f"- 本批（{args.batch}/{args.batches}）：{len(todo)} 个", "",
              "| 旧文件 | 新文件 | 旧体积 | 新体积 | 上游 |", "|---|---|---|---|---|"]
     for p in todo:
         lines.append(f"| {p['old_name']} | {p['new_name']} | {fmt_size(p['old_size'])} | "
