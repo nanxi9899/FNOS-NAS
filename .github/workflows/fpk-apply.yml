@@ -1,0 +1,55 @@
+name: FPK 批量替换
+
+# 改 .sync/request.json 就会触发一轮执行：
+# 例：{"mode":"apply","batch":0,"batches":6}
+# 建议第一轮试水：{"mode":"apply","batch":0,"batches":1,"limit":3}
+on:
+  push:
+    paths:
+      - '.sync/request.json'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fnos-fpk-sync
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 读取参数
+        id: p
+        run: |
+          python3 - <<'PY' >> $GITHUB_OUTPUT
+          import json
+          d = json.load(open('.sync/request.json'))
+          print('mode=%s' % d.get('mode', 'dry-run'))
+          print('batch=%s' % d.get('batch', 0))
+          print('batches=%s' % d.get('batches', 1))
+          print('limit=%s' % d.get('limit', 0))
+          PY
+
+      - name: 执行
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          TAG: fnos-2026.11.27
+        run: |
+          python3 scripts/sync_fpk.py \
+            --mode "${{ steps.p.outputs.mode }}" \
+            --batch "${{ steps.p.outputs.batch }}" \
+            --batches "${{ steps.p.outputs.batches }}" \
+            --limit "${{ steps.p.outputs.limit }}"
+
+      - name: 提交报告
+        if: always()
+        run: |
+          git config user.name fnos-sync-bot
+          git config user.email actions@users.noreply.github.com
+          git add sync-report.md
+          if git diff --cached --quiet; then echo "报告无变化"; else git commit -m "同步报告：${{ steps.p.outputs.mode }} batch ${{ steps.p.outputs.batch }}" && git push; fi
