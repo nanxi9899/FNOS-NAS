@@ -3,9 +3,12 @@
 - 仓库：`nanxi9899/FNOS-NAS` 标签：`fnos-2026.11.27`
 - 当前资产：605 个
 - 上游索引：353 条
-- 可升级：39 个（新体积合计 2.86GB，旧合计 2.56GB）
+- 待升级：39 个（新体积合计 2.86GB）
+- 待新增：11 个（合计 124.9MB）
 - 无上游对应：70 个
-- 本批（0/1）：39 个
+- 本批（0/1）：50 个
+
+## 升级
 
 | 旧文件 | 新文件 | 旧体积 | 新体积 | 上游 |
 |---|---|---|---|---|
@@ -48,3 +51,20 @@
 | Sub-Store-2.44.49-all.fpk | Sub-Store-2.45.0-all.fpk | 3.4MB | 3.4MB | cmbya/FnDepot |
 | KmsActivator-1.1.10-fnos-amd64.fpk | KmsActivator-1.1.16-fnos-amd64.fpk | 127KB | 11.9MB | Blue-Mink/FnDepot |
 | zjhsql-1.0.1-all.fpk | zjhsql-1.2.2-all.fpk | 88KB | 20.1MB | w5456448820/FnDepot |
+
+## 新增
+
+| 旧文件 | 新文件 | 旧体积 | 新体积 | 上游 |
+|---|---|---|---|---|
+| - | igame-1.0.0-all.fpk | - | 71.4MB | shuangji66/FnDepot |
+| - | fndepot-0.6.6-fnos-all.fpk | - | 10.1MB | Blue-Mink/FnDepot |
+| - | VNT2_2.0.11_x86.fpk | - | 8.0MB | maxsusu/FnDepot |
+| - | VNT2_2.0.11_arm64.fpk | - | 7.9MB | maxsusu/FnDepot |
+| - | numa_0.25.3202612142051_x86_64.fpk | - | 5.5MB | maxsusu/FnDepot |
+| - | numa_0.25.3202612142051_aarch64.fpk | - | 5.3MB | maxsusu/FnDepot |
+| - | guandan-1.0.3-arm.fpk | - | 3.6MB | shuangji66/FnDepot |
+| - | guandan-1.0.3-x86.fpk | - | 3.6MB | shuangji66/FnDepot |
+| - | VNTS2_2.0.8_x86.fpk | - | 3.5MB | maxsusu/FnDepot |
+| - | VNTS2_2.0.8_arm64.fpk | - | 3.4MB | maxsusu/FnDepot |
+| - | Xboard-1.0.1-all.fpk | - | 2.6MB | shuangji66/FnDepot |
+
