@@ -14,49 +14,27 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: 改发布页标题与仓库简介
+
+      - name: 修正文案并重建文档
         continue-on-error: true
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SYNC_DATE: ${{ github.event.head_commit.timestamp }}
         run: |
-          python3 - <<'EOF' > /tmp/p.txt 2>&1
-          import os, json, urllib.request, urllib.error
-          TOKEN=os.environ["GH_TOKEN"]; R="nanxi9899/FNOS-NAS"; TAG="fnos-2026.11.27"
-          def call(url, method="GET", body=None):
-              req=urllib.request.Request(url, method=method, headers={"Authorization":f"Bearer {TOKEN}","Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"})
-              if body is not None:
-                  req.data=json.dumps(body).encode(); req.add_header("Content-Type","application/json")
-              try:
-                  with urllib.request.urlopen(req, timeout=60) as r:
-                      return r.status, r.read().decode()
-              except urllib.error.HTTPError as e:
-                  return e.code, e.read().decode()[:400]
-              except Exception as e:
-                  return 0, repr(e)
-          sc, txt = call(f"https://api.github.com/repos/{R}/releases/tags/{TAG}")
-          rel=json.loads(txt); rid=rel["id"]
-          assets=[]; page=1
-          while True:
-              sc2,t2=call(f"https://api.github.com/repos/{R}/releases/{rid}/assets?per_page=100&page={page}")
-              b=json.loads(t2)
-              if not b: break
-              assets+=b; page+=1
-          nb=len(assets); gb=sum(a["size"] for a in assets)/1024**3
-          title=f"飞牛三方套件大全 · {nb} 个套件 · {gb:.2f} GB · 2026-12-21 同步"
-          print("assets", nb, f"{gb:.2f}GB"); print("title->", title)
-          sc3,t3=call(f"https://api.github.com/repos/{R}/releases/{rid}","PATCH",{"name":title})
-          print("release patch", sc3, t3[:200])
-          desc=f"飞牛 fnOS 第三方 FPK 套件合集：{nb} 个安装包 / 17.92 GB，跟踪 111 个上游仓库持续同步，附在线搜索页。"
-          sc4,t4=call(f"https://api.github.com/repos/{R}","PATCH",{"description":desc})
-          print("repo patch", sc4, t4[:300])
-          EOF
-          cat /tmp/p.txt
+          sed -i 's/400 多种常用软件/近 400 种常用软件/' scripts/rebuild_docs.py
+          grep -c '近 400 种' scripts/rebuild_docs.py
+          git config user.name fnos-sync-bot
+          git config user.email actions@users.noreply.github.com
+          git add scripts/rebuild_docs.py
+          git commit -m "修正 README 文案措辞" || true
+          python3 scripts/build_docs.py --commit 2>&1 | tee /tmp/p.txt
+
       - name: 回写日志
         if: always()
         run: |
           cp /tmp/p.txt .sync/patch-log.txt || echo nolog > .sync/patch-log.txt
           git config user.name fnos-sync-bot
           git config user.email actions@users.noreply.github.com
-          git add .sync/patch-log.txt
-          git commit -m "发布页标题补丁日志" || true
+          git add -A
+          git commit -m "文案补丁日志" || true
           git push || true
