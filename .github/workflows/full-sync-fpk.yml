@@ -1,0 +1,56 @@
+name: 全量刷新 FPK
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'dry-run 只出差异清单；apply 才真正替换资产'
+        type: choice
+        options: [dry-run, apply]
+        default: dry-run
+      batch:
+        description: '本批序号，从 0 开始'
+        default: '0'
+      batches:
+        description: '总批数，1 表示不分批'
+        default: '1'
+      limit:
+        description: '本批最多处理几个，0 为不限'
+        default: '0'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fnos-fpk-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 查看磁盘余量
+        run: df -h /
+
+      - name: 运行同步
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          TAG: fnos-2026.11.27
+        run: |
+          python3 scripts/sync_fpk.py \
+            --mode "${{ inputs.mode }}" \
+            --batch ${{ inputs.batch }} \
+            --batches ${{ inputs.batches }} \
+            --limit ${{ inputs.limit }}
+
+      - name: 上传报告
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sync-report-${{ inputs.mode }}-${{ inputs.batch }}
+          path: sync-report.md
+          if-no-files-found: ignore

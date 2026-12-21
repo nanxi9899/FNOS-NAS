@@ -1,0 +1,294 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+FNOS-NAS 全量 FPK 同步脚本
+把 Release 里的旧版 FPK 换成上游最新版：下载 -> 校验 -> 上传 -> 校验 -> 删旧。
+默认 dry-run，只打印差异，不动任何资产。
+
+用法:
+  python3 scripts/sync_fpk.py --mode dry-run
+  python3 scripts/sync_fpk.py --mode apply --batch 0 --batches 6
+"""
+import argparse, hashlib, json, os, re, subprocess, sys, time
+import urllib.parse, urllib.request, urllib.error
+
+REPO = os.environ.get("REPO", "nanxi9899/FNOS-NAS")
+TAG = os.environ.get("TAG", "fnos-2026.11.27")
+TOKEN = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN") or ""
+API = "https://api.github.com"
+UA = "fnos-nas-sync/1.0"
+
+ARCH_TOKENS = {"arm", "arm64", "aarch64", "x86", "x86_64", "amd64", "all", "x64", "386"}
+
+
+def api(path, method="GET", data=None, raw=False, upload_file=None):
+    url = path if path.startswith("http") else API + path
+    headers = {"Authorization": "Bearer " + TOKEN, "Accept": "application/vnd.github+json",
+               "X-GitHub-Api-Version": "2022-11-28", "User-Agent": UA}
+    body = None
+    if upload_file:
+        headers["Content-Type"] = "application/octet-stream"
+        body = open(upload_file, "rb").read()
+    elif data is not None:
+        body = json.dumps(data).encode()
+        headers["Content-Type"] = "application/json"
+    req = urllib.request.Request(url, data=body, headers=headers, method=method)
+    for attempt in range(4):
+        try:
+            with urllib.request.urlopen(req, timeout=180) as r:
+                payload = r.read()
+                return payload if raw else json.loads(payload.decode() or "{}")
+        except urllib.error.HTTPError as e:
+            msg = e.read().decode("utf-8", "ignore")[:300]
+            if e.code in (500, 502, 503, 504) and attempt < 3:
+                time.sleep(3 * (attempt + 1)); continue
+            raise RuntimeError(f"{method} {url} -> {e.code} {msg}") from None
+        except Exception:
+            if attempt < 3:
+                time.sleep(3 * (attempt + 1)); continue
+            raise
+    raise RuntimeError("unreachable")
+
+
+def download(url, dest):
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/octet-stream"})
+    with urllib.request.urlopen(req, timeout=600) as r, open(dest, "wb") as f:
+        while True:
+            chunk = r.read(1 << 20)
+            if not chunk:
+                break
+            f.write(chunk)
+    return os.path.getsize(dest)
+
+
+def parse_name(fn):
+    n = re.sub(r"\.fpk$", "", fn, flags=re.I).replace("_", "-")
+    toks = [t for t in n.split("-") if t]
+    arch = ""
+    if toks and toks[-1].lower() in ARCH_TOKENS:
+        arch = toks[-1].lower(); toks = toks[:-1]
+    vi = None
+    for i, t in enumerate(toks):
+        if re.match(r"^[vV]?\d+(?:\.\d+){1,3}(?:[-.]?[a-zA-Z0-9]+)?$", t) or \
+           re.match(r"^\d{4}\.\d{2}\.\d{2}$", t):
+            vi = i; break
+    if vi is None:
+        return n.lower(), arch, ""
+    return "-".join(toks[:vi]).lower(), arch, toks[vi].lstrip("vV")
+
+
+def vkey(v):
+    out = []
+    for p in re.split(r"[.\-]", v or ""):
+        m = re.match(r"^(\d+)(.*)$", p)
+        out.append((int(m.group(1)), m.group(2).lower()) if m else (-1, p.lower()))
+    return out
+
+
+def fmt_size(n):
+    if n >= 1 << 30:
+        return f"{n / (1 << 30):.2f}GB"
+    if n >= 1 << 20:
+        return f"{n / (1 << 20):.1f}MB"
+    return f"{max(1, round(n / 1024))}KB"
+
+
+def size_md(n):
+    if n >= 1 << 20:
+        return f"{n / (1 << 20):.1f} MB"
+    return f"{max(1, round(n / 1024))} KB"
+
+
+def current_assets():
+    rel = api(f"/repos/{REPO}/releases/tags/{TAG}")
+    return rel, rel.get("assets", [])
+
+
+def upstream_index(sources):
+    best = {}
+    for i, repo in enumerate(sources, 1):
+        try:
+            rels = api(f"/repos/{repo}/releases?per_page=5")
+        except RuntimeError as e:
+            print(f"[warn] {repo}: {e}", file=sys.stderr)
+            continue
+        for rel in rels:
+            for a in rel.get("assets", []):
+                name = a.get("name", "")
+                if not name.lower().endswith(".fpk"):
+                    continue
+                base, arch, ver = parse_name(name)
+                if not ver:
+                    continue
+                k = (base, arch)
+                if k not in best or vkey(ver) > vkey(best[k][4]):
+                    best[k] = (name, a.get("size", 0),
+                               a.get("browser_download_url") or a.get("url"), repo, ver)
+        if i % 20 == 0:
+            print(f"... 已扫描 {i}/{len(sources)} 个上游源")
+    return best
+
+
+def build_plan(assets, best):
+    plan, unmatched = [], []
+    for a in assets:
+        name = a["name"]
+        base, arch, ver = parse_name(name)
+        if not ver:
+            continue
+        cand = best.get((base, arch))
+        if not cand:
+            unmatched.append(name); continue
+        new_name, new_size, url, repo, new_ver = cand
+        if vkey(new_ver) > vkey(ver):
+            plan.append({"old_name": name, "old_id": a["id"], "old_size": a.get("size", 0),
+                         "new_name": new_name, "new_size": new_size, "url": url,
+                         "repo": repo, "old_ver": ver, "new_ver": new_ver})
+    return plan, unmatched
+
+
+def in_batch(name, batch, batches):
+    if batches <= 1:
+        return True
+    return int(hashlib.md5(name.encode()).hexdigest(), 16) % batches == batch
+
+
+def update_readme(path, applied):
+    txt = open(path, encoding="utf-8").read()
+    for it in applied:
+        old, new = it["old_name"], it["new_name"]
+        if old not in txt:
+            continue
+        lines = txt.split("\n")
+        for i, line in enumerate(lines):
+            if f"[{old}](" in line:
+                lines[i] = line.replace(f"[{old}](", f"[{new}](").replace(f"/{old})", f"/{new})")
+                lines[i] = re.sub(r"\|\s*[\d.]+\s*[KMG]B\s*\|\s*$",
+                                  f"| {fmt_size(it['new_size'])} |", lines[i])
+        txt = "\n".join(lines)
+    open(path, "w", encoding="utf-8").write(txt)
+
+
+def update_index(path, applied):
+    txt = open(path, encoding="utf-8").read()
+    m = re.search(r"const DATA = (\[.*?\]);", txt, re.S)
+    if not m:
+        print("[warn] index.html 里没找到 DATA 数组，跳过", file=sys.stderr)
+        return
+    data = json.loads(m.group(1))
+    mapping = {it["old_name"]: it for it in applied}
+    for row in data:
+        it = mapping.get(row.get("name"))
+        if not it:
+            continue
+        base, arch, ver = parse_name(it["new_name"])
+        row["name"] = it["new_name"]
+        row["app"] = base
+        row["arch"] = arch
+        row["ver"] = ver
+        row["size"] = size_md(it["new_size"])
+        row["bytes"] = it["new_size"]
+        row["url"] = f"https://github.com/{REPO}/releases/download/{TAG}/{it['new_name']}"
+    txt = txt[:m.start(1)] + json.dumps(data, ensure_ascii=False) + txt[m.end(1):]
+    open(path, "w", encoding="utf-8").write(txt)
+
+
+def git_commit(paths, message):
+    subprocess.run(["git", "config", "user.name", "fnos-sync-bot"], check=True)
+    subprocess.run(["git", "config", "user.email", "actions@users.noreply.github.com"], check=True)
+    subprocess.run(["git", "add", *paths], check=True)
+    if subprocess.run(["git", "diff", "--cached", "--quiet"]).returncode == 0:
+        print("文档无变化，跳过提交"); return
+    subprocess.run(["git", "commit", "-m", message], check=True)
+    subprocess.run(["git", "push"], check=True)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--mode", choices=["dry-run", "apply"], default="dry-run")
+    ap.add_argument("--batch", type=int, default=0)
+    ap.add_argument("--batches", type=int, default=1)
+    ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--report", default="sync-report.md")
+    args = ap.parse_args()
+
+    if not TOKEN:
+        sys.exit("缺少 GH_TOKEN / GITHUB_TOKEN")
+
+    print(f"== 仓库 {REPO} / 标签 {TAG} / 模式 {args.mode} ==")
+    rel, assets = current_assets()
+    release_id = rel["id"]
+    print(f"当前资产 {len(assets)} 个")
+
+    sources = json.load(open("sources.json", encoding="utf-8"))
+    best = upstream_index(sources)
+    plan, unmatched = build_plan(assets, best)
+    plan.sort(key=lambda x: -x["old_size"])
+    print(f"上游索引 {len(best)} 条，可升级 {len(plan)} 个，无对应上游 {len(unmatched)} 个")
+
+    todo = [p for p in plan if in_batch(p["old_name"], args.batch, args.batches)]
+    if args.limit:
+        todo = todo[: args.limit]
+
+    lines = [f"# FPK 同步报告（{args.mode}）", "",
+             f"- 仓库：`{REPO}` 标签：`{TAG}`",
+             f"- 当前资产：{len(assets)} 个",
+             f"- 可升级：{len(plan)} 个",
+             f"- 本批（{args.batch}/{args.batches}）处理：{len(todo)} 个",
+             f"- 无上游对应：{len(unmatched)} 个", "",
+             "| 旧文件 | 新文件 | 旧体积 | 新体积 | 上游 |", "|---|---|---|---|---|"]
+    for p in todo:
+        lines.append(f"| {p['old_name']} | {p['new_name']} | {fmt_size(p['old_size'])} | "
+                     f"{fmt_size(p['new_size'])} | {p['repo']} |")
+    report = "\n".join(lines) + "\n"
+    open(args.report, "w", encoding="utf-8").write(report)
+    if os.environ.get("GITHUB_STEP_SUMMARY"):
+        open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8").write(report)
+
+    if args.mode == "dry-run":
+        print(report[:4000])
+        print("dry-run 结束，未改动任何资产")
+        return
+
+    applied, failed = [], []
+    os.makedirs("_dl", exist_ok=True)
+    for idx, p in enumerate(todo, 1):
+        print(f"[{idx}/{len(todo)}] {p['old_name']} -> {p['new_name']} 下载中…")
+        tmp = os.path.join("_dl", p["new_name"])
+        try:
+            got = download(p["url"], tmp)
+            if p["new_size"] and got != p["new_size"]:
+                raise RuntimeError(f"大小不符: 下载 {got} / 期望 {p['new_size']}")
+            print(f"\t下载完成 {fmt_size(got)}，开始上传")
+            api(f"https://uploads.github.com/repos/{REPO}/releases/{release_id}/assets"
+                f"?name={urllib.parse.quote(p['new_name'])}", method="POST", upload_file=tmp)
+            _, now = current_assets()
+            hit = [a for a in now if a["name"] == p["new_name"]]
+            if not hit or (p["new_size"] and abs(hit[0]["size"] - p["new_size"]) > 1024):
+                raise RuntimeError("上传校验失败，新资产不存在或体积不符")
+            if p["old_name"] != p["new_name"]:
+                api(f"/repos/{REPO}/releases/assets/{p['old_id']}", method="DELETE")
+                print("\t已删除旧文件 " + p["old_name"])
+            applied.append(p)
+        except Exception as e:
+            print(f"\t[失败] {e}", file=sys.stderr)
+            failed.append((p["old_name"], str(e)))
+        finally:
+            if os.path.exists(tmp):
+                os.remove(tmp)
+
+    if applied:
+        update_readme("README.md", applied)
+        update_index("index.html", applied)
+        git_commit(["README.md", "index.html"],
+                   f"同步 FPK 新版：替换 {len(applied)} 个包（batch {args.batch}/{args.batches}）")
+
+    print(f"\n完成：成功 {len(applied)}，失败 {len(failed)}")
+    for n, e in failed:
+        print("  -", n, e)
+    if failed:
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()
