@@ -1,8 +1,8 @@
 name: FPK 批量替换
 
 # 改 .sync/request.json 就会触发一轮执行：
-# 例：{"mode":"apply","batch":0,"batches":6}
-# 建议第一轮试水：{"mode":"apply","batch":0,"batches":1,"limit":3}
+# 例：{"mode":"apply","batch":0,"batches":3,"add_new":true}
+# 试水：{"mode":"apply","batch":0,"batches":1,"limit":2}
 on:
   push:
     paths:
@@ -32,6 +32,8 @@ jobs:
           print('batch=%s' % d.get('batch', 0))
           print('batches=%s' % d.get('batches', 1))
           print('limit=%s' % d.get('limit', 0))
+          print('depth=%s' % d.get('depth', 3))
+          print('add_new=%s' % ('--add-new' if d.get('add_new') else ''))
           PY
 
       - name: 执行
@@ -44,7 +46,9 @@ jobs:
             --mode "${{ steps.p.outputs.mode }}" \
             --batch "${{ steps.p.outputs.batch }}" \
             --batches "${{ steps.p.outputs.batches }}" \
-            --limit "${{ steps.p.outputs.limit }}"
+            --limit "${{ steps.p.outputs.limit }}" \
+            --depth "${{ steps.p.outputs.depth }}" \
+            ${{ steps.p.outputs.add_new }}
 
       - name: 提交报告
         if: always()
