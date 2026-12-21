@@ -2,10 +2,10 @@
 # -*- coding: utf-8 -*-
 """
 FNOS-NAS 全量 FPK 同步脚本
-- 有版本号的旧包：换成上游最新版，旧文件删掉
-- 文件名不带版本号的包：把上游对应文件搬进来，原文件保留共存
-- 上游新包：只收仓库里还没有的应用（不分架构）；同一应用的其他版本、
-  其他作者变体、多架构重复包不再上传
+规则：
+- 同一应用 + 同一架构：只留最新编译版（升级替换，旧文件删掉）
+- 同一应用 + 不同架构：全部保留（arm / x86 / all 各一份）
+- 文件名不带版本号的包：上游对应文件搬进来，原文件保留共存
 默认 dry-run。
 """
 import argparse, hashlib, json, os, re, subprocess, sys, time
@@ -15,7 +15,7 @@ REPO = os.environ.get("REPO", "nanxi9899/FNOS-NAS")
 TAG = os.environ.get("TAG", "fnos-2026.11.27")
 TOKEN = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN") or ""
 API = "https://api.github.com"
-UA = "fnos-nas-sync/1.5"
+UA = "fnos-nas-sync/1.6"
 
 ARCH_TOKENS = {"arm", "arm64", "aarch64", "x86", "x86_64", "amd64", "all", "x64", "386"}
 SKIP_PATTERNS = re.compile(r"(^|[-_.])(test|demo|sample|example|tmp|temp)([-_.]|$)", re.I)
@@ -59,6 +59,16 @@ def download(url, dest):
                 break
             f.write(chunk)
     return os.path.getsize(dest)
+
+
+def arch_norm(a):
+    """架构归一：x86_64/amd64/x64 归为 x86；arm64/aarch64 归为 arm；all 单独保留"""
+    a = (a or "").lower()
+    if a in ("x86_64", "amd64", "x64", "386", "x86"):
+        return "x86"
+    if a in ("arm64", "aarch64", "arm"):
+        return "arm"
+    return a
 
 
 def parse_name(fn):
@@ -110,7 +120,7 @@ def current_assets():
 
 
 def upstream_index(sources, depth=3):
-    """每个上游源最多翻 depth 页（每页 100 个 Release）；同一应用只留最新版"""
+    """每个上游源最多翻 depth 页（每页 100 个 Release）；同应用同架构只留最新版"""
     best = {}
     for i, repo in enumerate(sources, 1):
         for page in range(1, depth + 1):
@@ -128,7 +138,7 @@ def upstream_index(sources, depth=3):
                     if not name.lower().endswith(".fpk"):
                         continue
                     base, arch, ver = parse_name(name)
-                    k = (base, arch) if ver else (base, arch, "nv")
+                    k = (base, arch_norm(arch)) if ver else (base, arch_norm(arch), "nv")
                     if k not in best or (ver and vkey(ver) > vkey(best[k][4])):
                         best[k] = (name, a.get("size", 0),
                                    a.get("browser_download_url") or a.get("url"), repo, ver)
@@ -144,16 +154,18 @@ def build_plan(assets, best, add_new=False):
     updates, adds, coexists, skipped, unmatched = [], [], [], [], []
     seen_keys = set()
     existing_names = {a["name"] for a in assets}
-    # 仓库里已经有的应用名（不分架构）：同一个应用不再收第二份
-    existing_apps = {parse_name(a["name"])[0].split(".")[0] for a in assets}
+    seen_norm = set()
+    for a in assets:
+        _b, _a, _v = parse_name(a["name"])
+        seen_norm.add((_b.split(".")[0], arch_norm(_a)))
 
     for a in assets:
         name = a["name"]
         base, arch, ver = parse_name(name)
-        seen_keys.add((base, arch))
-        cand = best.get((base, arch)) if ver else (best.get((base, arch)) or best.get((base, arch, "nv")))
+        an = arch_norm(arch)
+        seen_keys.add((base, an))
+        cand = best.get((base, an)) if ver else (best.get((base, an)) or best.get((base, an, "nv")))
         if not ver:
-            # 没版本号：不比较，上游有不同名的就搬进来共存
             if not cand:
                 unmatched.append(name); continue
             new_name, new_size, url, repo, new_ver = cand
@@ -176,10 +188,10 @@ def build_plan(assets, best, add_new=False):
 
     if add_new:
         for k, (name, size, url, repo, ver) in best.items():
-            b0, a0 = k[0], k[1]
-            if (b0, a0) in seen_keys:
+            b0, a0 = k[0].split(".")[0], k[1]
+            if (k[0], a0) in seen_keys:
                 continue
-            if b0.split(".")[0] in existing_apps:
+            if (b0, a0) in seen_norm:
                 skipped.append(name)
                 continue
             if name in existing_names:
@@ -337,7 +349,7 @@ def main():
              f"- 待升级：{len(updates)} 个（新体积合计 {fmt_size(up_new)}）",
              f"- 待新增：{len(adds)} 个（合计 {fmt_size(add_new)}）" if args.add_new else "- 待新增：本次未启用 --add-new",
              f"- 无版本号共存上传：{len(coexists)} 个（合计 {fmt_size(co_new)}，原文件保留）",
-             f"- 同名应用已存在而跳过：{len(skipped)} 个",
+             f"- 同名同架构已存在而跳过：{len(skipped)} 个",
              f"- 无上游对应：{len(unmatched)} 个",
              f"- 本批（{args.batch}/{args.batches}）：{len(todo)} 个", ""]
     for label, rows in (("升级", updates), ("新增", adds), ("无版本号共存上传", coexists)):
@@ -352,7 +364,7 @@ def main():
             lines.append(f"| … 其余 {len(rows) - 400} 条省略 | | | | |")
         lines.append("")
     if skipped:
-        lines += ["## 跳过（仓库已有同名应用）", ""]
+        lines += ["## 跳过（同名同架构已在仓库里）", ""]
         lines += [f"- {n}" for n in skipped[:200]]
         lines.append("")
     report = "\n".join(lines) + "\n"
