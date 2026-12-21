@@ -1,0 +1,8 @@
+{
+  "mode": "apply",
+  "batch": 0,
+  "batches": 1,
+  "limit": 2,
+  "depth": 3,
+  "add_new": true
+}
