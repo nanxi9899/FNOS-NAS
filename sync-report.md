@@ -3,17 +3,15 @@
 - 仓库：`nanxi9899/FNOS-NAS` 标签：`fnos-2026.11.27`
 - 当前资产：605 个
 - 上游索引：353 条
-- 待升级：39 个（新体积合计 2.86GB）
+- 待升级：37 个（新体积合计 1.96GB）
 - 待新增：11 个（合计 124.9MB）
 - 无上游对应：70 个
-- 本批（0/1）：2 个
+- 本批（0/3）：26 个
 
 ## 升级
 
 | 旧文件 | 新文件 | 旧体积 | 新体积 | 上游 |
 |---|---|---|---|---|
-| Hermes-0.8.40-x86.fpk | Hermes-0.8.46-x86.fpk | 461.5MB | 468.2MB | shuangji66/FnDepot |
-| Hermes-0.8.40-arm.fpk | Hermes-0.8.46-arm.fpk | 450.4MB | 458.8MB | shuangji66/FnDepot |
 | MeTube_2026.12.08_fnOS_x86.fpk | MeTube_2026.12.17_fnOS_x86.fpk | 287.9MB | 287.9MB | cmbya/FnDepot |
 | biliLive-tools_4.2.0_fnOS_x86.fpk | biliLive-tools_4.3.0_fnOS_x86.fpk | 262.5MB | 299.8MB | cmbya/FnDepot |
 | Ekko-0.8.40-arm.fpk | Ekko-0.8.47-arm.fpk | 169.5MB | 170.7MB | shuangji66/FnDepot |
