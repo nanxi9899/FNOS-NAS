@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-FNOS-NAS 全量 FPK 同步脚本（升级 + 新增 + 无版本号共存）
+FNOS-NAS 全量 FPK 同步脚本
 - 有版本号的旧包：换成上游最新版，旧文件删掉
 - 文件名不带版本号的包：把上游对应文件搬进来，原文件保留共存
-- 上游新出现的包：直接新增
-默认 dry-run，只出差异清单，不动任何资产。
+- 上游新包：只收真正的新应用；同一应用的其他版本、其他作者变体不再重复上传
+默认 dry-run。
 """
 import argparse, hashlib, json, os, re, subprocess, sys, time
 import urllib.parse, urllib.request, urllib.error
@@ -14,10 +14,9 @@ REPO = os.environ.get("REPO", "nanxi9899/FNOS-NAS")
 TAG = os.environ.get("TAG", "fnos-2026.11.27")
 TOKEN = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN") or ""
 API = "https://api.github.com"
-UA = "fnos-nas-sync/1.3"
+UA = "fnos-nas-sync/1.4"
 
 ARCH_TOKENS = {"arm", "arm64", "aarch64", "x86", "x86_64", "amd64", "all", "x64", "386"}
-# 上游里的测试/占位包，不往仓库里收
 SKIP_PATTERNS = re.compile(r"(^|[-_.])(test|demo|sample|example|tmp|temp)([-_.]|$)", re.I)
 
 
@@ -73,7 +72,12 @@ def parse_name(fn):
            re.match(r"^\d{4}\.\d{2}\.\d{2}$", t):
             vi = i; break
     if vi is None:
-        return n.lower(), arch, ""
+        # 无版本号：再试一下「点号版本尾巴」写法，如 fndepot.v0.4.6
+        base = "-".join(toks).lower()
+        m = re.search(r"[._]v?(\d+(?:\.\d+){1,3})$", base)
+        if m:
+            return base[:m.start()].rstrip("-").lower(), arch, m.group(1)
+        return base, arch, ""
     return "-".join(toks[:vi]).lower(), arch, toks[vi].lstrip("vV")
 
 
@@ -105,9 +109,7 @@ def current_assets():
 
 
 def upstream_index(sources, depth=3):
-    """每个上游源最多翻 depth 页（每页 100 个 Release），建全局索引
-    有版本号的按 (base, arch)，无版本号的归到 (base, arch, 'nv')
-    """
+    """每个上游源最多翻 depth 页（每页 100 个 Release）；同一应用只留最新版"""
     best = {}
     for i, repo in enumerate(sources, 1):
         for page in range(1, depth + 1):
@@ -137,12 +139,7 @@ def upstream_index(sources, depth=3):
 
 
 def build_plan(assets, best, add_new=False):
-    """返回 (updates, adds, coexists, unmatched)
-
-    updates  : 有版本号且上游更新 -> 上传新版 + 删旧
-    coexists : 本地文件名无版本号 -> 上传上游文件，旧文件保留共存
-    adds     : 上游新包 -> 直接新增
-    """
+    """返回 (updates, adds, coexists, unmatched)"""
     updates, adds, coexists, unmatched = [], [], [], []
     seen_keys = set()
     existing_names = {a["name"] for a in assets}
@@ -153,7 +150,6 @@ def build_plan(assets, best, add_new=False):
         seen_keys.add((base, arch))
         cand = best.get((base, arch)) if ver else (best.get((base, arch)) or best.get((base, arch, "nv")))
         if not ver:
-            # 没版本号：不比较，上游有就行，搬进来共存
             if not cand:
                 unmatched.append(name); continue
             new_name, new_size, url, repo, new_ver = cand
@@ -176,7 +172,11 @@ def build_plan(assets, best, add_new=False):
 
     if add_new:
         for k, (name, size, url, repo, ver) in best.items():
-            if k[:2] in seen_keys or name in existing_names:
+            b0, a0 = k[0], k[1]
+            # 同一个应用已经收过（含「作者变体」写法），就不再重复上传
+            if (b0, a0) in seen_keys or (b0.split(".")[0], a0) in seen_keys:
+                continue
+            if name in existing_names:
                 continue
             if SKIP_PATTERNS.search(name):
                 continue
@@ -193,9 +193,7 @@ def in_batch(name, batch, batches):
     return int(hashlib.md5(name.encode()).hexdigest(), 16) % batches == batch
 
 
-# ---------------------------------------------------------------- 文档同步
 def update_readme(path, applied):
-    """升级：原位改名 + 改体积"""
     txt = open(path, encoding="utf-8").read()
     for it in applied:
         if it["action"] != "update":
@@ -214,7 +212,6 @@ def update_readme(path, applied):
 
 
 def add_to_readme(path, added):
-    """新增：插到对应字母分节的表格里，并按文件名排序"""
     if not added:
         return
     txt = open(path, encoding="utf-8").read()
@@ -259,7 +256,6 @@ def add_to_readme(path, added):
 
 
 def update_index(path, applied):
-    """升级：原位改；新增/共存：追加一条"""
     txt = open(path, encoding="utf-8").read()
     m = re.search(r"const DATA = (\[.*?\]);", txt, re.S)
     if not m:
@@ -298,7 +294,7 @@ def main():
     ap.add_argument("--batches", type=int, default=1)
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--depth", type=int, default=3)
-    ap.add_argument("--add-new", action="store_true", help="把上游新出现的包也补进来")
+    ap.add_argument("--add-new", action="store_true")
     ap.add_argument("--report", default="sync-report.md")
     args = ap.parse_args()
 
