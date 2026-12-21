@@ -1,12 +1,13 @@
 # 飞牛三方套件大全
 
-飞牛 NAS（fnOS）第三方 FPK 套件合集。这里汇总了 400 多种常用软件、共 605 个侧载安装包，覆盖影音（Emby、Jellyfin）、网盘挂载（CloudDrive、CloudSaver）、下载（Aria2、qBittorrent）、Docker 与开发环境（Java、Node.js、Python、Code-Server）、网络工具（EasyTier、DDNS-GO、AdGuard）以及各类游戏和实用小工具。套件来自 111 个上游仓库，持续跟踪同步更新，尽量做到飞牛上常用的套件这里都有。
+飞牛 NAS（fnOS）第三方 FPK 套件合集。这里汇总了 400 多种常用软件、共 **622 个**侧载安装包（约 **17.92 GB**），覆盖影音（Emby、Jellyfin）、网盘挂载（CloudDrive、CloudSaver）、下载（Aria2、qBittorrent）、Docker 与开发环境（Java、Node.js、Python、Code-Server）、网络工具（EasyTier、DDNS-GO、AdGuard）以及各类游戏和实用小工具。套件来自 111 个上游仓库，持续跟踪同步更新，尽量做到飞牛上常用的套件这里都有。
 
-- **套件数量**：605 个（400+ 种软件）
-- **占用空间**：17.19 GB
-- **同步日期**：2026-12-11
+- **套件数量**：622 个（397 款软件）
+- **占用空间**：17.92 GB
+- **同步日期**：2026-12-21
 - **下载**：全部集中在 [一个发布页](https://github.com/nanxi9899/FNOS-NAS/releases/tag/fnos-2026.11.27)，按文件名 A–Z 排列
-- **在线搜索**：[打开 FPK 搜索页面](https://nanxi9899.github.io/FNOS-NAS/) —— 输入软件名即时筛选、一键下载
+- **在线搜索**：[打开 FPK 搜索页面](https://nanxi9899.github.io/FNOS-NAS/) —— 输入软件名即时筛选，支持按名称/体积/架构排序，一键下载
+- **同步规则**：同一应用同一架构只保留最新编译版；不同架构（arm / x86 / all）各保留一份；文件名不带版本号的包与上游共存
 - **上游源清单**：[查看 111 个套件源](SOURCES.md)（`sources.json` 为机器可读列表，供后续同步升级复用）
 
 均为未签名包，安装前需在 fnOS 应用中心打开「允许安装第三方应用」。
@@ -16,6 +17,11 @@
 | 文件 | 体积 |
 | --- | --- |
 | [1panel.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/1panel.fpk) | 55.4MB |
+
+## 9
+
+| 文件 | 体积 |
+| --- | --- |
 | [9router-0.6.3-arm.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/9router-0.6.3-arm.fpk) | 8.9MB |
 | [9router-0.6.3-x86.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/9router-0.6.3-x86.fpk) | 8.8MB |
 
@@ -169,7 +175,7 @@
 | [flatnas.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/flatnas.fpk) | 216KB |
 | [Fluxor-2.6.4-arm.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/Fluxor-2.6.4-arm.fpk) | 36.9MB |
 | [Fluxor-2.6.4-x86.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/Fluxor-2.6.4-x86.fpk) | 91.5MB |
-| [Fluxor.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/Fluxor.fpk) | 0KB |
+| [Fluxor.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/Fluxor.fpk) | 1KB |
 | [flymail-ARM.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/flymail-ARM.fpk) | 58.8MB |
 | [flymail-X86.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/flymail-X86.fpk) | 61.9MB |
 | [flypic_v1.2.0.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/flypic_v1.2.0.fpk) | 384KB |
@@ -330,7 +336,7 @@
 | [global-radio.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/global-radio.fpk) | 27KB |
 | [golang-1.27.4-arm.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/golang-1.27.4-arm.fpk) | 63.5MB |
 | [golang-1.27.4-x86.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/golang-1.27.4-x86.fpk) | 66.9MB |
-| [Golang.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/Golang.fpk) | 0KB |
+| [Golang.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/Golang.fpk) | 1KB |
 | [goldfishies.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/goldfishies.fpk) | 231KB |
 | [Gotify-3.0.0-arm.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/Gotify-3.0.0-arm.fpk) | 13.7MB |
 | [Gotify-3.0.0-x86.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/Gotify-3.0.0-x86.fpk) | 15.2MB |
@@ -370,7 +376,7 @@
 | [imageadmin_v1.0.1.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/imageadmin_v1.0.1.fpk) | 27.4MB |
 | [iptv-api-v1.7.3-x86.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/iptv-api-v1.7.3-x86.fpk) | 122KB |
 | [iptv.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/iptv.fpk) | 95KB |
-| [iscsi-manager.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/iscsi-manager.fpk) | 0KB |
+| [iscsi-manager.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/iscsi-manager.fpk) | 1KB |
 | [ittools.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/ittools.fpk) | 84KB |
 | [iVentoy-1.0.44-arm.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/iVentoy-1.0.44-arm.fpk) | 23.6MB |
 | [iVentoy-1.0.44-x86.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/iVentoy-1.0.44-x86.fpk) | 23.7MB |
@@ -416,8 +422,8 @@
 | [Komari-Agent-1.5.10-arm.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/Komari-Agent-1.5.10-arm.fpk) | 6.4MB |
 | [Komari-Agent-1.5.10-x86.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/Komari-Agent-1.5.10-x86.fpk) | 6.8MB |
 | [Komga-1.30.3-all.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/Komga-1.30.3-all.fpk) | 112.0MB |
-| [kspeeder-0.9.2-fnos-amd64.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/kspeeder-0.9.2-fnos-amd64.fpk) | 6.8MB |
-| [kspeeder-0.9.2-fnos-arm64.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/kspeeder-0.9.2-fnos-arm64.fpk) | 6.5MB |
+| [kspeeder-0.9.2-fnos-amd64.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/kspeeder-0.9.2-fnos-amd64.fpk) | 7.0MB |
+| [kspeeder-0.9.2-fnos-arm64.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/kspeeder-0.9.2-fnos-arm64.fpk) | 6.7MB |
 | [kvideo.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/kvideo.fpk) | 365KB |
 
 ## L
@@ -538,7 +544,6 @@
 | [notifyhub.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/notifyhub.fpk) | 18.1MB |
 | [Ntfy-2.38.4-arm.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/Ntfy-2.38.4-arm.fpk) | 30.3MB |
 | [Ntfy-2.38.4-x86.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/Ntfy-2.38.4-x86.fpk) | 31.7MB |
-| [numa_0.25.3202612142051_aarch64.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/numa_0.25.3202612142051_aarch64.fpk) | 5.3MB |
 | [numa_0.25.2202611191430_x86.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/numa_0.25.2202611191430_x86.fpk) | 5.4MB |
 | [numa_0.25.3202612142051_aarch64.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/numa_0.25.3202612142051_aarch64.fpk) | 5.3MB |
 | [numa_0.25.3202612142051_x86_64.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/numa_0.25.3202612142051_x86_64.fpk) | 5.5MB |
@@ -603,7 +608,7 @@
 | [qBittorrent-5.3.1-x86.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/qBittorrent-5.3.1-x86.fpk) | 75.7MB |
 | [qBittorrent-Enhanced-5.3.1-arm.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/qBittorrent-Enhanced-5.3.1-arm.fpk) | 28.9MB |
 | [qBittorrent-Enhanced-5.3.1-x86.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/qBittorrent-Enhanced-5.3.1-x86.fpk) | 29.0MB |
-| [qBittorrent-Enhanced.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/qBittorrent-Enhanced.fpk) | 0KB |
+| [qBittorrent-Enhanced.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/qBittorrent-Enhanced.fpk) | 1KB |
 | [qRubiks.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/qRubiks.fpk) | 245KB |
 | [qwenpaw_yuexps.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/qwenpaw_yuexps.fpk) | 54.1MB |
 
@@ -683,7 +688,7 @@
 | [UnlockMusic-1.10.8-2-all.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/UnlockMusic-1.10.8-2-all.fpk) | 2.4MB |
 | [uptime-kuma-2.5.12-arm.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/uptime-kuma-2.5.12-arm.fpk) | 31.6MB |
 | [uptime-kuma-2.5.12-x86.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/uptime-kuma-2.5.12-x86.fpk) | 31.5MB |
-| [uptime-kuma.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/uptime-kuma.fpk) | 0KB |
+| [uptime-kuma.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/uptime-kuma.fpk) | 1KB |
 | [usbrsync.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/usbrsync.fpk) | 369KB |
 | [usque.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/usque.fpk) | 4.9MB |
 
@@ -700,12 +705,10 @@
 | [VerySync-2.21.3-x86.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/VerySync-2.21.3-x86.fpk) | 15.5MB |
 | [video_transfer_v1.0.1.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/video_transfer_v1.0.1.fpk) | 106.2MB |
 | [vikunja-2.8.0-1-x86.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/vikunja-2.8.0-1-x86.fpk) | 46.6MB |
-| [VNT2_2.0.13_aarch64.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/VNT2_2.0.13_aarch64.fpk) | 12.9MB |
 | [VNT2_2.0.11_x86.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/VNT2_2.0.11_x86.fpk) | 8.0MB |
 | [VNT2_2.0.13_aarch64.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/VNT2_2.0.13_aarch64.fpk) | 12.9MB |
 | [VNT2_2.0.13_x86_64.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/VNT2_2.0.13_x86_64.fpk) | 13.1MB |
 | [VNTS2.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/VNTS2.fpk) | 2.9MB |
-| [VNTS2_2.0.9_aarch64.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/VNTS2_2.0.9_aarch64.fpk) | 3.5MB |
 | [VNTS2_2.0.8_x86.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/VNTS2_2.0.8_x86.fpk) | 3.5MB |
 | [VNTS2_2.0.9_aarch64.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/VNTS2_2.0.9_aarch64.fpk) | 3.5MB |
 | [VNTS2_2.0.9_x86_64.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/VNTS2_2.0.9_x86_64.fpk) | 3.6MB |
