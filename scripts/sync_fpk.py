@@ -1,13 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-FNOS-NAS 全量 FPK 同步脚本（升级 + 新增）
-把 Release 里已有的旧 FPK 换成上游最新版，同时把上游新出现的包补进来。
+FNOS-NAS 全量 FPK 同步脚本（升级 + 新增 + 无版本号共存）
+- 有版本号的旧包：换成上游最新版，旧文件删掉
+- 文件名不带版本号的包：把上游对应文件搬进来，原文件保留共存
+- 上游新出现的包：直接新增
 默认 dry-run，只出差异清单，不动任何资产。
-
-用法:
-  python3 scripts/sync_fpk.py --mode dry-run --depth 3 --add-new
-  python3 scripts/sync_fpk.py --mode apply --batch 0 --batches 6 --add-new
 """
 import argparse, hashlib, json, os, re, subprocess, sys, time
 import urllib.parse, urllib.request, urllib.error
@@ -16,7 +14,7 @@ REPO = os.environ.get("REPO", "nanxi9899/FNOS-NAS")
 TAG = os.environ.get("TAG", "fnos-2026.11.27")
 TOKEN = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN") or ""
 API = "https://api.github.com"
-UA = "fnos-nas-sync/1.2"
+UA = "fnos-nas-sync/1.3"
 
 ARCH_TOKENS = {"arm", "arm64", "aarch64", "x86", "x86_64", "amd64", "all", "x64", "386"}
 # 上游里的测试/占位包，不往仓库里收
@@ -107,7 +105,9 @@ def current_assets():
 
 
 def upstream_index(sources, depth=3):
-    """每个上游源最多翻 depth 页（每页 100 个 Release），建全局最新版索引"""
+    """每个上游源最多翻 depth 页（每页 100 个 Release），建全局索引
+    有版本号的按 (base, arch)，无版本号的归到 (base, arch, 'nv')
+    """
     best = {}
     for i, repo in enumerate(sources, 1):
         for page in range(1, depth + 1):
@@ -125,10 +125,8 @@ def upstream_index(sources, depth=3):
                     if not name.lower().endswith(".fpk"):
                         continue
                     base, arch, ver = parse_name(name)
-                    if not ver:
-                        continue
-                    k = (base, arch)
-                    if k not in best or vkey(ver) > vkey(best[k][4]):
+                    k = (base, arch) if ver else (base, arch, "nv")
+                    if k not in best or (ver and vkey(ver) > vkey(best[k][4])):
                         best[k] = (name, a.get("size", 0),
                                    a.get("browser_download_url") or a.get("url"), repo, ver)
             if len(rels) < 100:
@@ -139,16 +137,34 @@ def upstream_index(sources, depth=3):
 
 
 def build_plan(assets, best, add_new=False):
-    """返回 (updates, adds, unmatched)"""
-    updates, adds, unmatched = [], [], []
+    """返回 (updates, adds, coexists, unmatched)
+
+    updates  : 有版本号且上游更新 -> 上传新版 + 删旧
+    coexists : 本地文件名无版本号 -> 上传上游文件，旧文件保留共存
+    adds     : 上游新包 -> 直接新增
+    """
+    updates, adds, coexists, unmatched = [], [], [], []
     seen_keys = set()
+    existing_names = {a["name"] for a in assets}
+
     for a in assets:
         name = a["name"]
         base, arch, ver = parse_name(name)
-        if not ver:
-            continue
         seen_keys.add((base, arch))
-        cand = best.get((base, arch))
+        cand = best.get((base, arch)) if ver else (best.get((base, arch)) or best.get((base, arch, "nv")))
+        if not ver:
+            # 没版本号：不比较，上游有就行，搬进来共存
+            if not cand:
+                unmatched.append(name); continue
+            new_name, new_size, url, repo, new_ver = cand
+            if new_name == name or new_name in existing_names:
+                continue
+            coexists.append({"action": "add", "coexist": True, "old_name": name, "old_id": 0,
+                             "old_size": a.get("size", 0), "new_name": new_name,
+                             "new_size": new_size, "url": url, "repo": repo,
+                             "old_ver": "", "new_ver": new_ver})
+            existing_names.add(new_name)
+            continue
         if not cand:
             unmatched.append(name); continue
         new_name, new_size, url, repo, new_ver = cand
@@ -157,16 +173,18 @@ def build_plan(assets, best, add_new=False):
                             "old_size": a.get("size", 0), "new_name": new_name,
                             "new_size": new_size, "url": url, "repo": repo,
                             "old_ver": ver, "new_ver": new_ver})
+
     if add_new:
         for k, (name, size, url, repo, ver) in best.items():
-            if k in seen_keys:
+            if k[:2] in seen_keys or name in existing_names:
                 continue
             if SKIP_PATTERNS.search(name):
                 continue
-            adds.append({"action": "add", "old_name": "", "old_id": 0, "old_size": 0,
-                         "new_name": name, "new_size": size, "url": url, "repo": repo,
-                         "old_ver": "", "new_ver": ver})
-    return updates, adds, unmatched
+            adds.append({"action": "add", "coexist": False, "old_name": "", "old_id": 0,
+                         "old_size": 0, "new_name": name, "new_size": size, "url": url,
+                         "repo": repo, "old_ver": "", "new_ver": ver})
+            existing_names.add(name)
+    return updates, adds, coexists, unmatched
 
 
 def in_batch(name, batch, batches):
@@ -241,7 +259,7 @@ def add_to_readme(path, added):
 
 
 def update_index(path, applied):
-    """升级：原位改；新增：追加一条"""
+    """升级：原位改；新增/共存：追加一条"""
     txt = open(path, encoding="utf-8").read()
     m = re.search(r"const DATA = (\[.*?\]);", txt, re.S)
     if not m:
@@ -294,15 +312,18 @@ def main():
 
     sources = json.load(open("sources.json", encoding="utf-8"))
     best = upstream_index(sources, args.depth)
-    updates, adds, unmatched = build_plan(assets, best, args.add_new)
+    updates, adds, coexists, unmatched = build_plan(assets, best, args.add_new)
     updates.sort(key=lambda x: -x["old_size"])
     adds.sort(key=lambda x: -x["new_size"])
+    coexists.sort(key=lambda x: -x["new_size"])
     up_new = sum(p["new_size"] for p in updates)
     add_new = sum(p["new_size"] for p in adds)
+    co_new = sum(p["new_size"] for p in coexists)
     print(f"索引 {len(best)} 条 | 升级 {len(updates)} 个({fmt_size(up_new)}) | "
-          f"新增 {len(adds)} 个({fmt_size(add_new)}) | 无对应上游 {len(unmatched)}")
+          f"新增 {len(adds)} 个({fmt_size(add_new)}) | 共存 {len(coexists)} 个({fmt_size(co_new)}) | "
+          f"无对应上游 {len(unmatched)}")
 
-    plan = updates + adds
+    plan = updates + adds + coexists
     todo = [p for p in plan if in_batch(p["new_name"], args.batch, args.batches)]
     if args.limit:
         todo = todo[: args.limit]
@@ -313,9 +334,10 @@ def main():
              f"- 上游索引：{len(best)} 条",
              f"- 待升级：{len(updates)} 个（新体积合计 {fmt_size(up_new)}）",
              f"- 待新增：{len(adds)} 个（合计 {fmt_size(add_new)}）" if args.add_new else "- 待新增：本次未启用 --add-new",
+             f"- 无版本号共存上传：{len(coexists)} 个（合计 {fmt_size(co_new)}，原文件保留）",
              f"- 无上游对应：{len(unmatched)} 个",
              f"- 本批（{args.batch}/{args.batches}）：{len(todo)} 个", ""]
-    for label, rows in (("升级", updates), ("新增", adds)):
+    for label, rows in (("升级", updates), ("新增", adds), ("无版本号共存上传", coexists)):
         if not rows:
             continue
         lines += [f"## {label}", "", "| 旧文件 | 新文件 | 旧体积 | 新体积 | 上游 |", "|---|---|---|---|---|"]
@@ -370,7 +392,7 @@ def main():
         n_up = sum(1 for p in applied if p["action"] == "update")
         n_add = len(applied) - n_up
         git_commit(["README.md", "index.html"],
-                   f"同步 FPK：升级 {n_up} 个、新增 {n_add} 个（batch {args.batch}/{args.batches}）")
+                   f"同步 FPK：升级 {n_up} 个、新增/共存 {n_add} 个（batch {args.batch}/{args.batches}）")
 
     print(f"\n完成：成功 {len(applied)}，失败 {len(failed)}")
     for n, e in failed:
