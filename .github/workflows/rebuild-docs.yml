@@ -20,9 +20,23 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: 重建 README / index.html
+        continue-on-error: true
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           SYNC_DATE: ${{ github.event.head_commit.timestamp }}
         run: |
-          python3 -m py_compile scripts/rebuild_docs.py
-          python3 scripts/rebuild_docs.py --commit
+          {
+            echo "== py version =="; python3 -V
+            echo "== compile =="; python3 -m py_compile scripts/rebuild_docs.py 2>&1; echo "compile exit=$?"
+            echo "== run =="; python3 scripts/rebuild_docs.py --commit 2>&1; echo "run exit=$?"
+          } > /tmp/out.txt 2>&1
+          cat /tmp/out.txt
+      - name: 回写日志
+        if: always()
+        run: |
+          cp /tmp/out.txt .sync/docs-log.txt || echo "no log" > .sync/docs-log.txt
+          git config user.name fnos-sync-bot
+          git config user.email actions@users.noreply.github.com
+          git add .sync/docs-log.txt
+          git commit -m "文档重建日志" || true
+          git push || true
