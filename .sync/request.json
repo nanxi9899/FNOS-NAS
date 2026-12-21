@@ -4,5 +4,6 @@
   "batches": 1,
   "limit": 0,
   "depth": 3,
-  "add_new": true
+  "add_new": true,
+  "note": "补删 3 个旧版 arm64 包"
 }
