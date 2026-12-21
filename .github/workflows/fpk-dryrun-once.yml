@@ -1,8 +1,8 @@
 name: FPK 差异扫描
 
-# 一次性触发：本文件变更时自动跑一轮 dry-run，
-# 把完整差异表写入仓库根的 sync-report.md。
-# v3：配合 scripts/sync_fpk.py 的深度扫描（每源最多 300 个 Release）
+# 触发：本文件变更时自动跑一轮 dry-run（升级 + 新增都算），
+# 结果写进仓库根的 sync-report.md。
+# v4：开启 --add-new，上游新包也统计
 on:
   push:
     paths:
@@ -18,7 +18,7 @@ concurrency:
 jobs:
   scan:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
 
@@ -27,7 +27,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REPO: ${{ github.repository }}
           TAG: fnos-2026.11.27
-        run: python3 scripts/sync_fpk.py --mode dry-run --batches 1 --depth 3
+        run: python3 scripts/sync_fpk.py --mode dry-run --batches 1 --depth 3 --add-new
 
       - name: 提交差异报告
         run: |
@@ -37,6 +37,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "报告无变化"
           else
-            git commit -m "dry-run：FPK 差异报告"
+            git commit -m "dry-run：FPK 差异报告（含新增）"
             git push
           fi

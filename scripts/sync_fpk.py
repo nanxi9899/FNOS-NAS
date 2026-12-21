@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-FNOS-NAS 全量 FPK 同步脚本
-把 Release 里的旧版 FPK 换成上游最新版：下载 -> 校验 -> 上传 -> 校验 -> 删旧。
-默认 dry-run，只打印差异，不动任何资产。
+FNOS-NAS 全量 FPK 同步脚本（升级 + 新增）
+把 Release 里已有的旧 FPK 换成上游最新版，同时把上游新出现的包补进来。
+默认 dry-run，只出差异清单，不动任何资产。
 
 用法:
-  python3 scripts/sync_fpk.py --mode dry-run --depth 3
-  python3 scripts/sync_fpk.py --mode apply --batch 0 --batches 6
+  python3 scripts/sync_fpk.py --mode dry-run --depth 3 --add-new
+  python3 scripts/sync_fpk.py --mode apply --batch 0 --batches 6 --add-new
 """
 import argparse, hashlib, json, os, re, subprocess, sys, time
 import urllib.parse, urllib.request, urllib.error
@@ -16,9 +16,11 @@ REPO = os.environ.get("REPO", "nanxi9899/FNOS-NAS")
 TAG = os.environ.get("TAG", "fnos-2026.11.27")
 TOKEN = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN") or ""
 API = "https://api.github.com"
-UA = "fnos-nas-sync/1.1"
+UA = "fnos-nas-sync/1.2"
 
 ARCH_TOKENS = {"arm", "arm64", "aarch64", "x86", "x86_64", "amd64", "all", "x64", "386"}
+# 上游里的测试/占位包，不往仓库里收
+SKIP_PATTERNS = re.compile(r"(^|[-_.])(test|demo|sample|example|tmp|temp)([-_.]|$)", re.I)
 
 
 def api(path, method="GET", data=None, raw=False, upload_file=None):
@@ -136,22 +138,35 @@ def upstream_index(sources, depth=3):
     return best
 
 
-def build_plan(assets, best):
-    plan, unmatched = [], []
+def build_plan(assets, best, add_new=False):
+    """返回 (updates, adds, unmatched)"""
+    updates, adds, unmatched = [], [], []
+    seen_keys = set()
     for a in assets:
         name = a["name"]
         base, arch, ver = parse_name(name)
         if not ver:
             continue
+        seen_keys.add((base, arch))
         cand = best.get((base, arch))
         if not cand:
             unmatched.append(name); continue
         new_name, new_size, url, repo, new_ver = cand
         if vkey(new_ver) > vkey(ver):
-            plan.append({"old_name": name, "old_id": a["id"], "old_size": a.get("size", 0),
-                         "new_name": new_name, "new_size": new_size, "url": url,
-                         "repo": repo, "old_ver": ver, "new_ver": new_ver})
-    return plan, unmatched
+            updates.append({"action": "update", "old_name": name, "old_id": a["id"],
+                            "old_size": a.get("size", 0), "new_name": new_name,
+                            "new_size": new_size, "url": url, "repo": repo,
+                            "old_ver": ver, "new_ver": new_ver})
+    if add_new:
+        for k, (name, size, url, repo, ver) in best.items():
+            if k in seen_keys:
+                continue
+            if SKIP_PATTERNS.search(name):
+                continue
+            adds.append({"action": "add", "old_name": "", "old_id": 0, "old_size": 0,
+                         "new_name": name, "new_size": size, "url": url, "repo": repo,
+                         "old_ver": "", "new_ver": ver})
+    return updates, adds, unmatched
 
 
 def in_batch(name, batch, batches):
@@ -160,9 +175,13 @@ def in_batch(name, batch, batches):
     return int(hashlib.md5(name.encode()).hexdigest(), 16) % batches == batch
 
 
+# ---------------------------------------------------------------- 文档同步
 def update_readme(path, applied):
+    """升级：原位改名 + 改体积"""
     txt = open(path, encoding="utf-8").read()
     for it in applied:
+        if it["action"] != "update":
+            continue
         old, new = it["old_name"], it["new_name"]
         if old not in txt:
             continue
@@ -176,26 +195,70 @@ def update_readme(path, applied):
     open(path, "w", encoding="utf-8").write(txt)
 
 
+def add_to_readme(path, added):
+    """新增：插到对应字母分节的表格里，并按文件名排序"""
+    if not added:
+        return
+    txt = open(path, encoding="utf-8").read()
+    lines = txt.split("\n")
+    by_sec = {}
+    for it in added:
+        sec = it["new_name"][0].upper()
+        sec = sec if sec.isalnum() else "#"
+        by_sec.setdefault(sec, []).append(it)
+
+    for sec, items in by_sec.items():
+        head = f"## {sec}"
+        try:
+            h = lines.index(head)
+        except ValueError:
+            lines += ["", head, "", "| 文件 | 体积 |", "| --- | --- |"]
+            h = len(lines) - 4
+        start = None
+        for i in range(h + 1, len(lines)):
+            if lines[i].startswith("## "):
+                break
+            if lines[i].startswith("| [") and lines[i].rstrip().endswith("|"):
+                start = i if start is None else start
+        if start is None:
+            insert_at = h + 1
+            while insert_at < len(lines) and not lines[insert_at].startswith("## "):
+                insert_at += 1
+            block = ["", "| 文件 | 体积 |", "| --- | --- |"]
+            block += [f"| [{it['new_name']}](https://github.com/{REPO}/releases/download/{TAG}/{it['new_name']}) | {fmt_size(it['new_size'])} |" for it in items]
+            lines[insert_at:insert_at] = block
+        else:
+            end = start
+            while end + 1 < len(lines) and lines[end + 1].startswith("|"):
+                end += 1
+            rows = [l for l in lines[start:end + 1]]
+            for it in items:
+                rows.append(f"| [{it['new_name']}](https://github.com/{REPO}/releases/download/{TAG}/{it['new_name']}) | {fmt_size(it['new_size'])} |")
+            body = [r for r in rows if r.startswith("| [")]
+            body.sort(key=lambda r: r.split("](")[0].lstrip("| [").lower())
+            lines[start:end + 1] = body
+    open(path, "w", encoding="utf-8").write("\n".join(lines))
+
+
 def update_index(path, applied):
+    """升级：原位改；新增：追加一条"""
     txt = open(path, encoding="utf-8").read()
     m = re.search(r"const DATA = (\[.*?\]);", txt, re.S)
     if not m:
         print("[warn] index.html 里没找到 DATA 数组，跳过", file=sys.stderr)
         return
     data = json.loads(m.group(1))
-    mapping = {it["old_name"]: it for it in applied}
-    for row in data:
-        it = mapping.get(row.get("name"))
-        if not it:
-            continue
+    idx = {row.get("name"): row for row in data}
+    for it in applied:
         base, arch, ver = parse_name(it["new_name"])
-        row["name"] = it["new_name"]
-        row["app"] = base
-        row["arch"] = arch
-        row["ver"] = ver
-        row["size"] = size_md(it["new_size"])
-        row["bytes"] = it["new_size"]
-        row["url"] = f"https://github.com/{REPO}/releases/download/{TAG}/{it['new_name']}"
+        row = idx.get(it["old_name"]) if it["action"] == "update" else None
+        if row is None:
+            row = {}
+            data.append(row)
+        row.update({"name": it["new_name"], "app": base, "arch": arch, "ver": ver,
+                    "size": size_md(it["new_size"]), "bytes": it["new_size"],
+                    "url": f"https://github.com/{REPO}/releases/download/{TAG}/{it['new_name']}"})
+    data.sort(key=lambda r: r.get("name", "").lower())
     txt = txt[:m.start(1)] + json.dumps(data, ensure_ascii=False) + txt[m.end(1):]
     open(path, "w", encoding="utf-8").write(txt)
 
@@ -216,27 +279,31 @@ def main():
     ap.add_argument("--batch", type=int, default=0)
     ap.add_argument("--batches", type=int, default=1)
     ap.add_argument("--limit", type=int, default=0)
-    ap.add_argument("--depth", type=int, default=3, help="每个上游源翻几页 Release（每页 100）")
+    ap.add_argument("--depth", type=int, default=3)
+    ap.add_argument("--add-new", action="store_true", help="把上游新出现的包也补进来")
     ap.add_argument("--report", default="sync-report.md")
     args = ap.parse_args()
 
     if not TOKEN:
         sys.exit("缺少 GH_TOKEN / GITHUB_TOKEN")
 
-    print(f"== 仓库 {REPO} / 标签 {TAG} / 模式 {args.mode} / 扫描深度 {args.depth} 页 ==")
+    print(f"== {REPO} / {TAG} / {args.mode} / depth={args.depth} / add-new={args.add_new} ==")
     rel, assets = current_assets()
     release_id = rel["id"]
     print(f"当前资产 {len(assets)} 个")
 
     sources = json.load(open("sources.json", encoding="utf-8"))
     best = upstream_index(sources, args.depth)
-    plan, unmatched = build_plan(assets, best)
-    plan.sort(key=lambda x: -x["old_size"])
-    total_new = sum(p["new_size"] for p in plan)
-    total_old = sum(p["old_size"] for p in plan)
-    print(f"上游索引 {len(best)} 条，可升级 {len(plan)} 个（新 {fmt_size(total_new)}），无对应上游 {len(unmatched)} 个")
+    updates, adds, unmatched = build_plan(assets, best, args.add_new)
+    updates.sort(key=lambda x: -x["old_size"])
+    adds.sort(key=lambda x: -x["new_size"])
+    up_new = sum(p["new_size"] for p in updates)
+    add_new = sum(p["new_size"] for p in adds)
+    print(f"索引 {len(best)} 条 | 升级 {len(updates)} 个({fmt_size(up_new)}) | "
+          f"新增 {len(adds)} 个({fmt_size(add_new)}) | 无对应上游 {len(unmatched)}")
 
-    todo = [p for p in plan if in_batch(p["old_name"], args.batch, args.batches)]
+    plan = updates + adds
+    todo = [p for p in plan if in_batch(p["new_name"], args.batch, args.batches)]
     if args.limit:
         todo = todo[: args.limit]
 
@@ -244,27 +311,35 @@ def main():
              f"- 仓库：`{REPO}` 标签：`{TAG}`",
              f"- 当前资产：{len(assets)} 个",
              f"- 上游索引：{len(best)} 条",
-             f"- 可升级：{len(plan)} 个（新体积合计 {fmt_size(total_new)}，旧合计 {fmt_size(total_old)}）",
+             f"- 待升级：{len(updates)} 个（新体积合计 {fmt_size(up_new)}）",
+             f"- 待新增：{len(adds)} 个（合计 {fmt_size(add_new)}）" if args.add_new else "- 待新增：本次未启用 --add-new",
              f"- 无上游对应：{len(unmatched)} 个",
-             f"- 本批（{args.batch}/{args.batches}）：{len(todo)} 个", "",
-             "| 旧文件 | 新文件 | 旧体积 | 新体积 | 上游 |", "|---|---|---|---|---|"]
-    for p in todo:
-        lines.append(f"| {p['old_name']} | {p['new_name']} | {fmt_size(p['old_size'])} | "
-                     f"{fmt_size(p['new_size'])} | {p['repo']} |")
+             f"- 本批（{args.batch}/{args.batches}）：{len(todo)} 个", ""]
+    for label, rows in (("升级", updates), ("新增", adds)):
+        if not rows:
+            continue
+        lines += [f"## {label}", "", "| 旧文件 | 新文件 | 旧体积 | 新体积 | 上游 |", "|---|---|---|---|---|"]
+        for p in rows[:400]:
+            lines.append(f"| {p['old_name'] or '-'} | {p['new_name']} | "
+                         f"{fmt_size(p['old_size']) if p['old_size'] else '-'} | "
+                         f"{fmt_size(p['new_size'])} | {p['repo']} |")
+        if len(rows) > 400:
+            lines.append(f"| … 其余 {len(rows) - 400} 条省略 | | | | |")
+        lines.append("")
     report = "\n".join(lines) + "\n"
     open(args.report, "w", encoding="utf-8").write(report)
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8").write(report)
 
     if args.mode == "dry-run":
-        print(report[:4000])
+        print(report[:3000])
         print("dry-run 结束，未改动任何资产")
         return
 
     applied, failed = [], []
     os.makedirs("_dl", exist_ok=True)
     for idx, p in enumerate(todo, 1):
-        print(f"[{idx}/{len(todo)}] {p['old_name']} -> {p['new_name']} 下载中…")
+        print(f"[{idx}/{len(todo)}] {p['action']}: {p['new_name']} 下载中…")
         tmp = os.path.join("_dl", p["new_name"])
         try:
             got = download(p["url"], tmp)
@@ -277,22 +352,25 @@ def main():
             hit = [a for a in now if a["name"] == p["new_name"]]
             if not hit or (p["new_size"] and abs(hit[0]["size"] - p["new_size"]) > 1024):
                 raise RuntimeError("上传校验失败，新资产不存在或体积不符")
-            if p["old_name"] != p["new_name"]:
+            if p["action"] == "update" and p["old_name"] != p["new_name"]:
                 api(f"/repos/{REPO}/releases/assets/{p['old_id']}", method="DELETE")
                 print("\t已删除旧文件 " + p["old_name"])
             applied.append(p)
         except Exception as e:
             print(f"\t[失败] {e}", file=sys.stderr)
-            failed.append((p["old_name"], str(e)))
+            failed.append((p["new_name"], str(e)))
         finally:
             if os.path.exists(tmp):
                 os.remove(tmp)
 
     if applied:
         update_readme("README.md", applied)
+        add_to_readme("README.md", [p for p in applied if p["action"] == "add"])
         update_index("index.html", applied)
+        n_up = sum(1 for p in applied if p["action"] == "update")
+        n_add = len(applied) - n_up
         git_commit(["README.md", "index.html"],
-                   f"同步 FPK 新版：替换 {len(applied)} 个包（batch {args.batch}/{args.batches}）")
+                   f"同步 FPK：升级 {n_up} 个、新增 {n_add} 个（batch {args.batch}/{args.batches}）")
 
     print(f"\n完成：成功 {len(applied)}，失败 {len(failed)}")
     for n, e in failed:
