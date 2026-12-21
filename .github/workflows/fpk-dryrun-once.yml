@@ -1,0 +1,41 @@
+name: FPK 差异扫描
+
+# 一次性触发：本文件变更时自动跑一轮 dry-run，
+# 把完整差异表写入仓库根的 sync-report.md，便于审阅。
+on:
+  push:
+    paths:
+      - '.github/workflows/fpk-dryrun-once.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fnos-fpk-sync
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 扫描上游最新版
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          TAG: fnos-2026.11.27
+        run: python3 scripts/sync_fpk.py --mode dry-run --batches 1
+
+      - name: 提交差异报告
+        run: |
+          git config user.name fnos-sync-bot
+          git config user.email actions@users.noreply.github.com
+          git add sync-report.md
+          if git diff --cached --quiet; then
+            echo "报告无变化"
+          else
+            git commit -m "dry-run：FPK 差异报告"
+            git push
+          fi
