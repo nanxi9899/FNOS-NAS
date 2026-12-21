@@ -1,6 +1,6 @@
 {
   "mode": "apply",
-  "batch": 1,
+  "batch": 2,
   "batches": 3,
   "limit": 0,
   "depth": 3,
