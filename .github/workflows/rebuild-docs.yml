@@ -26,9 +26,7 @@ jobs:
           SYNC_DATE: ${{ github.event.head_commit.timestamp }}
         run: |
           {
-            echo "== py version =="; python3 -V
-            echo "== compile =="; python3 -m py_compile scripts/rebuild_docs.py 2>&1; echo "compile exit=$?"
-            echo "== run =="; python3 scripts/rebuild_docs.py --commit 2>&1; echo "run exit=$?"
+            echo "== run =="; python3 scripts/build_docs.py --commit 2>&1; echo "run exit=$?"
           } > /tmp/out.txt 2>&1
           cat /tmp/out.txt
       - name: 回写日志

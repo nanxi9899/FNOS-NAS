@@ -1,0 +1,25 @@
+#!/usr/bin/env python3
+"""入口包装：修正 rel_assets 的 tag -> release id 解析后调用 rebuild_docs.main()"""
+import importlib.util, os, sys
+
+path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "rebuild_docs.py")
+spec = importlib.util.spec_from_file_location("rebuild_docs", path)
+rb = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(rb)
+
+
+def rel_assets():
+    rel = rb.api(f"https://api.github.com/repos/{rb.REPO}/releases/tags/{rb.TAG}")
+    rid, out, page = rel["id"], [], 1
+    while True:
+        batch = rb.api(f"https://api.github.com/repos/{rb.REPO}/releases/{rid}/assets?per_page=100&page={page}")
+        if not batch:
+            break
+        out += batch
+        page += 1
+    print(f"release id={rid} / 资产 {len(out)} 个")
+    return out
+
+
+rb.rel_assets = rel_assets
+rb.main()
