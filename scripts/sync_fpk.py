@@ -6,6 +6,7 @@ FNOS-NAS 全量 FPK 同步脚本
 - 同一应用 + 同一架构：只留最新编译版（升级替换，旧文件删掉）
 - 同一应用 + 不同架构：全部保留（arm / x86 / all 各一份）
 - 文件名不带版本号的包：上游对应文件搬进来，原文件保留共存
+上传幂等：同名资产已存在按已上传处理；删旧失败记为待清理，不回滚。
 默认 dry-run。
 """
 import argparse, hashlib, json, os, re, subprocess, sys, time
@@ -15,7 +16,7 @@ REPO = os.environ.get("REPO", "nanxi9899/FNOS-NAS")
 TAG = os.environ.get("TAG", "fnos-2026.11.27")
 TOKEN = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN") or ""
 API = "https://api.github.com"
-UA = "fnos-nas-sync/1.6"
+UA = "fnos-nas-sync/1.7"
 
 ARCH_TOKENS = {"arm", "arm64", "aarch64", "x86", "x86_64", "amd64", "all", "x64", "386"}
 SKIP_PATTERNS = re.compile(r"(^|[-_.])(test|demo|sample|example|tmp|temp)([-_.]|$)", re.I)
@@ -42,6 +43,8 @@ def api(path, method="GET", data=None, raw=False, upload_file=None):
             msg = e.read().decode("utf-8", "ignore")[:300]
             if e.code in (500, 502, 503, 504) and attempt < 3:
                 time.sleep(3 * (attempt + 1)); continue
+            if e.code in (403, 429) and attempt < 3:      # 二级限流
+                time.sleep(15 * (attempt + 1)); continue
             raise RuntimeError(f"{method} {url} -> {e.code} {msg}") from None
         except Exception:
             if attempt < 3:
@@ -377,7 +380,7 @@ def main():
         print("dry-run 结束，未改动任何资产")
         return
 
-    applied, failed = [], []
+    applied, failed, pending = [], [], []
     os.makedirs("_dl", exist_ok=True)
     for idx, p in enumerate(todo, 1):
         print(f"[{idx}/{len(todo)}] {p['action']}: {p['new_name']} 下载中…")
@@ -387,15 +390,24 @@ def main():
             if p["new_size"] and got != p["new_size"]:
                 raise RuntimeError(f"大小不符: 下载 {got} / 期望 {p['new_size']}")
             print(f"\t下载完成 {fmt_size(got)}，开始上传")
-            api(f"https://uploads.github.com/repos/{REPO}/releases/{release_id}/assets"
-                f"?name={urllib.parse.quote(p['new_name'])}", method="POST", upload_file=tmp)
+            try:
+                api(f"https://uploads.github.com/repos/{REPO}/releases/{release_id}/assets"
+                    f"?name={urllib.parse.quote(p['new_name'])}", method="POST", upload_file=tmp)
+            except RuntimeError as ue:
+                if "-> 422" not in str(ue):
+                    raise
+                print("\t同名资产已存在，按已上传处理")
             _, now = current_assets()
             hit = [a for a in now if a["name"] == p["new_name"]]
             if not hit or (p["new_size"] and abs(hit[0]["size"] - p["new_size"]) > 1024):
                 raise RuntimeError("上传校验失败，新资产不存在或体积不符")
             if p["action"] == "update" and p["old_name"] != p["new_name"]:
-                api(f"/repos/{REPO}/releases/assets/{p['old_id']}", method="DELETE")
-                print("\t已删除旧文件 " + p["old_name"])
+                try:
+                    api(f"/repos/{REPO}/releases/assets/{p['old_id']}", method="DELETE")
+                    print("\t已删除旧文件 " + p["old_name"])
+                except Exception as de:
+                    print(f"\t[清理待补] 新版已就位，但删旧失败: {de}", file=sys.stderr)
+                    pending.append(p["old_name"])
             applied.append(p)
         except Exception as e:
             print(f"\t[失败] {e}", file=sys.stderr)
@@ -413,7 +425,9 @@ def main():
         git_commit(["README.md", "index.html"],
                    f"同步 FPK：升级 {n_up} 个、新增 {n_add} 个（batch {args.batch}/{args.batches}）")
 
-    print(f"\n完成：成功 {len(applied)}，失败 {len(failed)}")
+    print(f"\n完成：成功 {len(applied)}，失败 {len(failed)}，待清理旧文件 {len(pending)}")
+    for n in pending:
+        print("  待清理:", n)
     for n, e in failed:
         print("  -", n, e)
     if failed:
