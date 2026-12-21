@@ -345,8 +345,8 @@
 | [hamsters.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/hamsters.fpk) | 128KB |
 | [Harness-1.10.0-arm.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/Harness-1.10.0-arm.fpk) | 4.3MB |
 | [Harness-1.10.0-x86.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/Harness-1.10.0-x86.fpk) | 4.6MB |
-| [Hermes-0.8.40-arm.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/Hermes-0.8.40-arm.fpk) | 450.4MB |
-| [Hermes-0.8.40-x86.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/Hermes-0.8.40-x86.fpk) | 461.5MB |
+| [Hermes-0.8.46-arm.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/Hermes-0.8.46-arm.fpk) | 458.8MB |
+| [Hermes-0.8.46-x86.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/Hermes-0.8.46-x86.fpk) | 468.2MB |
 | [hermes.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/hermes.fpk) | 205KB |
 | [hidns-2.1.2-x86.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/hidns-2.1.2-x86.fpk) | 45.3MB |
 | [homeassistant.fpk](https://github.com/nanxi9899/FNOS-NAS/releases/download/fnos-2026.11.27/homeassistant.fpk) | 44KB |
