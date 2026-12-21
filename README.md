@@ -1,6 +1,6 @@
 # 飞牛三方套件大全
 
-飞牛 NAS（fnOS）第三方 FPK 套件合集。这里汇总了 400 多种常用软件、共 **622 个**侧载安装包（约 **17.92 GB**），覆盖影音（Emby、Jellyfin）、网盘挂载（CloudDrive、CloudSaver）、下载（Aria2、qBittorrent）、Docker 与开发环境（Java、Node.js、Python、Code-Server）、网络工具（EasyTier、DDNS-GO、AdGuard）以及各类游戏和实用小工具。套件来自 111 个上游仓库，持续跟踪同步更新，尽量做到飞牛上常用的套件这里都有。
+飞牛 NAS（fnOS）第三方 FPK 套件合集。这里汇总了 近 400 种常用软件、共 **622 个**侧载安装包（约 **17.92 GB**），覆盖影音（Emby、Jellyfin）、网盘挂载（CloudDrive、CloudSaver）、下载（Aria2、qBittorrent）、Docker 与开发环境（Java、Node.js、Python、Code-Server）、网络工具（EasyTier、DDNS-GO、AdGuard）以及各类游戏和实用小工具。套件来自 111 个上游仓库，持续跟踪同步更新，尽量做到飞牛上常用的套件这里都有。
 
 - **套件数量**：622 个（397 款软件）
 - **占用空间**：17.92 GB
