@@ -5,7 +5,7 @@
 """
 import os, sys, json, re, subprocess, urllib.request
 
-REPO = os.environ.get("GH_REPO", "nanxi9899/FNOS-NAS")
+REPO = os.environ.get("GH_REPO", "wkz503/FNOS-NAS")
 TOKEN = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN") or ""
 TAG = os.environ.get("FPK_TAG", "fnos-2026.11.27")
 TODAY = (os.environ.get("SYNC_DATE") or "2026-12-21")[:10]
@@ -233,7 +233,7 @@ def main():
         f"- **占用空间**：{gb:.2f} GB",
         f"- **同步日期**：{TODAY}",
         f"- **下载**：全部发布在 [Releases](https://github.com/{REPO}/releases)（单页上限 1000 个，按批分布；下方清单为各文件直链，按文件名 A–Z 排列）",
-        "- **在线搜索**：[打开 FPK 搜索页面](https://nanxi9899.github.io/FNOS-NAS/) —— 输入软件名即时筛选，支持按名称/体积/架构排序，一键下载",
+        "- **在线搜索**：[打开 FPK 搜索页面](https://wkz503.github.io/FNOS-NAS/) —— 输入软件名即时筛选，支持按名称/体积/架构排序，一键下载",
         "- **同步规则**：同一应用同一架构只保留最新编译版，旧版自动删除；不同架构（arm / x86 / all）各保留一份",
         f"- **上游源清单**：[查看 {NSRC} 个套件源](SOURCES.md)（`sources.json` 为机器可读列表，供后续同步升级复用）", "",
         "均为未签名包，安装前需在 fnOS 应用中心打开「允许安装第三方应用」。", "",
@@ -246,8 +246,15 @@ def main():
     print("README 数据行", sum(1 for l in out if l.startswith("| [")))
 
     try:
+        body = (f"飞牛 fnOS 第三方 FPK 套件合集，由 **{NSRC} 个上游源**汇总更新。\n\n"
+                f"- 套件总数：**{nb} 个**（{apps} 款软件）\n"
+                f"- 总大小：约 **{gb:.2f} GB**\n"
+                f"- 同步日期：{TODAY}\n"
+                f"- 因 GitHub 单 Release 上限 1000 个资产，全部套件分布在 [全部发布页](https://github.com/{REPO}/releases)；"
+                f"每个文件的直链见 [README](https://github.com/{REPO}#readme) 与 [在线搜索页](https://wkz503.github.io/FNOS-NAS/)。\n")
         api(f"https://api.github.com/repos/{REPO}/releases/{TAG}", "PATCH",
-            {"name": f"飞牛三方套件大全 · {nb} 个套件 · {gb:.2f} GB · {TODAY} 同步"})
+            {"name": f"飞牛三方套件大全 · {nb} 个套件 · {gb:.2f} GB · {TODAY} 同步",
+             "body": body})
         print("release 标题已更新")
     except Exception as e:
         print("release 标题更新失败:", e)
