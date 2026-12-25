@@ -150,10 +150,16 @@ def pick_release():
     while any(r["tag"] == f"{base}-part{n}" for r in RELEASES):
         n += 1
     tag = f"{base}-part{n}"
+    body = (f"飞牛三方套件大全 · 扩展发布页 {n}（`{tag}`）\\n\\n"
+            "GitHub 限制单个 Release 最多 1000 个资产，本页承接先前发布页放不下的套件。\\n\\n"
+            f"- 完整清单与每个文件的实际直链：[README](https://github.com/{REPO}#readme)\\n"
+            f"- 在线搜索：[FPK 搜索页](https://wkz503.github.io/FNOS-NAS/)\\n"
+            f"- 全部发布页：[Releases](https://github.com/{REPO}/releases)\\n"
+            "- 安装提示：均为未签名包，安装前请在 fnOS 应用中心开启「允许安装第三方应用」。\\n")
     rel = api(f"/repos/{REPO}/releases", method="POST",
               data={"tag_name": tag,
                     "name": f"飞牛三方套件大全 · 扩展发布页 {n}",
-                    "body": "主发布页达到 GitHub 单 Release 1000 个资产上限后自动创建的扩展发布页。"})
+                    "body": body})
     entry = {"tag": tag, "id": rel["id"], "assets": []}
     RELEASES.append(entry)
     print(f"已创建扩展 Release：{tag}")
