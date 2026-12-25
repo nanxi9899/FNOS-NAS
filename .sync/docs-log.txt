@@ -1,13 +1,13 @@
 == run ==
-/home/runner/work/FNOS-NAS/FNOS-NAS/scripts/rebuild_docs.py:59: SyntaxWarning: "\]" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\]"? A raw string is also an option.
+/home/runner/work/FNOS-NAS/FNOS-NAS/scripts/rebuild_docs.py:60: SyntaxWarning: "\]" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\]"? A raw string is also an option.
   function hl(t,kws){let o=esc(t);kws.forEach(k=>{if(!k)return;const r=new RegExp('('+k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig');o=o.replace(r,'<mark>$1</mark>');});return o;}
-[main 05670ea] 重建文档：622 个套件 / 17.92 GB
- 2 files changed, 118 insertions(+), 115 deletions(-)
-To https://github.com/nanxi9899/FNOS-NAS
-   0928876..05670ea  main -> main
-release id=460449569 / 资产 622 个
-资产 622 个 / 应用 397 款 / 17.92 GB
-README 数据行 622
+[main ac49646] 重建文档：1217 个套件 / 27.70 GB
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+To https://github.com/wkz503/FNOS-NAS
+   6b3e59a..ac49646  main -> main
+releases=2 / 资产 1217 个
+资产 1217 个 / 应用 792 款 / 27.70 GB
+README 数据行 1217
 release 标题更新失败: HTTP Error 404: Not Found
 仓库简介更新失败（需 admin 权限）: HTTP Error 403: Forbidden
 已提交
