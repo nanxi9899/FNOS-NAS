@@ -5,7 +5,8 @@ FNOS-NAS 全量 FPK 同步脚本
 规则：
 - 同一应用 + 同一架构：只留最新编译版（升级替换，旧文件删掉）
 - 同一应用 + 不同架构：全部保留（arm / x86 / all 各一份）
-- 文件名不带版本号的包：上游对应文件搬进来，原文件保留共存
+- 文件名不带版本号的包：上传上游最新版并删掉原无版本号包
+- GitHub 单 Release 上限 1000 个资产，满后自动新建扩展 Release
 上传幂等：同名资产已存在按已上传处理；删旧失败记为待清理，不回滚。
 默认 dry-run。
 """
@@ -14,9 +15,12 @@ import urllib.parse, urllib.request, urllib.error
 
 REPO = os.environ.get("REPO", "nanxi9899/FNOS-NAS")
 TAG = os.environ.get("TAG", "fnos-2026.11.27")
+MAX_ASSETS = 1000
+RELEASES = []   # [{tag, id, assets}]
+ALL_ASSETS = []
 TOKEN = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN") or ""
 API = "https://api.github.com"
-UA = "fnos-nas-sync/1.7"
+UA = "fnos-nas-sync/1.8"
 
 ARCH_TOKENS = {"arm", "arm64", "aarch64", "x86", "x86_64", "amd64", "all", "x64", "386"}
 SKIP_PATTERNS = re.compile(r"(^|[-_.])(test|demo|sample|example|tmp|temp)([-_.]|$)", re.I)
@@ -118,8 +122,50 @@ def size_md(n):
 
 
 def current_assets():
-    rel = api(f"/repos/{REPO}/releases/tags/{TAG}")
-    return rel, rel.get("assets", [])
+    """汇总仓库全部 Release 资产，规避 GitHub 单 Release 1000 资产上限"""
+    rels = api(f"/repos/{REPO}/releases?per_page=100")
+    RELEASES.clear()
+    all_assets = []
+    for rel in rels:
+        rid, page, assets = rel["id"], 1, []
+        while True:
+            batch = api(f"/repos/{REPO}/releases/{rid}/assets?per_page=100&page={page}")
+            if not batch:
+                break
+            assets += batch
+            page += 1
+        RELEASES.append({"tag": rel["tag_name"], "id": rid, "assets": assets})
+        all_assets += assets
+    ALL_ASSETS[:] = all_assets
+    return RELEASES, all_assets
+
+
+def pick_release():
+    """选一个未满 1000 资产的 Release；全满则新建一个扩展 Release"""
+    for r in RELEASES:
+        if len(r["assets"]) < MAX_ASSETS:
+            return r
+    base = TAG.split("-part")[0]
+    n = 2
+    while any(r["tag"] == f"{base}-part{n}" for r in RELEASES):
+        n += 1
+    tag = f"{base}-part{n}"
+    rel = api(f"/repos/{REPO}/releases", method="POST",
+              data={"tag_name": tag,
+                    "name": f"飞牛三方套件大全 · 扩展发布页 {n}",
+                    "body": "主发布页达到 GitHub 单 Release 1000 个资产上限后自动创建的扩展发布页。"})
+    entry = {"tag": tag, "id": rel["id"], "assets": []}
+    RELEASES.append(entry)
+    print(f"已创建扩展 Release：{tag}")
+    return entry
+
+
+def dl_url(name):
+    for a in ALL_ASSETS:
+        if a["name"] == name and a.get("browser_download_url"):
+            return a["browser_download_url"]
+    tag = next((r["tag"] for r in RELEASES if any(a["name"] == name for a in r["assets"])), TAG)
+    return f"https://github.com/{REPO}/releases/download/{tag}/{name}"
 
 
 def upstream_index(sources, depth=3):
@@ -174,7 +220,7 @@ def build_plan(assets, best, add_new=False):
             new_name, new_size, url, repo, new_ver = cand
             if new_name == name or new_name in existing_names:
                 continue
-            coexists.append({"action": "add", "coexist": True, "old_name": name, "old_id": 0,
+            coexists.append({"action": "update", "coexist": True, "old_name": name, "old_id": a["id"],
                              "old_size": a.get("size", 0), "new_name": new_name,
                              "new_size": new_size, "url": url, "repo": repo,
                              "old_ver": "", "new_ver": new_ver})
@@ -226,6 +272,8 @@ def update_readme(path, applied):
         for i, line in enumerate(lines):
             if f"[{old}](" in line:
                 lines[i] = line.replace(f"[{old}](", f"[{new}](").replace(f"/{old})", f"/{new})")
+                lines[i] = re.sub(r"\]\(https://github\.com/[^\s)]+/releases/download/[^/]+/[^)]+\)",
+                                  f"]({dl_url(new)})", lines[i])
                 lines[i] = re.sub(r"\|\s*[\d.]+\s*[KMG]B\s*\|\s*$",
                                   f"| {fmt_size(it['new_size'])} |", lines[i])
         txt = "\n".join(lines)
@@ -261,7 +309,7 @@ def add_to_readme(path, added):
             while insert_at < len(lines) and not lines[insert_at].startswith("## "):
                 insert_at += 1
             block = ["", "| 文件 | 体积 |", "| --- | --- |"]
-            block += [f"| [{it['new_name']}](https://github.com/{REPO}/releases/download/{TAG}/{it['new_name']}) | {fmt_size(it['new_size'])} |" for it in items]
+            block += [f"| [{it['new_name']}]({dl_url(it['new_name'])}) | {fmt_size(it['new_size'])} |" for it in items]
             lines[insert_at:insert_at] = block
         else:
             end = start
@@ -269,7 +317,7 @@ def add_to_readme(path, added):
                 end += 1
             rows = [l for l in lines[start:end + 1]]
             for it in items:
-                rows.append(f"| [{it['new_name']}](https://github.com/{REPO}/releases/download/{TAG}/{it['new_name']}) | {fmt_size(it['new_size'])} |")
+                rows.append(f"| [{it['new_name']}]({dl_url(it['new_name'])}) | {fmt_size(it['new_size'])} |")
             body = [r for r in rows if r.startswith("| [")]
             body.sort(key=lambda r: r.split("](")[0].lstrip("| [").lower())
             lines[start:end + 1] = body
@@ -292,7 +340,7 @@ def update_index(path, applied):
             data.append(row)
         row.update({"name": it["new_name"], "app": base, "arch": arch, "ver": ver,
                     "size": size_md(it["new_size"]), "bytes": it["new_size"],
-                    "url": f"https://github.com/{REPO}/releases/download/{TAG}/{it['new_name']}"})
+                    "url": dl_url(it["new_name"])})
     data.sort(key=lambda r: r.get("name", "").lower())
     txt = txt[:m.start(1)] + json.dumps(data, ensure_ascii=False) + txt[m.end(1):]
     open(path, "w", encoding="utf-8").write(txt)
@@ -323,9 +371,8 @@ def main():
         sys.exit("缺少 GH_TOKEN / GITHUB_TOKEN")
 
     print(f"== {REPO} / {TAG} / {args.mode} / depth={args.depth} / add-new={args.add_new} ==")
-    rel, assets = current_assets()
-    release_id = rel["id"]
-    print(f"当前资产 {len(assets)} 个")
+    rels, assets = current_assets()
+    print(f"当前资产 {len(assets)} 个（分布于 {len(rels)} 个 Release）")
 
     sources = json.load(open("sources.json", encoding="utf-8"))
     best = upstream_index(sources, args.depth)
@@ -346,16 +393,16 @@ def main():
         todo = todo[: args.limit]
 
     lines = [f"# FPK 同步报告（{args.mode}）", "",
-             f"- 仓库：`{REPO}` 标签：`{TAG}`",
+             f"- 仓库：`{REPO}` 标签：`{', '.join(r['tag'] for r in RELEASES)}`",
              f"- 当前资产：{len(assets)} 个",
              f"- 上游索引：{len(best)} 条",
              f"- 待升级：{len(updates)} 个（新体积合计 {fmt_size(up_new)}）",
              f"- 待新增：{len(adds)} 个（合计 {fmt_size(add_new)}）" if args.add_new else "- 待新增：本次未启用 --add-new",
-             f"- 无版本号共存上传：{len(coexists)} 个（合计 {fmt_size(co_new)}，原文件保留）",
+             f"- 无版本号旧包替换：{len(coexists)} 个（合计 {fmt_size(co_new)}，旧文件删除）",
              f"- 同名同架构已存在而跳过：{len(skipped)} 个",
              f"- 无上游对应：{len(unmatched)} 个",
              f"- 本批（{args.batch}/{args.batches}）：{len(todo)} 个", ""]
-    for label, rows in (("升级", updates), ("新增", adds), ("无版本号共存上传", coexists)):
+    for label, rows in (("升级", updates), ("新增", adds), ("无版本号旧包替换", coexists)):
         if not rows:
             continue
         lines += [f"## {label}", "", "| 旧文件 | 新文件 | 旧体积 | 新体积 | 上游 |", "|---|---|---|---|---|"]
@@ -390,20 +437,29 @@ def main():
             if p["new_size"] and got != p["new_size"]:
                 raise RuntimeError(f"大小不符: 下载 {got} / 期望 {p['new_size']}")
             print(f"\t下载完成 {fmt_size(got)}，开始上传")
+            target = pick_release()
             try:
-                api(f"https://uploads.github.com/repos/{REPO}/releases/{release_id}/assets"
-                    f"?name={urllib.parse.quote(p['new_name'])}", method="POST", upload_file=tmp)
+                upl = api(f"https://uploads.github.com/repos/{REPO}/releases/{target['id']}/assets"
+                          f"?name={urllib.parse.quote(p['new_name'])}", method="POST", upload_file=tmp)
+                target["assets"].append({"name": p["new_name"], "size": p["new_size"],
+                                         "id": upl.get("id"), "browser_download_url": upl.get("browser_download_url")})
+                ALL_ASSETS.append(target["assets"][-1])
             except RuntimeError as ue:
                 if "-> 422" not in str(ue):
                     raise
                 print("\t同名资产已存在，按已上传处理")
-            _, now = current_assets()
-            hit = [a for a in now if a["name"] == p["new_name"]]
+            hit = [a for a in ALL_ASSETS if a["name"] == p["new_name"]]
             if not hit or (p["new_size"] and abs(hit[0]["size"] - p["new_size"]) > 1024):
-                raise RuntimeError("上传校验失败，新资产不存在或体积不符")
+                _, now = current_assets()
+                hit = [a for a in now if a["name"] == p["new_name"]]
+                if not hit or (p["new_size"] and abs(hit[0]["size"] - p["new_size"]) > 1024):
+                    raise RuntimeError("上传校验失败，新资产不存在或体积不符")
             if p["action"] == "update" and p["old_name"] != p["new_name"]:
                 try:
                     api(f"/repos/{REPO}/releases/assets/{p['old_id']}", method="DELETE")
+                    for r in RELEASES:
+                        r["assets"] = [a for a in r["assets"] if a.get("id") != p["old_id"]]
+                    ALL_ASSETS[:] = [a for a in ALL_ASSETS if a.get("id") != p["old_id"]]
                     print("\t已删除旧文件 " + p["old_name"])
                 except Exception as de:
                     print(f"\t[清理待补] 新版已就位，但删旧失败: {de}", file=sys.stderr)
