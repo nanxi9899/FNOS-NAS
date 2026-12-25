@@ -1,10 +1,10 @@
 == run ==
-/home/runner/work/FNOS-NAS/FNOS-NAS/scripts/rebuild_docs.py:60: SyntaxWarning: "\]" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\]"? A raw string is also an option.
+/home/runner/work/FNOS-NAS/FNOS-NAS/scripts/rebuild_docs.py:61: SyntaxWarning: "\]" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\]"? A raw string is also an option.
   function hl(t,kws){let o=esc(t);kws.forEach(k=>{if(!k)return;const r=new RegExp('('+k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig');o=o.replace(r,'<mark>$1</mark>');});return o;}
-[main d7748d4] 重建文档：1217 个套件 / 27.70 GB
+[main 7ddb15f] 重建文档：1217 个套件 / 27.70 GB
  1 file changed, 1 insertion(+), 1 deletion(-)
 To https://github.com/wkz503/FNOS-NAS
-   2fabd7f..d7748d4  main -> main
+   e739fd4..7ddb15f  main -> main
 releases=2 / 资产 1217 个
 资产 1217 个 / 应用 792 款 / 27.70 GB
 README 数据行 1217
