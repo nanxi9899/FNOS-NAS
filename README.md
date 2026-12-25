@@ -1,14 +1,14 @@
 # 飞牛三方套件大全
 
-飞牛 NAS（fnOS）第三方 FPK 套件合集。这里汇总了 近 400 种常用软件、共 **1000 个**侧载安装包（约 **27.74 GB**），覆盖影音（Emby、Jellyfin）、网盘挂载（CloudDrive、CloudSaver）、下载（Aria2、qBittorrent）、Docker 与开发环境（Java、Node.js、Python、Code-Server）、网络工具（EasyTier、DDNS-GO、AdGuard）以及各类游戏和实用小工具。套件来自 111 个上游仓库，持续跟踪同步更新，尽量做到飞牛上常用的套件这里都有。
+飞牛 NAS（fnOS）第三方 FPK 套件合集。这里汇总了共 **1217 个**侧载安装包（约 **27.70 GB**），覆盖影音（Emby、Jellyfin）、网盘挂载（CloudDrive、CloudSaver）、下载（Aria2、qBittorrent）、Docker 与开发环境（Java、Node.js、Python、Code-Server）、网络工具（EasyTier、DDNS-GO、AdGuard）以及各类游戏和实用小工具。套件来自 226 个上游仓库，持续跟踪同步更新，尽量做到飞牛上常用的套件这里都有。
 
-- **套件数量**：1000 个（635 款软件）
-- **占用空间**：27.74 GB
+- **套件数量**：1217 个（792 款软件）
+- **占用空间**：27.70 GB
 - **同步日期**：2026-12-25
-- **下载**：全部集中在 [一个发布页](https://github.com/nanxi9899/FNOS-NAS/releases/tag/fnos-2026.11.27)，按文件名 A–Z 排列
+- **下载**：全部发布在 [Releases](https://github.com/nanxi9899/FNOS-NAS/releases)（单页上限 1000 个，按批分布；下方清单为各文件直链，按文件名 A–Z 排列）
 - **在线搜索**：[打开 FPK 搜索页面](https://nanxi9899.github.io/FNOS-NAS/) —— 输入软件名即时筛选，支持按名称/体积/架构排序，一键下载
-- **同步规则**：同一应用同一架构只保留最新编译版；不同架构（arm / x86 / all）各保留一份；文件名不带版本号的包与上游共存
-- **上游源清单**：[查看 111 个套件源](SOURCES.md)（`sources.json` 为机器可读列表，供后续同步升级复用）
+- **同步规则**：同一应用同一架构只保留最新编译版，旧版自动删除；不同架构（arm / x86 / all）各保留一份
+- **上游源清单**：[查看 226 个套件源](SOURCES.md)（`sources.json` 为机器可读列表，供后续同步升级复用）
 
 均为未签名包，安装前需在 fnOS 应用中心打开「允许安装第三方应用」。
 
