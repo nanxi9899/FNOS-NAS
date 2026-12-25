@@ -7,6 +7,18 @@ spec = importlib.util.spec_from_file_location("rebuild_docs", path)
 rb = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(rb)
 
+_orig_api = rb.api
+
+
+def api(url, method="GET", body=None):
+    if method == "PATCH" and f"/releases/{rb.TAG}" in url:
+        rel = _orig_api(f"https://api.github.com/repos/{rb.REPO}/releases/tags/{rb.TAG}")
+        url = f"https://api.github.com/repos/{rb.REPO}/releases/{rel['id']}"
+    return _orig_api(url, method, body)
+
+
+rb.api = api
+
 
 def rel_assets():
     rels = rb.api(f"https://api.github.com/repos/{rb.REPO}/releases?per_page=100")
