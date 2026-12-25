@@ -9,6 +9,7 @@ REPO = os.environ.get("GH_REPO", "nanxi9899/FNOS-NAS")
 TOKEN = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN") or ""
 TAG = os.environ.get("FPK_TAG", "fnos-2026.11.27")
 TODAY = (os.environ.get("SYNC_DATE") or "2026-12-21")[:10]
+NSRC = len(json.load(open("sources.json", encoding="utf-8"))) if os.path.exists("sources.json") else 111
 
 CSS = """
 :root{--bg:#0f1419;--card:#1a2129;--hover:#222c37;--bd:#2b3642;--tx:#e6edf3;--mu:#8b98a5;--ac:#4aa8ff;--ac2:#2d7fd6;--tb:#253040;--tt:#9fc4e8}
@@ -61,7 +62,7 @@ function archKey(a){a=(a||'').toLowerCase();if(!a)return 'none';
   if(['x86','x86_64','amd64','x64','386'].includes(a))return 'x86';
   if(['arm','arm64','aarch64'].includes(a))return 'arm';return a;}
 function apply(){
-  const kws=state.kw.trim().toLowerCase().split(/\\s+/).filter(Boolean);
+  const kws=state.kw.trim().toLowerCase().split(/\s+/).filter(Boolean);
   let list=DATA.filter(d=>{
     if(state.arch&&archKey(d.arch)!==state.arch)return false;
     if(!kws.length)return true;
@@ -227,14 +228,14 @@ def main():
         secs[s].sort(key=lambda x: x["name"].lower())
     out = [
         "# 飞牛三方套件大全", "",
-        f"飞牛 NAS（fnOS）第三方 FPK 套件合集。这里汇总了 近 400 种常用软件、共 **{nb} 个**侧载安装包（约 **{gb:.2f} GB**），覆盖影音（Emby、Jellyfin）、网盘挂载（CloudDrive、CloudSaver）、下载（Aria2、qBittorrent）、Docker 与开发环境（Java、Node.js、Python、Code-Server）、网络工具（EasyTier、DDNS-GO、AdGuard）以及各类游戏和实用小工具。套件来自 111 个上游仓库，持续跟踪同步更新，尽量做到飞牛上常用的套件这里都有。", "",
+        f"飞牛 NAS（fnOS）第三方 FPK 套件合集。这里汇总了共 **{nb} 个**侧载安装包（约 **{gb:.2f} GB**），覆盖影音（Emby、Jellyfin）、网盘挂载（CloudDrive、CloudSaver）、下载（Aria2、qBittorrent）、Docker 与开发环境（Java、Node.js、Python、Code-Server）、网络工具（EasyTier、DDNS-GO、AdGuard）以及各类游戏和实用小工具。套件来自 {NSRC} 个上游仓库，持续跟踪同步更新，尽量做到飞牛上常用的套件这里都有。", "",
         f"- **套件数量**：{nb} 个（{apps} 款软件）",
         f"- **占用空间**：{gb:.2f} GB",
         f"- **同步日期**：{TODAY}",
-        f"- **下载**：全部集中在 [一个发布页](https://github.com/{REPO}/releases/tag/{TAG})，按文件名 A–Z 排列",
+        f"- **下载**：全部发布在 [Releases](https://github.com/{REPO}/releases)（单页上限 1000 个，按批分布；下方清单为各文件直链，按文件名 A–Z 排列）",
         "- **在线搜索**：[打开 FPK 搜索页面](https://nanxi9899.github.io/FNOS-NAS/) —— 输入软件名即时筛选，支持按名称/体积/架构排序，一键下载",
-        "- **同步规则**：同一应用同一架构只保留最新编译版；不同架构（arm / x86 / all）各保留一份；文件名不带版本号的包与上游共存",
-        "- **上游源清单**：[查看 111 个套件源](SOURCES.md)（`sources.json` 为机器可读列表，供后续同步升级复用）", "",
+        "- **同步规则**：同一应用同一架构只保留最新编译版，旧版自动删除；不同架构（arm / x86 / all）各保留一份",
+        f"- **上游源清单**：[查看 {NSRC} 个套件源](SOURCES.md)（`sources.json` 为机器可读列表，供后续同步升级复用）", "",
         "均为未签名包，安装前需在 fnOS 应用中心打开「允许安装第三方应用」。", "",
     ]
     for s in sorted(secs, key=lambda x: (x.isdigit() is False, x)):
@@ -250,7 +251,7 @@ def main():
         print("release 标题已更新")
     except Exception as e:
         print("release 标题更新失败:", e)
-    desc = f"飞牛 fnOS 第三方 FPK 套件合集：{nb} 个安装包 / {apps} 款软件 / {gb:.1f} GB，持续跟踪 111 个上游仓库同步，附在线搜索页。"
+    desc = f"飞牛 fnOS 第三方 FPK 套件合集：{nb} 个安装包 / {apps} 款软件 / {gb:.1f} GB，持续跟踪 {NSRC} 个上游仓库同步，附在线搜索页。"
     try:
         api(f"https://api.github.com/repos/{REPO}", "PATCH", {"description": desc})
         print("仓库简介已更新:", desc)
