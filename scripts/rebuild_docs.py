@@ -4,11 +4,12 @@
 环境: GH_TOKEN, GH_REPO(可选), FPK_TAG(可选), SYNC_DATE(可选)
 """
 import os, sys, json, re, subprocess, urllib.request
+from datetime import datetime, timezone
 
 REPO = os.environ.get("GH_REPO", "wkz503/FNOS-NAS")
 TOKEN = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN") or ""
 TAG = os.environ.get("FPK_TAG", "fnos-2026.11.27")
-TODAY = (os.environ.get("SYNC_DATE") or "2026-12-21")[:10]
+TODAY = (os.environ.get("SYNC_DATE") or datetime.now(timezone.utc).strftime("%Y-%m-%d"))[:10]
 NSRC = len(json.load(open("sources.json", encoding="utf-8"))) if os.path.exists("sources.json") else 111
 
 CSS = """
